@@ -37,6 +37,14 @@
   "@graph": [
     {
       "@type": "SoftwareSourceCode",
+      "name": "A JEPA that predicts the watershed of what it cannot see",
+      "alternateName": "Alcyone-W",
+      "url": "https://teerth.dev/work.html#p-alcyone",
+      "codeRepository": "https://github.com/teerthsharma/Alcyone-W",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@type": "SoftwareSourceCode",
       "name": "Proving two cables are linked from a photograph",
       "alternateName": "tangle",
       "url": "https://teerth.dev/work.html#p-tangle",
@@ -132,6 +140,7 @@
 <nav class="psub" aria-label="Projects on this page">
   <div class="psub__scroll">
     <ul class="psub__list">
+      <li><a class="psub__link" href="#p-alcyone">Alcyone-W</a></li>
       <li><a class="psub__link" href="#p-resolvent">resolvent</a></li>
       <li><a class="psub__link" href="#p-epsilon-hollow">Epsilon-Hollow</a></li>
       <li><a class="psub__link" href="#p-aether-lang">Aether-Lang</a></li>
@@ -154,12 +163,58 @@
 <header class="hero hero--product">
   <div class="wrap">
     <h1 class="hero__h1">The work nobody asked me to do.</h1>
-    <p class="hero__sub">Twelve of my fourteen public repositories are below. Some are topology, some are numerics, some are systems. Each one ends in a number I can measure, which is the only way I know to tell whether an idea worked.</p>
+    <p class="hero__sub">Thirteen of my fifteen public repositories are below. Some are topology, some are numerics, some are systems. Each one ends in a number I can measure, which is the only way I know to tell whether an idea worked.</p>
   </div>
 </header>
 
 <section class="pshow" aria-label="Projects">
   <div class="pshow__heroes">
+
+<article class="proj pt" id="p-alcyone" data-lang="Python" data-doi="false">
+<div class="pt__head">
+        <div class="pt__titles">
+          <h2 class="proj__name">A JEPA that predicts the watershed of what it cannot see</h2>
+          <p class="pt__sub">Alcyone-W</p>
+          <p class="pt__tagline">It predicts where the rain pools in a hidden window.</p>
+        </div>
+        <div class="pt__ctas">
+          <a class="pt__cta" href="https://github.com/teerthsharma/Alcyone-W">View on GitHub<span class="sr-only">: Alcyone-W</span></a>
+          <a class="pt__more" href="https://teerth.blog/alcyone">Read how it works<span class="sr-only"> on teerth.blog</span> <span class="pt__chev" aria-hidden="true">&#8250;</span></a>
+        </div>
+</div>
+<div class="proj__figure">
+<div class="proj__art">
+          <figure class="fig">
+            <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="watershed" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="p-alcyone-t p-alcyone-d">
+                  <title id="p-alcyone-t">One real CMS collision on a flat torus turning in four dimensions, flooded, with Alcyone's guess for the hidden window</title>
+                  <desc id="p-alcyone-d">Drawn from one real collision, CMS Open Data run 280349, event 147509225, from the 512-event held-out sample released with the model. Its 32 by 64 grid of eta and phi is a flat cylinder, because phi wraps and eta does not, and only in four dimensions can it be curved shut without stretching a single cell, so it is drawn on the Clifford torus, the flat torus inside the 3-sphere: phi runs round one circle and eta covers half of the other, and the faint wire is the rest of the torus. The torus turns by a double rotation through four dimensions and is drawn with a 4D perspective, so the fourth dimension shows as size and the surface swells, twists and folds through itself; that motion is the drawing, not the data. Particles land and dent the surface: three muons in blue, six jets in amber and the missing transverse energy in coral, which the release's terrain code also deposits. The motion slows, an 8 by 16 window goes dark while a scan line reads the land around it, and Alcyone's own basin-count probabilities for the window rise as bars: 0.648 for three basins, 0.325 for two. Then it rains and the water rises as the sublevel set, a point under water exactly when its height is below the level: the deepest crater floods first and each lake takes its own colour. The window lifts at the level where the deposit is one GeV; the flood, computed in the page with the release's own rules, finds three basins touching it, and the guess is ticked. The torus tumbles on while the water keeps rising, twice two lakes meet and the younger dies into the elder by the elder rule, and at height zero the whole surface goes under in one colour before the water drains.</desc>
+                  <text x="235" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">rain on one real collision</text>
+                  <text x="235" y="56" text-anchor="middle" font-size="15" fill="var(--muted)">CMS Open Data, run 280349, event 147509225</text>
+                  <text x="235" y="506" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">guess <tspan fill="var(--violet-700)">3 basins</tspan>, exact flood <tspan fill="var(--mint-700)">3</tspan></text>
+                  <text x="235" y="530" text-anchor="middle" font-size="15" fill="var(--muted)">the flood runs here; the guess is the model's</text>
+                </svg>
+              </div>
+            <figcaption class="fig__cap">One real collision on a flat torus turning in four dimensions. Alcyone guesses the hidden window; the exact flood runs here, in your browser.</figcaption>
+          </figure>
+        </div>
+</div>
+<div class="pt__body">
+        <p class="proj__claim">I trained Alcyone to predict the flood inside a hidden window of a real collision, against exact targets instead of a teacher network.</p>
+        <div class="proj__nums pt__specs">
+          <span class="spec"><b class="spec__n">0.945</b> <span class="spec__l">basin count, held-out file</span></span>
+          <span class="spec"><b class="spec__n">5.9M</b> <span class="spec__l">trained parameters</span></span>
+          <span class="spec"><b class="spec__n">85&ndash;87%</b> <span class="spec__l">lower jet-multiplicity error</span></span>
+          <span class="spec spec--t">CMS Open Data</span>
+        </div>
+        <ul class="tags proj__tags">
+          <li class="tag tag--lang">Python</li>
+          <li class="tag tag--class">exact targets, no teacher</li>
+          <li><a class="tag tag--doi" href="https://huggingface.co/teerthsharma/Alcyone-W">Hugging Face</a></li>
+        </ul>
+</div>
+</article>
 
 <article class="proj pt" id="p-resolvent" data-lang="Python" data-doi="false">
 <div class="pt__head">
@@ -746,7 +801,7 @@
 
 </main>
 
-<script src="fig.js?v=81" defer></script>
+<script src="fig.js?v=83" defer></script>
 <script src="site.js?v=80" defer></script>
   <script src="track.js?v=2" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e66bc9d7e424aa18b1cb68291aeebe8"}'></script><!-- End Cloudflare Web Analytics -->

@@ -10315,6 +10315,631 @@
     ball(c1[0], c1[1], 9, M.m5, M.m7, appear * (1 - seg(2200, 900)));
   }
 
+  /* ==================================================================== */
+  /* watershed — Alcyone-W                                                */
+  /* ==================================================================== */
+  function watershed(g, vb, t, st) {
+    /* Alcyone, the W-JEPA, drawn on one real collision, on its own manifold
+       on a flat torus in four dimensions.
+
+       The event is CMS Open Data run 280349, lumi block 79, event 147509225,
+       event 5 of the 512-event held-out sample shipped with the model
+       (examples/cms_test_sample.npz). Its ten valid slots are written out
+       below as the file holds them: three muons, six jets and the missing
+       transverse energy. The release's docstring says MET is not deposited,
+       but terrain.build_deposit has no type filter, so the exact flood the
+       model was scored against does deposit it, at eta 0. The figure follows
+       the code, because the code made the numbers: here the MET pool is one of
+       the three basins in the window, and without it the count would be 2.
+
+       The terrain is computed here with the release's rules (code/terrain.py):
+       each object drops its pT on the 32 x 64 (eta, phi) grid through a
+       sigma = 1 cell Gaussian, truncated to 7 x 7 and normalised over the
+       in-range footprint, so pT is conserved exactly; phi wraps and eta does
+       not. Height is h = -log(1 + deposit).
+
+       Because phi wraps and eta does not, the grid is a flat cylinder, and
+       only in four dimensions can it be curved shut without stretching a
+       cell. The figure puts it on the Clifford torus, the flat torus
+       (cos a, sin a, cos b, sin b) / sqrt 2 in the 3-sphere: phi is a, round
+       one circle, and eta covers half of the other circle, b, because the
+       grid is 32 by 64 and its cells stay square. The rest of the torus is
+       the faint wire. The torus turns by a double rotation, in the x-w and
+       y-z planes at different rates, and is drawn by perspective from a 4D
+       eye on the w axis, so the fourth dimension shows as size and the
+       surface seems to swell, twist and fold through itself; none of that is
+       the data moving. The flood is a union-find sweep over the grid's own
+       8-neighbour cells, so it is intrinsic, and the basins on this surface
+       are exactly the basins of the release. Energy pulls the surface toward
+       the centre of the sphere by h.
+
+       The water is the sublevel set. A point is under water exactly when its
+       h <= L, drawn as a skin at depth L inside the tube wall, so as L rises
+       the deepest crater floods first, each lake takes its own colour, and
+       when two lakes meet the younger one, the one with the higher floor,
+       dies into the elder and takes its colour (the elder rule; the flash).
+       The water first stops at tau = -log 2, the release's level, where this
+       event has 7 basins and 3 of them touch the hidden window, rows 8 to 15
+       and columns 24 to 39. It then keeps rising: twice two lakes merge, which
+       is where persistence comes from, and at h = 0 every lake dies into the
+       eldest and the whole knot goes under in one colour. Then it drains.
+
+       The bars are not computed here: they are the model's own basin-count
+       probabilities for that window, from running the released checkpoint on
+       this event (0.648 for 3, 0.325 for 2). The figure only checks them
+       against the flood, which it does compute. */
+    var TAU = Math.PI * 2;
+    var GE = 32, GP = 64, SUBR = 2, SUBE = 1, AMP = 0.06, S4 = 150, EYE = 1.6, B0 = -Math.PI / 2;
+    var R0W = 8, R1W = 16, C0W = 24, C1W = 40;
+    var LEVEL = -Math.log(2), TOP = -0.05, SUB = 0.6;
+    var CX = 235, CY = 232, TILT = 0.45, YAW = 0.35;
+    var BX0 = 150, BDX = 36, BY = 468, BH = 58;
+    var PROBS = [0.0, 0.001, 0.325, 0.648, 0.027, 0.0, 0.0, 0.0];
+    /* [type, pT, eta, phi, charge]; type 0 muon, 1 electron, 2 jet, 3 MET */
+    var OBJ = [[0, 29.3, -1.2, 2.354, 1], [0, 10.0, 0.794, -0.195, -1], [0, 5.3, -1.263, 3.132, -1],
+               [2, 433.8, 0.817, -0.271, 0], [2, 363.2, -1.219, 3.005, 0], [2, 54.4, -1.213, 2.318, 0],
+               [2, 27.1, 0.84, 0.427, 0], [2, 22.5, -4.197, -1.012, 0], [2, 21.0, -3.188, 2.188, 0],
+               [3, 88.7, 0.0, 2.801, 0]];
+    var CYC = 21600;
+    var T_HIT = [600, 2700], T_TURN = [2700, 4500], T_VEIL = [4700, 5500], T_BARS = [5500, 7200];
+    var T_RAIN = [7400, 11800], T_LIFT = [7800, 8600], T_OVER = [13400, 15000], T_SUB = [15000, 16600];
+    var T_DRAIN = [18000, 20400];
+    var M = watershed.cache;
+    if (!M) {
+      M = watershed.cache = {};
+      var hex = function (name, fb) {
+        var h0 = (token(name, fb) || fb).trim().replace('#', '');
+        if (h0.length === 3) h0 = h0[0] + h0[0] + h0[1] + h0[1] + h0[2] + h0[2];
+        var nn = parseInt(h0, 16);
+        return [(nn >> 16) & 255, (nn >> 8) & 255, nn & 255];
+      };
+      M.hex = hex;
+      M.ink = hex('--ink', '#1c1b19'); M.muted = hex('--muted', '#5f5b53');
+      M.hair = hex('--hair2', '#cfcbc1'); M.paper = hex('--raised', '#ffffff'); M.ground = hex('--ground2', '#f3f1eb');
+      M.type = [hex('--blue-500', '#2456dc'), hex('--mint-500', '#0b93ab'), hex('--amber-500', '#d96a06')];
+      M.met = hex('--coral-500', '#d9376e');
+      M.lake = [hex('--blue-500', '#2456dc'), hex('--violet-500', '#a66cf0'), hex('--mint-500', '#0b93ab'),
+                hex('--coral-500', '#d9376e'), hex('--amber-500', '#d96a06'), hex('--blue-700', '#163d9a'),
+                hex('--violet-700', '#6b35c4'), hex('--mint-700', '#0a6b7c')];
+      M.pred = hex('--violet-500', '#a66cf0'); M.good = hex('--mint-500', '#0b93ab');
+
+      var NC = GE * GP, i, j, o, a, b, p;
+      M.type.push(M.met);
+      /* --- deposit per object: terrain.py build_deposit, one object at a time --- */
+      var parts = [];
+      for (o = 0; o < OBJ.length; o++) {
+        var eta = Math.max(-2.5, Math.min(2.5, OBJ[o][2]));
+        var phi = ((OBJ[o][3] % TAU) + TAU) % TAU;
+        var ci = (eta + 2.5) / 5 * GE - 0.5, cj = phi / TAU * GP - 0.5;
+        var ri = Math.round(ci), rj = Math.round(cj), cells = [], ws = [], sum = 0;
+        for (a = -3; a <= 3; a++) for (b = -3; b <= 3; b++) {
+          var rr = ri + a, cc = rj + b;
+          if (rr < 0 || rr >= GE) continue;
+          var w = Math.exp(-((rr - ci) * (rr - ci) + (cc - cj) * (cc - cj)) / 2);
+          cells.push(rr * GP + ((cc % GP) + GP) % GP); ws.push(w); sum += w;
+        }
+        for (a = 0; a < ws.length; a++) ws[a] = OBJ[o][1] * ws[a] / sum;
+        parts.push({ ci: ci, cj: cj, cells: cells, ws: ws, type: OBJ[o][0], pt: OBJ[o][1], q: OBJ[o][4],
+                     eta: OBJ[o][2], phi: phi, k: o });
+      }
+      M.parts = parts;
+      M.dep = new Float64Array(NC);
+      M.h = new Float64Array(NC);
+      M.tint = [];
+      var dominant = new Float64Array(NC);
+      for (i = 0; i < NC; i++) M.tint.push(null);
+      for (o = 0; o < parts.length; o++) {
+        for (a = 0; a < parts[o].cells.length; a++) {
+          var c0 = parts[o].cells[a];
+          M.dep[c0] += parts[o].ws[a];
+          if (parts[o].ws[a] > dominant[c0]) { dominant[c0] = parts[o].ws[a]; M.tint[c0] = M.type[parts[o].type]; }
+        }
+      }
+      for (i = 0; i < NC; i++) M.h[i] = -Math.log(1 + M.dep[i]);
+      M.hmin = 0; for (i = 0; i < NC; i++) if (M.h[i] < M.hmin) M.hmin = M.h[i];
+
+      /* --- the flood: hydraulics.py flood, union-find with the elder rule --- */
+      var NB = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+      var order = [];
+      for (i = 0; i < NC; i++) order.push(i);
+      var H = M.h;
+      order.sort(function (x, y) { return H[x] - H[y] || x - y; });
+      M.order = order; M.NB = NB;
+      /* replay the sweep once to the water line, keeping births and merges */
+      var par = new Int32Array(NC), added = new Uint8Array(NC), births = [], merges = [];
+      for (i = 0; i < NC; i++) par[i] = i;
+      var find = function (x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+      for (a = 0; a < NC; a++) {
+        p = order[a];
+        if (H[p] > TOP) break;
+        added[p] = 1;
+        var joined = false;
+        for (b = 0; b < 8; b++) {
+          var ii = ((p / GP) | 0) + NB[b][0];
+          if (ii < 0 || ii >= GE) continue;
+          var q = ii * GP + (((p % GP) + NB[b][1]) % GP + GP) % GP;
+          if (!added[q]) continue;
+          var rp = find(p), rq = find(q);
+          if (rp === rq) { joined = true; continue; }
+          var elder, young;
+          if (H[rp] < H[rq] || (H[rp] === H[rq] && rp < rq)) { elder = rp; young = rq; } else { elder = rq; young = rp; }
+          if (young !== p) if (H[p] > LEVEL) merges.push({ cell: p, lev: H[p], elder: elder, young: young });
+          par[young] = elder; joined = true;
+        }
+        if (!joined) births.push(p);
+      }
+      M.births = births; M.merges = merges;
+      M.colour = {};
+      for (a = 0; a < births.length; a++) M.colour[births[a]] = M.lake[a % M.lake.length];
+      /* the count is read at tau, so sweep again and stop there */
+      for (i = 0; i < NC; i++) par[i] = i;
+      for (a = 0; a < NC; a++) {
+        p = order[a];
+        if (H[p] > LEVEL) break;
+        for (b = 0; b < 8; b++) {
+          var i2 = ((p / GP) | 0) + NB[b][0];
+          if (i2 < 0 || i2 >= GE) continue;
+          var q2 = i2 * GP + (((p % GP) + NB[b][1]) % GP + GP) % GP;
+          if (H[q2] > H[p] || (H[q2] === H[p] && q2 > p)) continue;
+          var ra = find(p), rb = find(q2);
+          if (ra === rb) continue;
+          if (H[ra] < H[rb] || (H[ra] === H[rb] && ra < rb)) par[rb] = ra; else par[ra] = rb;
+        }
+      }
+      var roots = {}, inWin = {};
+      for (i = 0; i < NC; i++) {
+        if (!added[i] || H[i] > LEVEL) continue;
+        var rt = find(i); roots[rt] = 1;
+        var r0 = (i / GP) | 0, cl = i % GP;
+        if (r0 >= R0W && r0 < R1W && cl >= C0W && cl < C1W) inWin[rt] = 1;
+      }
+      M.nBasins = Object.keys(roots).length;
+      M.winRoots = inWin;
+      M.nWin = Object.keys(inWin).length;
+
+      /* quads between cell-centre vertices; column 64 repeats column 0 so the sheet can close */
+      M.quads = [];
+      for (i = 0; i < GE - 1; i++) for (j = 0; j < GP; j++) M.quads.push(i * GP + j);
+      M.V = new Float64Array((GE) * (GP + 1) * 4);
+      M.qd = new Float64Array(M.quads.length);
+      M.qi = M.quads.slice();
+      M.lab = new Int32Array(NC);
+      M.par = new Int32Array(NC);
+      M.added = new Uint8Array(NC);
+      M.hs = new Float64Array(NC);
+
+      /* rain: fixed drops, each landing at a cell */
+      var rs = 11, rnd = function () { rs = (rs * 16807) % 2147483647; return (rs - 1) / 2147483646; };
+      M.rand = rnd;
+      M.drops = [];
+      for (a = 0; a < 90; a++) M.drops.push({ t: rnd(), ci: rnd() * (GE - 1), cj: rnd() * GP, s: 0.7 + 0.6 * rnd() });
+      M.spray = [];
+      for (o = 0; o < parts.length; o++) {
+        var sp = [];
+        var nn2 = parts[o].type === 2 ? 3 + Math.min(6, Math.round(parts[o].pt / 60)) : 1;
+        for (a = 0; a < nn2; a++) sp.push([(rnd() - 0.5) * 1.6, (rnd() - 0.5) * 1.6]);
+        M.spray.push(sp);
+      }
+    }
+
+    var css = function (c, al) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + al + ')'; };
+    var mix = function (a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+    var tc = REDUCED ? 12600 : t % CYC;
+    var seg = function (ab) { return REDUCED ? 1 : ease((tc - ab[0]) / (ab[1] - ab[0])); };
+    var fade = REDUCED ? 1 : Math.min(ease(tc / 500), 1 - ease((tc - (CYC - 600)) / 600));
+    if (!REDUCED && t < 900) fade = Math.min(fade, ease(t / 900));
+    if (fade <= 0) return;
+    var NC2 = GE * GP, i, j, a, b, o, k;
+    var NR = (GE - 1) * SUBR + 1, NCOL = GP + 1;
+
+    /* --- the Clifford torus in four dimensions, cached once --------------- */
+    var NA = GP * SUBR + 1, NV = (GE - 1) * SUBE + 1;   /* rings along phi (closed), points round eta */
+    var R2 = Math.SQRT1_2;
+    /* a point on the flat torus in S3: phi round one circle, eta over half the other */
+    var p4 = function (ci, cj, hv, al, be, out) {
+      var a1 = (cj + 0.5) / GP * TAU, b1 = B0 + (ci + 0.5) / GE * Math.PI, s = (1 + AMP * hv) * R2;
+      var x = Math.cos(a1) * s, y = Math.sin(a1) * s, z = Math.cos(b1) * s, w = Math.sin(b1) * s;
+      /* a double rotation: the x-w plane by al, the y-z plane by be */
+      var ca = Math.cos(al), sa = Math.sin(al), cb = Math.cos(be), sb = Math.sin(be);
+      var x2 = x * ca - w * sa, w2 = x * sa + w * ca, y2 = y * cb - z * sb, z2 = y * sb + z * cb;
+      /* perspective from a 4D eye on the w axis: the fourth dimension becomes size */
+      var k4 = S4 / (EYE - w2);
+      out[0] = x2 * k4; out[1] = y2 * k4; out[2] = z2 * k4; out[3] = w2;
+      return out;
+    };
+    if (!M.cliff) {
+      M.cliff = 1;
+      M.KW = new Float64Array(NA * NV * 3);
+      M.KS2 = new Float64Array(NA * NV * 3);
+      M.KH = new Float64Array(NA * NV);
+      M.kq = [];
+      for (i = 0; i < NA - 1; i++) for (j = 0; j < NV - 1; j++) M.kq.push(i * NV + j);
+      M.kd = new Float64Array(NA * NV);
+      /* the 4D pose that shows the hidden window largest, on the near side and
+         not covered by the rest of the band */
+      var bestS = -1e9, q4 = [0, 0, 0, 0];
+      M.alW = 0; M.beW = 0;
+      var camP = function (al0, be0, ci, cj) {
+        p4(ci, cj, 0, al0, be0, q4);
+        var xx = q4[0] * Math.cos(YAW) + q4[2] * Math.sin(YAW), zz = -q4[0] * Math.sin(YAW) + q4[2] * Math.cos(YAW);
+        return [xx, q4[1] * Math.cos(TILT) + zz * Math.sin(TILT), zz * Math.cos(TILT) - q4[1] * Math.sin(TILT)];
+      };
+      for (var ia = 0; ia < 60; ia++) for (var ib = 0; ib < 60; ib++) {
+        var al0 = ia / 60 * TAU, be0 = ib / 60 * TAU;
+        var wp = [], ring = [[8, 24], [8, 32], [8, 39], [12, 39], [15, 39], [15, 32], [15, 24], [12, 24]];
+        for (a = 0; a < ring.length; a++) wp.push(camP(al0, be0, ring[a][0], ring[a][1]));
+        var area = 0, minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9, zc = 0;
+        for (a = 0; a < wp.length; a++) {
+          var p1 = wp[a], p2 = wp[(a + 1) % wp.length];
+          area += p1[0] * p2[1] - p2[0] * p1[1];
+          minx = Math.min(minx, p1[0]); maxx = Math.max(maxx, p1[0]); miny = Math.min(miny, p1[1]); maxy = Math.max(maxy, p1[1]); zc += p1[2] / wp.length;
+        }
+        area = Math.abs(area) / 2;
+        var cov = 0;
+        for (var ci2 = 0; ci2 < GE; ci2 += 2) for (var cj2 = 0; cj2 < GP; cj2 += 2) {
+          if (ci2 >= R0W - 2 && ci2 < R1W + 2 && cj2 >= C0W - 2 && cj2 < C1W + 2) continue;
+          var pp = camP(al0, be0, ci2, cj2);
+          if (pp[2] < zc && pp[0] > minx && pp[0] < maxx && pp[1] > miny && pp[1] < maxy) cov++;
+        }
+        var sc0 = area - 260 * cov - 6 * zc;
+        if (sc0 > bestS) { bestS = sc0; M.alW = al0; M.beW = be0; }
+      }
+    }
+
+    /* --- how far each object has landed: drives the craters ---------------- */
+    var hs = M.hs, full = true, landK = [];
+    for (o = 0; o < M.parts.length; o++) {
+      landK.push(REDUCED ? 1 : ease((tc - (T_HIT[0] + 160 * o + 650)) / 500));
+      if (landK[o] < 1) full = false;
+    }
+    if (full) { for (i = 0; i < NC2; i++) hs[i] = M.h[i]; }
+    else {
+      var dd = new Float64Array(NC2);
+      for (o = 0; o < M.parts.length; o++) {
+        var P0 = M.parts[o];
+        if (landK[o] <= 0) continue;
+        for (a = 0; a < P0.cells.length; a++) dd[P0.cells[a]] += P0.ws[a] * landK[o];
+      }
+      for (i = 0; i < NC2; i++) hs[i] = -Math.log(1 + dd[i]);
+    }
+
+    /* --- the motion is in four dimensions: a double rotation that slows to
+       the pose that shows the window, holds for the guess and the check, then
+       tumbles on while the water rises past tau --------------------------- */
+    var spinA = function (tt) { return 0.00031 * tt; }, spinB = function (tt) { return 0.00019 * tt; };
+    var AL, BE, hold4 = 0;
+    if (REDUCED) { AL = M.alW; BE = M.beW; }
+    else {
+      var a0 = M.alW - spinA(T_TURN[1]) , b0 = M.beW - spinB(T_TURN[1]);
+      if (tc < T_TURN[1]) { AL = a0 + spinA(tc); BE = b0 + spinB(tc); }
+      else if (tc < T_OVER[0]) { AL = M.alW; BE = M.beW; }
+      else { var dt4 = tc - T_OVER[0]; AL = M.alW + spinA(dt4) * ease(Math.min(1, dt4 / 1500)); BE = M.beW + spinB(dt4) * ease(Math.min(1, dt4 / 1500)); }
+    }
+    var cyw = Math.cos(YAW + (REDUCED ? 0 : 0.12 * Math.sin(tc / 3100))), syw = Math.sin(YAW + (REDUCED ? 0 : 0.12 * Math.sin(tc / 3100)));
+    var ctl = Math.cos(TILT), stl = Math.sin(TILT);
+    var toCam = function (x, y, z, out) {
+      var x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+      out[0] = x1; out[1] = y * ctl + z1 * stl; out[2] = z1 * ctl - y * stl;
+      return out;
+    };
+    var toScr = function (c, out) { out[0] = CX + c[0]; out[1] = CY - c[1]; out[2] = c[2]; return out; };
+
+    /* a point of the tube at continuous (ci = eta row, cj = phi column), hv below the wall */
+    var hAt = function (ci, cj) {
+      var c0 = Math.max(0, Math.min(GE - 1, ci)), r0 = Math.floor(c0), r1 = Math.min(GE - 1, r0 + 1), f = c0 - r0;
+      var j0f = Math.floor(cj), g2 = cj - j0f, ja = ((j0f % GP) + GP) % GP, jb = (ja + 1) % GP;
+      var top = hs[r0 * GP + ja] * (1 - g2) + hs[r0 * GP + jb] * g2, bot = hs[r1 * GP + ja] * (1 - g2) + hs[r1 * GP + jb] * g2;
+      return top * (1 - f) + bot * f;
+    };
+    var q4t = [0, 0, 0, 0];
+    var tube = function (ci, cj, hv, out) {
+      p4(ci, cj, hv, AL, BE, q4t);
+      return toCam(q4t[0], q4t[1], q4t[2], out);
+    };
+
+    /* --- the water level, and the flood under it (every frame) ----------- */
+    var LOW = M.hmin - 0.08;
+    var levAt = function (tt) {
+      var l = LOW + (LEVEL - LOW) * ease((tt - T_RAIN[0]) / (T_RAIN[1] - T_RAIN[0]))
+                  + (TOP - LEVEL) * ease((tt - T_OVER[0]) / (T_OVER[1] - T_OVER[0]))
+                  + (SUB - TOP) * ease((tt - T_SUB[0]) / (T_SUB[1] - T_SUB[0]));
+      return l - (l - LOW) * ease((tt - T_DRAIN[0]) / (T_DRAIN[1] - T_DRAIN[0]));
+    };
+    var lev = levAt(tc), rain = seg(T_RAIN);
+    var wet = tc >= T_RAIN[0] && lev > M.hmin;
+    var par = M.par, added = M.added, lab = M.lab, H = M.h, NB = M.NB;
+    var find = function (x) { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+    if (wet) {
+      for (i = 0; i < NC2; i++) { par[i] = i; added[i] = 0; lab[i] = -1; }
+      for (a = 0; a < NC2; a++) {
+        var p = M.order[a];
+        if (H[p] > lev) break;
+        added[p] = 1;
+        for (b = 0; b < 8; b++) {
+          var ii = ((p / GP) | 0) + NB[b][0];
+          if (ii < 0 || ii >= GE) continue;
+          var q = ii * GP + (((p % GP) + NB[b][1]) % GP + GP) % GP;
+          if (!added[q]) continue;
+          var rp = find(p), rq = find(q);
+          if (rp === rq) continue;
+          if (H[rp] < H[rq] || (H[rp] === H[rq] && rp < rq)) par[rq] = rp; else par[rp] = rq;
+        }
+      }
+      for (i = 0; i < NC2; i++) if (added[i]) lab[i] = find(i);
+    }
+
+    /* --- vertices of the band, and of the water skin when there is water --- */
+    var KW = M.KW, KS2 = M.KS2, KH = M.KH, cc = [0, 0, 0], ss = [0, 0, 0];
+    var vx = function (r, k) { return r * NV + k; };
+    if (!M.base) {
+      /* the unit torus coordinates of every vertex never change: cache them */
+      M.base = new Float64Array(NA * NV * 4); M.WS = new Float64Array(NA * NV * 2);
+      for (i = 0; i < NA; i++) for (k = 0; k < NV; k++) {
+        var a1 = (i / SUBR + 0.5) / GP * TAU, b1 = B0 + (k / SUBE + 0.5) / GE * Math.PI, o4 = (i * NV + k) * 4;
+        M.base[o4] = Math.cos(a1); M.base[o4 + 1] = Math.sin(a1); M.base[o4 + 2] = Math.cos(b1); M.base[o4 + 3] = Math.sin(b1);
+      }
+    }
+    var BS = M.base, WS = M.WS, caR = Math.cos(AL), saR = Math.sin(AL), cbR = Math.cos(BE), sbR = Math.sin(BE);
+    var levS = (1 + AMP * Math.min(lev, 0.35)) * R2;
+    var place = function (o4, sc, out) {
+      var x = BS[o4] * sc, y = BS[o4 + 1] * sc, z = BS[o4 + 2] * sc, w = BS[o4 + 3] * sc;
+      var x2 = x * caR - w * saR, w2 = x * saR + w * caR, y2 = y * cbR - z * sbR, z2 = y * sbR + z * cbR, k4 = S4 / (EYE - w2);
+      return toCam(x2 * k4, y2 * k4, z2 * k4, out);
+    };
+    for (i = 0; i < NA; i++) {
+      var cj = i / SUBR;
+      for (k = 0; k < NV; k++) {
+        var hv = hAt(k / SUBE, cj), v = vx(i, k);
+        place(v * 4, (1 + AMP * hv) * R2, cc);
+        KW[v * 3] = cc[0]; KW[v * 3 + 1] = cc[1]; KW[v * 3 + 2] = cc[2]; KH[v] = hv;
+        KS2[v * 3] = CX + cc[0]; KS2[v * 3 + 1] = CY - cc[1]; KS2[v * 3 + 2] = cc[2];
+        if (wet) { place(v * 4, levS, cc); WS[v * 2] = CX + cc[0]; WS[v * 2 + 1] = CY - cc[1]; }
+      }
+    }
+    var kd = M.kd, kq = M.kq;
+    for (a = 0; a < kq.length; a++) {
+      var qq = kq[a], r0q = (qq / NV) | 0, k0q = qq % NV;
+      kd[qq] = KS2[vx(r0q, k0q) * 3 + 2] + KS2[vx(r0q + 1, k0q + 1) * 3 + 2];
+    }
+    var order2 = M.korder || (M.korder = kq.slice());
+    order2.sort(function (x, y) { return kd[y] - kd[x]; });
+
+    var veil = seg(T_VEIL) * (1 - seg(T_LIFT));
+    if (tc < T_VEIL[0] || tc > T_LIFT[1]) veil = 0;
+    var shimmer = REDUCED ? 0 : tc / 380;
+    var pulse = REDUCED ? 0.6 : 0.5 + 0.5 * Math.sin(tc / 260);
+    var hold = tc > T_RAIN[1] && tc < T_OVER[0] + 300 ? ease((tc - T_RAIN[1]) / 500) * (1 - ease((tc - T_OVER[0]) / 300)) : 0;
+    var checked = tc > T_RAIN[1] + 200 && tc < T_DRAIN[0] + 600 ? ease((tc - T_RAIN[1] - 200) / 500) * (1 - ease((tc - T_DRAIN[0]) / 600)) : 0;
+    if (REDUCED) { hold = 1; checked = 1; }
+    /* the tube is spun out along the knot as the cycle opens */
+    var grow = REDUCED ? 1 : ease((tc - 150) / 1500);
+    var rowMax = grow * (NA - 1);
+
+    g.globalCompositeOperation = 'source-over';
+    g.lineJoin = 'round'; g.lineCap = 'round';
+
+    /* a soft shadow under the knot */
+    var sh0 = g.createRadialGradient(CX, CY + 160, 10, CX, CY + 160, 170);
+    sh0.addColorStop(0, css(M.ink, 0.1 * fade)); sh0.addColorStop(1, css(M.ink, 0));
+    g.fillStyle = sh0; g.beginPath(); g.ellipse(CX, CY + 160, 150, 12, 0, 0, TAU); g.fill();
+
+    /* --- the rest of the torus: the half of the second circle that eta does
+       not cover, drawn as a ghost wire so the band reads as part of it ---- */
+    g.lineWidth = 0.7;
+    g.strokeStyle = css(M.lake[1], 0.22 * fade);
+    g.beginPath();
+    for (var gb = 0; gb <= 16; gb++) {
+      var gci = GE - 0.5 + gb * (GE / 16);        /* beyond eta = +2.5, round to -2.5 */
+      for (j = 0; j <= GP; j += 2) { tube(gci, j, 0, cc); toScr(cc, ss); if (j) g.lineTo(ss[0], ss[1]); else g.moveTo(ss[0], ss[1]); }
+    }
+    for (j = 0; j < GP; j += 4) {
+      for (var gk = 0; gk <= 32; gk++) { tube(GE - 0.5 + gk, j, 0, cc); toScr(cc, ss); if (gk) g.lineTo(ss[0], ss[1]); else g.moveTo(ss[0], ss[1]); }
+    }
+    g.stroke();
+
+    /* --- the band, and the water in it, quad by quad back to front ------- */
+    var Lx = -0.5, Ly = 0.68, Lz = -0.54, Hx = -0.24, Hy = 0.4, Hz = -0.88;
+    var hl = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hl; Hy /= hl; Hz /= hl;
+    var clipQ = [[0, 0], [0, 1], [1, 1], [1, 0]];
+    for (k = 0; k < order2.length; k++) {
+      var qk = order2[k], r0 = (qk / NV) | 0, e0 = qk % NV, j0 = Math.floor((r0 + 0.5) / SUBR) % GP;
+      var rc = Math.min(GE - 1, Math.floor((e0 + 0.5) / SUBE));
+      if (r0 >= rowMax) continue;
+      var A = vx(r0, e0), B = vx(r0, e0 + 1), C = vx(r0 + 1, e0 + 1), D = vx(r0 + 1, e0);
+      var ux = KW[B * 3] - KW[A * 3], uy = KW[B * 3 + 1] - KW[A * 3 + 1], uz = KW[B * 3 + 2] - KW[A * 3 + 2];
+      var wx = KW[D * 3] - KW[A * 3], wy = KW[D * 3 + 1] - KW[A * 3 + 1], wz = KW[D * 3 + 2] - KW[A * 3 + 2];
+      var nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
+      var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      nx /= nl; ny /= nl; nz /= nl;
+      var lam = Math.min(1, Math.abs(nx * Lx + ny * Ly + nz * Lz));
+      var spT = Math.pow(Math.max(0, Math.abs(nx * Hx + ny * Hy + nz * Hz)), 22);
+      var cell = rc * GP + j0;
+      var hq = [KH[A], KH[B], KH[C], KH[D]];
+      var hc = (hq[0] + hq[1] + hq[2] + hq[3]) / 4, depth = Math.min(1, -hc / 4.2);
+      var base = mix(M.paper, mix(M.hair, M.muted, 0.45), 0.04 + 0.96 * Math.pow(1 - lam, 1.25));
+      var tnt = M.tint[cell] || null;
+      var tk = Math.max(0, depth - 0.06) / 0.94;   /* fades to nothing before the footprint edge */
+      var col = tnt && tk > 0 ? mix(base, tnt, Math.min(0.9, Math.pow(tk, 1.15) * 1.7)) : base;
+      col = mix(col, [255, 255, 255], spT * 0.8);
+      var inWin = rc >= R0W && rc < R1W && j0 >= C0W && j0 < C1W;
+      if (veil > 0 && inWin) col = mix(col, M.ink, 0.9 * veil);
+      g.fillStyle = css(col, fade);
+      /* each quad is pushed out from its centre by a hair, so neighbours overlap
+         and no paper shows through the antialiased seams */
+      var qx = (KS2[A * 3] + KS2[B * 3] + KS2[C * 3] + KS2[D * 3]) / 4, qy = (KS2[A * 3 + 1] + KS2[B * 3 + 1] + KS2[C * 3 + 1] + KS2[D * 3 + 1]) / 4;
+      var grow2 = function (vI, n) { var ex = KS2[vI * 3] - qx, ey = KS2[vI * 3 + 1] - qy, el = Math.sqrt(ex * ex + ey * ey) || 1; return n ? KS2[vI * 3 + 1] + ey / el * 0.45 : KS2[vI * 3] + ex / el * 0.45; };
+      g.beginPath();
+      g.moveTo(grow2(A, 0), grow2(A, 1)); g.lineTo(grow2(B, 0), grow2(B, 1)); g.lineTo(grow2(C, 0), grow2(C, 1)); g.lineTo(grow2(D, 0), grow2(D, 1));
+      g.closePath(); g.fill();
+      if ((e0 % (4 * SUBE)) === 0 || (r0 % (SUBR * 4)) === 0) {
+        g.strokeStyle = css(M.muted, 0.09 * fade); g.lineWidth = 0.5; g.stroke();
+      }
+
+      /* the water: the part of this quad below the level, as a skin at depth L */
+      if (!wet) continue;
+      var nw = 0, wc0 = -1;
+      for (b = 0; b < 4; b++) if (hq[b] <= lev) nw++;
+      if (!nw) continue;
+      var cands = [cell, Math.min(GE - 1, rc + 1) * GP + j0, rc * GP + (j0 + 1) % GP, Math.min(GE - 1, rc + 1) * GP + (j0 + 1) % GP];
+      for (b = 0; b < cands.length; b++) if (lab[cands[b]] >= 0 && (wc0 < 0 || H[cands[b]] < H[wc0])) wc0 = cands[b];
+      if (wc0 < 0) continue;
+      var poly = [];
+      for (b = 0; b < 4; b++) {
+        var b2 = (b + 1) & 3, ha = hq[b] - lev, hb = hq[b2] - lev;
+        if (ha <= 0) poly.push(clipQ[b]);
+        if ((ha <= 0) !== (hb <= 0)) {
+          var fr = ha / (ha - hb);
+          poly.push([clipQ[b][0] + (clipQ[b2][0] - clipQ[b][0]) * fr, clipQ[b][1] + (clipQ[b2][1] - clipQ[b][1]) * fr]);
+        }
+      }
+      var root = lab[wc0], lc = M.colour[root] || M.lake[0];
+      var deepW = Math.min(1, Math.max(0, lev - Math.min(hq[0], hq[1], hq[2], hq[3])) / 2.6);
+      g.beginPath();
+      if (nw === 4) {
+        g.moveTo(WS[A * 2], WS[A * 2 + 1]); g.lineTo(WS[B * 2], WS[B * 2 + 1]); g.lineTo(WS[C * 2], WS[C * 2 + 1]); g.lineTo(WS[D * 2], WS[D * 2 + 1]);
+      } else for (b = 0; b < poly.length; b++) {
+        tube((e0 + poly[b][1]) / SUBE, (r0 + poly[b][0]) / SUBR, Math.min(lev, 0.35), cc); toScr(cc, ss);
+        if (b) g.lineTo(ss[0], ss[1]); else g.moveTo(ss[0], ss[1]);
+      }
+      g.closePath();
+      var spW = Math.pow(Math.max(0, Math.abs(nx * Hx + ny * Hy + nz * Hz)), 12);
+      var fres = Math.pow(1 - Math.abs(nz), 3);
+      var caus = 0.5 + 0.5 * Math.sin(shimmer + r0 * 0.21 + e0 * 0.35) * Math.sin(shimmer * 0.6 - r0 * 0.11 + e0 * 0.5);
+      var wcol = mix(lc, M.paper, 0.28 - 0.2 * deepW + 0.12 * caus);
+      wcol = mix(wcol, [255, 255, 255], Math.min(1, spW * 0.85 + fres * 0.3));
+      if (hold > 0 && inWin && M.winRoots[root]) wcol = mix(wcol, lc, 0.35 * hold * pulse);
+      g.fillStyle = css(wcol, (0.7 + 0.24 * deepW) * fade);
+      g.fill();
+    }
+
+    /* --- the hidden window: its outline and the encoder's scan ------------- */
+    var edge = [];
+    for (j = C0W; j <= C1W - 1; j++) edge.push([R0W, j]);
+    for (i = R0W; i <= R1W - 1; i++) edge.push([i, C1W - 1]);
+    for (j = C1W - 1; j >= C0W; j--) edge.push([R1W - 1, j]);
+    for (i = R1W - 1; i >= R0W; i--) edge.push([i, C0W]);
+    var win0 = seg([T_VEIL[0] - 200, T_VEIL[0] + 400]) * (1 - seg([T_DRAIN[0], T_DRAIN[0] + 500]));
+    if (win0 > 0) {
+      g.setLineDash([4, 3]); g.lineDashOffset = REDUCED ? 0 : -tc / 60;
+      g.strokeStyle = css(veil > 0.3 ? M.paper : M.ink, 0.9 * win0 * fade); g.lineWidth = 1.4;
+      g.beginPath();
+      var pen = false;
+      for (a = 0; a < edge.length; a++) {
+        tube(edge[a][0], edge[a][1], Math.max(hAt(edge[a][0], edge[a][1]), wet ? Math.min(lev, 0.35) : -9) + 0.15, cc);
+        if (cc[2] > 6) { pen = false; continue; }   /* the far side of the tube */
+        toScr(cc, ss);
+        if (pen) g.lineTo(ss[0], ss[1]); else g.moveTo(ss[0], ss[1]);
+        pen = true;
+      }
+      g.stroke(); g.setLineDash([]);
+    }
+    if (veil > 0.05) {
+      var sw = REDUCED ? 0.5 : (tc / 1300) % 1, row = R0W + sw * (R1W - 1 - R0W);
+      g.strokeStyle = css(M.pred, 0.85 * veil * fade); g.lineWidth = 2;
+      g.beginPath(); var pen2 = false;
+      for (j = C0W; j <= C1W - 1; j++) {
+        tube(row, j, hAt(row, j) + 0.2, cc);
+        if (cc[2] > 6) { pen2 = false; continue; }
+        toScr(cc, ss);
+        if (pen2) g.lineTo(ss[0], ss[1]); else g.moveTo(ss[0], ss[1]);
+        pen2 = true;
+      }
+      g.stroke();
+    }
+
+    /* --- the objects arrive: each falls onto the tube where it belongs ----- */
+    if (tc < T_TURN[1] && !REDUCED) {
+      for (o = 0; o < M.parts.length; o++) {
+        var Pp = M.parts[o], ts = T_HIT[0] + 160 * o, prog = ease((tc - ts) / 650);
+        if (prog <= 0) continue;
+        var tcol = M.type[Pp.type];
+        var hitC = tube(Math.max(0, Math.min(GE - 1, Pp.ci)), Pp.cj, 0, [0, 0, 0]);
+        var hit = toScr(hitC, [0, 0, 0]), dxs = hit[0] - CX, dys = hit[1] - CY, dls = Math.sqrt(dxs * dxs + dys * dys) || 1;
+        var src = [hit[0] + dxs / dls * 60, hit[1] + dys / dls * 60];
+        var trackA = 1 - seg([T_TURN[0], T_TURN[1]]);
+        var hx = src[0] + (hit[0] - src[0]) * prog, hy = src[1] + (hit[1] - src[1]) * prog;
+        g.strokeStyle = css(tcol, (Pp.type === 2 ? 0.6 : 0.95) * trackA * fade);
+        g.lineWidth = Pp.type === 2 ? 1 + Math.min(1.8, Pp.pt / 180) : 1.6;
+        if (Pp.type === 3) g.setLineDash([2, 4]);
+        g.beginPath(); g.moveTo(src[0], src[1]); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+        if (prog < 1) {
+          g.fillStyle = css(tcol, 0.3 * trackA * fade); g.beginPath(); g.arc(hx, hy, 5.5, 0, TAU); g.fill();
+          g.fillStyle = css(tcol, trackA * fade); g.beginPath(); g.arc(hx, hy, 2.2, 0, TAU); g.fill();
+        } else {
+          var ring = Math.min(1, (tc - ts - 650) / 800);
+          if (ring < 1) {
+            g.strokeStyle = css(tcol, 0.85 * (1 - ring) * fade); g.lineWidth = 1.4;
+            g.beginPath(); g.arc(hit[0], hit[1], 3 + 16 * ease(ring), 0, TAU); g.stroke();
+          }
+        }
+      }
+    }
+
+    /* --- rain, and ripples where it lands ---------------------------------- */
+    if (rain > 0 && rain < 1 && !REDUCED) {
+      var span = T_RAIN[1] - T_RAIN[0];
+      for (a = 0; a < M.drops.length; a++) {
+        var dr = M.drops[a], tl = T_RAIN[0] + dr.t * (span - 600), age = tc - tl;
+        if (age < -560 || age > 700) continue;
+        tube(dr.ci, dr.cj, Math.max(hAt(dr.ci, Math.round(dr.cj)), wet ? Math.min(lev, 0.35) : -9), cc);
+        if (cc[2] > 0) continue;
+        toScr(cc, ss);
+        if (age < 0) {
+          var fy = ss[1] + age * 0.16;
+          g.strokeStyle = css(M.lake[0], 0.55 * fade); g.lineWidth = 1;
+          g.beginPath(); g.moveTo(ss[0], fy - 8 * dr.s); g.lineTo(ss[0], fy); g.stroke();
+        } else {
+          var rr2 = ease(age / 700);
+          g.strokeStyle = css(M.paper, 0.85 * (1 - rr2) * fade); g.lineWidth = 0.9;
+          g.beginPath(); g.arc(ss[0], ss[1], 1.5 + 6 * rr2, 0, TAU); g.stroke();
+        }
+      }
+    }
+
+    /* --- the elder rule, made visible: a flash where two lakes meet ------- */
+    if (wet) {
+      var flashAt = function (cellF, levF, colF, big) {
+        var lo = T_OVER[0], hi = T_SUB[1];
+        for (b = 0; b < 26; b++) { var md = (lo + hi) / 2; if (levAt(md) < levF) lo = md; else hi = md; }
+        var ag = REDUCED ? 99999 : tc - hi;
+        if (ag < 0 || ag > 1400 || tc > T_DRAIN[0]) return;
+        tube((cellF / GP) | 0, cellF % GP, Math.min(lev, 0.35) + 0.2, cc);
+        toScr(cc, ss);
+        var e = ease(ag / 1400), R = big ? 140 : 34;
+        g.strokeStyle = css(colF, 0.95 * (1 - e) * fade); g.lineWidth = big ? 3 : 2;
+        g.beginPath(); g.arc(ss[0], ss[1], 3 + R * e, 0, TAU); g.stroke();
+        g.strokeStyle = css(colF, 0.5 * (1 - e) * fade); g.lineWidth = 1;
+        g.beginPath(); g.arc(ss[0], ss[1], 2 + R * 0.55 * e, 0, TAU); g.stroke();
+        g.fillStyle = css(M.paper, 0.95 * (1 - e) * fade);
+        g.beginPath(); g.arc(ss[0], ss[1], big ? 3.5 : 2.4, 0, TAU); g.fill();
+      };
+      for (a = 0; a < M.merges.length; a++) flashAt(M.merges[a].cell, M.merges[a].lev, M.colour[M.merges[a].elder] || M.lake[0], false);
+      flashAt(M.births[0], 0, M.colour[M.births[0]] || M.lake[0], true);
+    }
+
+    /* --- the guess: Alcyone's basin-count probabilities for the window ----- */
+    var bars = seg(T_BARS) * (1 - seg([T_DRAIN[0], T_DRAIN[0] + 600]));
+    g.strokeStyle = css(M.hair, fade); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(BX0 - 18, BY + 0.5); g.lineTo(BX0 + 7 * BDX + 18, BY + 0.5); g.stroke();
+    for (a = 0; a < PROBS.length; a++) {
+      var bx0 = BX0 + a * BDX, gh = Math.max(1.5, BH * PROBS[a] / 0.7);
+      g.setLineDash([2, 3]); g.strokeStyle = css(M.hair, (1 - bars) * fade); g.lineWidth = 1;
+      g.strokeRect(bx0 - 9 + 0.5, BY - gh + 0.5, 17, gh - 1); g.setLineDash([]);
+      var bh = Math.max(1.5, gh * bars);
+      var bcol = a === 3 ? M.pred : a === 2 ? mix(M.pred, M.paper, 0.35) : M.hair;
+      g.fillStyle = css(bcol, (a === 3 || a === 2 ? 0.95 : 0.7) * fade);
+      g.fillRect(bx0 - 9, BY - bh, 18, bh);
+    }
+    if (checked > 0) {
+      var cxk = BX0 + M.nWin * BDX, cyk = BY - BH * PROBS[M.nWin] / 0.7 - 30;
+      g.fillStyle = css(M.good, 0.12 * checked * fade);
+      g.beginPath(); g.arc(cxk, cyk, 11 + 3 * pulse, 0, TAU); g.fill();
+      g.strokeStyle = css(M.good, 0.95 * checked * fade); g.lineWidth = 2;
+      g.beginPath(); g.arc(cxk, cyk, 8, 0, TAU); g.stroke();
+      g.beginPath(); g.moveTo(cxk - 3.5, cyk); g.lineTo(cxk - 0.8, cyk + 3); g.lineTo(cxk + 4, cyk - 3.5); g.stroke();
+    }
+  }
+
   var RENDER = { caustic: caustic, units: units, funnel: funnel,
                  transport: transport, collapse: collapse,
                  witness: witness, gather: gather,
@@ -10334,7 +10959,8 @@
                  grant: grant,
                  linking: linking,
                  asmodeus: asmodeus,
-                 spikes: spikes };
+                 spikes: spikes,
+                 watershed: watershed };
 
   /* ------------------------------------------------------------------ */
   var live = [];
