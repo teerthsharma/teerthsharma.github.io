@@ -97,6 +97,11 @@ tangle, Python, on PyPI. Photograph a pile of cables and get an integer with a p
 planimeter, Python, on PyPI. Three integers for any geometry file: pieces, enclosed
   faces, Euler characteristic. 495 exact, 33 refused, 0 wrong on 528 constructed
   drawings. shapely.polygonize_full returns 336 wrong on the same files and refuses none.
+Alcyone-W, Python, weights on Hugging Face (huggingface.co/teerthsharma/Alcyone-W). A JEPA
+  whose target is the watershed of a hidden window of a real CMS collision, computed by an exact
+  union-find flood instead of a teacher network. 5.9M trained parameters beside a frozen
+  Galactica-6.7B. Hidden-window basin count 0.945 against 0.572 for the majority guess; the
+  pre-registered bars were not met and a plain kinematics MLP beats it on both answerable probes.
 resolvent, Python and Lean 4. Softmax attention and Markov path composition are the same
   operator. 134 theorems, 41 lemmas, 0 sorry, 69 corner tests passing.
 Asmodeus, Python reference and Lean 4 proofs, phase 1. A softmax weight over a bank of eras,
