@@ -366,21 +366,21 @@
     var SWARM_SIZE = 0.42, SWARM_ALPHA = 0.3;
 
     var ACHIEVEMENTS = [
-      { org: 'google-deepmind/mujoco #3396', num: '1,281.6x', label: 'less scratch memory', sub: 'island discovery, ntree 4,096', shape: 'quadratic' },
-      { org: 'google-deepmind/mujoco_warp #1541', num: '1.513x', label: 'faster island discovery', sub: '2,048 worlds, 247,308 active EFC rows', shape: 'twobars' },
-      { org: 'google-deepmind/mujoco #3450', num: '15,361x', label: 'fewer probes', sub: 'convex hull graph construction, V 40,962', shape: 'nested' },
+      { org: 'google-deepmind/mujoco #3396', num: '1,281.6x', label: 'less scratch memory', sub: '84 MB → 66 KB', shape: 'quadratic' },
+      { org: 'google-deepmind/mujoco_warp #1541', num: '1.513x', label: 'faster island discovery', sub: 'the same fix, on the GPU', shape: 'twobars' },
+      { org: 'google-deepmind/mujoco #3450', num: '15,361x', label: 'fewer probes', sub: 'meshes load in 71 ms, not 134', shape: 'nested' },
       { org: 'google/highway #3244', num: '65.5x', label: 'fewer comparisons', sub: 'one million keys', shape: 'densesparse' },
-      { org: 'google/XNNPACK #10801', num: '6.42%', label: 'lower peak memory', sub: 'MobileNet V1, 23.862980 to 22.331730 MiB', shape: 'arena' },
-      { org: 'tensorflow/tensorflow #124410', num: '4 to 3', label: 'control edges, correctly', sub: 'transitive reduction of collective control edges', shape: 'chain' },
-      { org: 'NVIDIA/NeMo-Relay #481', num: '23 files', label: 'one scaffold, not one profile per task', sub: 'learning key no longer fragments', shape: 'collapse' },
-      { org: 'triton-lang/kernels #22', num: '804 lines', label: 'a sparse attention kernel, merged', sub: 'topology derived block schedule, 17 tests passing', shape: 'triangle' },
-      { org: 'openxla/xla #46539', num: '5 lines', label: 'deterministic GPU codegen', sub: 'the same program stopped compiling two ways', shape: 'fork' },
-      { org: 'dsx-ai-factory/topograph #432', num: '4 files', label: 'permissions gated to what applies', sub: 'cluster wide RBAC narrowed by engine and provider', shape: 'gate' },
-      { org: 'facebook/pyrefly #4180', num: '208 SCCs', label: 'a regression pinned so it cannot return', sub: 'capped recheck propagation, caught in one Rust test', shape: 'chainlong' },
-      { org: 'open2c/polychrom #79', num: '11 of 11', label: 'linking numbers with the right sign', sub: 'up from 1 of 11 against the Gauss integral', shape: 'hopf' },
-      { org: 'boykopovar/AnyPS5 #12609', num: '1 per stall', label: 'frame-time spikes counted once', sub: '0 differences from an oracle on 60,000 series', shape: 'stall' },
-      { org: 'meta/zstd #4724', num: '51 to 0', label: 'wrong dictionary segments deleted', sub: '6 + 15 + 30 over lib/ at 48, 96, 192 KB', shape: 'slots' },
-      { org: 'NVIDIA/warp #2421', num: '179x', label: 'faster graph coloring', sub: 'Newton, 96,848 particles, 2.36 s to 13.2 ms', shape: 'staircase' }
+      { org: 'google/XNNPACK #10801', num: '6.42%', label: 'lower peak memory', sub: 'on-device AI, less memory', shape: 'arena' },
+      { org: 'tensorflow/tensorflow #124410', num: '4 to 3', label: 'waits, as it should be', sub: 'one wait too many, removed', shape: 'chain' },
+      { org: 'NVIDIA/NeMo-Relay #481', num: '23 files', label: 'an agent that learns', sub: 'the agent now builds up learning', shape: 'collapse' },
+      { org: 'triton-lang/kernels #22', num: '3.48x', label: 'faster attention', sub: '3.48× faster at long context', shape: 'triangle' },
+      { org: 'openxla/xla #46539', num: '5 lines', label: 'deterministic GPU codegen', sub: 'same model, same GPU code', shape: 'fork' },
+      { org: 'dsx-ai-factory/topograph #432', num: '4 files', label: 'permissions gated to what applies', sub: 'only the access it needs', shape: 'gate' },
+      { org: 'facebook/pyrefly #4180', num: '208 modules', label: 'in one test pin a crash', sub: 'a crash that cannot return quietly', shape: 'chainlong' },
+      { org: 'open2c/polychrom #79', num: '11 of 11', label: 'linking numbers with the right sign', sub: 'up from 1 of 11', shape: 'hopf' },
+      { org: 'boykopovar/AnyPS5 #12609', num: '1 per stall', label: 'frame-time spikes counted once', sub: 'one stall, one line', shape: 'stall' },
+      { org: 'meta/zstd #4724', num: '51 to 0', label: 'wrong dictionary segments deleted', sub: 'zstd stops deleting the wrong data', shape: 'slots' },
+      { org: 'NVIDIA/warp #2421', num: '179x', label: 'faster graph coloring', sub: '2.36 s → 13.2 ms', shape: 'staircase' }
     ];
 
     var CHAIN_NODES = [4, 14, 24, 34];

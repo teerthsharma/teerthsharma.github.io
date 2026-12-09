@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Teerth Sharma: Performance Engineer, GPU Kernels and ML Infrastructure">
-<meta property="og:description" content="Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta. Sixteen landed contributions: memory, speed, determinism, correctness and least privilege.">
+<meta property="og:description" content="I make the software billions use faster, leaner and right. 16 fixes merged at Google DeepMind, Google, NVIDIA, Meta, OpenAI's Triton and TensorFlow.">
 <meta property="og:url" content="https://teerth.dev/">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -63,7 +63,8 @@
     <div class="hero--split">
       <div class="hero__copy">
         <h1 class="hero__h1">Hi, I'm Teerth Sharma.</h1>
-        <p class="hero__sub muted">A twenty year old tech lover who likes turning maths and ideas into solid code. Some of those ideas now live inside the codebases of companies like these.</p>
+        <p class="hero__sub muted">I make the software billions use faster, leaner and right. I just love technology.</p>
+        <p class="hero__sub muted">16 fixes merged at Google DeepMind, Google, NVIDIA, Meta, OpenAI's Triton and TensorFlow.</p>
         <p class="hero__note"><a class="btn--text" href="work.html">See the personal work</a></p>
       </div>
       <div class="hero__proof">
@@ -407,8 +408,8 @@
 </noscript>
 <section class="band" id="upstream">
   <div class="wrap">
-    <h2>What I fixed, and where.</h2>
-    <p>Sixteen landed contributions. Every number below was measured on a named machine against a control, and every one of them sits in a merged diff or on the default branch it targets.</p>
+    <h2>Merged fixes.</h2>
+    <p>What was broken, and what it does now.</p>
     <div class="grid grid--3">
       <article class="card" id="pr-mujoco-warp-1541">
 <div class="card__text">
@@ -416,21 +417,12 @@
           <a href="https://github.com/google-deepmind/mujoco_warp/pull/1541"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco_warp #1541</span>
         </div>
-        <h3 class="card__title">MuJoCo Warp: a linear-memory GPU disjoint-set union</h3>
-        <p class="card__body">I found that the GPU island-discovery kernel carried the same quadratic memory shape onto the device. I replaced it with a linear-memory disjoint-set union.</p>
+        <h3 class="card__title">MuJoCo Warp: the same fix, on the GPU</h3>
+        <p class="card__body">The GPU version carried the same memory blow-up. Now it doesn't.</p>
         
-        <p class="card__cap mono">156.738 us to 101.097 us. Scratch 7,929,856 bytes to 180,224.</p>
-        <ul class="tags"><li class="tag tag--lang">Python</li><li class="tag tag--class">memory O(n^2) to O(n)</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>99% interval 1.406x to 1.584x</li>
-            <li>faster in 91 of 93 valid pairs, median dense/DSU ratio 2.40</li>
-            <li>exact match against the dense kernels in every block</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">1.5× faster. 7.9 MB → 180 KB.</p>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco_warp/pull/1541">google-deepmind/mujoco_warp #1541</a>
-          <a class="card__link card__page" href="/mujoco-warp-1541">Full write-up: /mujoco-warp-1541</a>
+          <a class="card__link card__page" href="/mujoco-warp-1541">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -457,20 +449,12 @@
           <a href="https://github.com/NVIDIA/NeMo-Relay/pull/481"><img src="assets/org/NVIDIA.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into NVIDIA/NeMo-Relay #481</span>
         </div>
-        <h3 class="card__title">NVIDIA NeMo-Relay: one scaffold, not one profile per task</h3>
-        <p class="card__body">I found the learning key included the first user message, so one unchanging system prompt and tool schema fragmented into a new profile per task and observations never accumulated. I keyed it on the stable scaffold instead, with a fingerprint gate that fails closed.</p>
+        <h3 class="card__title">NVIDIA NeMo-Relay: an agent that finally learns</h3>
+        <p class="card__body">The agent treated every task as new, so it never built up learning. Now one setup shares one profile.</p>
         
-        <p class="card__cap mono">One unchanging scaffold now keys to one profile instead of one per task. 23 files.</p>
-        <ul class="tags"><li class="tag tag--lang">Rust</li><li class="tag tag--class">cache keying</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>18 test files, 938 lines of tests added</li>
-            <li>the gate fails closed on legacy, missing, shorter and mismatched fingerprints</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">1 profile per setup, not 1 per task.</p>
           <a class="card__link" href="https://github.com/NVIDIA/NeMo-Relay/pull/481">NVIDIA/NeMo-Relay #481</a>
-          <a class="card__link card__page" href="/nemo-relay-481">Full write-up: /nemo-relay-481</a>
+          <a class="card__link card__page" href="/nemo-relay-481">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -499,21 +483,12 @@
           <a href="https://github.com/triton-lang/kernels/pull/22"><img src="assets/org/openai.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into triton-lang/kernels #22</span>
         </div>
-        <h3 class="card__title">Triton: a topology-derived sparse attention kernel</h3>
-        <p class="card__body">I built a forward-only Triton kernel that schedules causal attention blocks by a topology-derived salience score, instead of scanning every block in the lower triangle.</p>
+        <h3 class="card__title">Triton: attention that skips what doesn't matter</h3>
+        <p class="card__body">A new attention kernel that only computes the blocks that matter.</p>
         
-        <p class="card__cap mono">A topology derived sparse attention kernel. 804 lines added, 17 tests passing.</p>
-        <ul class="tags"><li class="tag tag--lang">Python, Triton</li><li class="tag tag--class">new kernel</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>17 tests passed</li>
-            <li>correctness checked for 2D and for batched and headed inputs</li>
-            <li>benchmark runner checked in so the table reproduces</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">3.48× faster at long context.</p>
           <a class="card__link" href="https://github.com/triton-lang/kernels/pull/22">triton-lang/kernels #22</a>
-          <a class="card__link card__page" href="/triton-kernels-22">Full write-up: /triton-kernels-22</a>
+          <a class="card__link card__page" href="/triton-kernels-22">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -539,27 +514,17 @@
           <a href="https://github.com/google-deepmind/mujoco/pull/3396"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco #3396</span>
         </div>
-        <h3 class="card__title">MuJoCo: quadratic scratch in island discovery</h3>
-        <p class="card__body">Island discovery was allocating scratch that grew with the square of the tree count. I rebuilt it to compute the same partition from a disjoint-set forest, so the allocation grows linearly instead.</p>
+        <h3 class="card__title">MuJoCo: memory that no longer explodes</h3>
+        <p class="card__body">Robot physics memory grew with the square of the scene. Now it grows in a straight line.</p>
         
-        <p class="card__cap mono">84,033,568 bytes to 65,568 at ntree 4,096. 1,281.6x less.</p>
+        <p class="card__cap mono">84 MB → 66 KB. 1,281× less.</p>
         <div class="slider">
           <label for="ntree-range">ntree</label>
           <input class="slider__input" type="range" id="ntree-range" min="64" max="4096" value="4096" step="4" aria-describedby="ntree-readout">
           <span class="slider__out" id="ntree-readout">ntree = 4,096, scratch 84,033,568 B to 65,568 B</span>
         </div>
-        <ul class="tags"><li class="tag tag--lang">C and C++</li><li class="tag tag--class">memory O(n^2) to O(n)</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>1,851 of 1,851 CTest entries passed</li>
-            <li>300 of 300 shuffled island executions</li>
-            <li>59 of 59 parity checks over 10,000 generated hypergraphs</li>
-            <li>maximum relative error 0</li>
-            </ul>
-          </details>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco/pull/3396">google-deepmind/mujoco #3396</a>
-          <a class="card__link card__page" href="/mujoco-3396">Full write-up: /mujoco-3396</a>
+          <a class="card__link card__page" href="/mujoco-3396">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -588,20 +553,12 @@
           <a href="https://github.com/tensorflow/tensorflow/pull/124410"><img src="assets/org/tensorflow.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into tensorflow/tensorflow #124410</span>
         </div>
-        <h3 class="card__title">TensorFlow: a missing back-propagation in transitive reduction</h3>
-        <p class="card__body">I traced a correctness bug: transitive reduction was documented as full reachability but never back-propagated, so a redundant control edge with a longer alternate path survived the prune. I fixed the back-propagation so the prune removes it.</p>
+        <h3 class="card__title">TensorFlow: one wait too many</h3>
+        <p class="card__body">GPU operations waited on each other one more time than they had to.</p>
         
-        <p class="card__cap mono">Four control edges emitted where the unique transitive reduction is three.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">correctness</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>the defect reproduced from the existing VLOG output</li>
-            <li>the unique transitive reduction derived by hand and asserted</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">4 waits → 3.</p>
           <a class="card__link" href="https://github.com/tensorflow/tensorflow/pull/124410">tensorflow/tensorflow #124410</a>
-          <a class="card__link card__page" href="/tensorflow-124410">Full write-up: /tensorflow-124410</a>
+          <a class="card__link card__page" href="/tensorflow-124410">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -633,20 +590,12 @@
           <a href="https://github.com/dsx-ai-factory/topograph/pull/432"><img src="assets/org/topograph.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into dsx-ai-factory/topograph #432</span>
         </div>
-        <h3 class="card__title">NVIDIA topograph: gating cluster wide RBAC to the rules that apply</h3>
-        <p class="card__body">The API server ClusterRole rendered the same Kubernetes RBAC rules regardless of engine and provider, so an install that never reached the Kubernetes API, for example provider test with engine slurm, was still granted pods list, nodes get and list, and daemonsets get, cluster wide. I gated each rule on engine.name and provider.name.</p>
+        <h3 class="card__title">NVIDIA Topograph: only the access it needs</h3>
+        <p class="card__body">Every install got cluster-wide access it didn't need. Now it gets only what its setup uses.</p>
         
-        <p class="card__cap mono">145 lines changed across 4 files. pods, nodes and daemonsets access no longer granted cluster wide.</p>
-        <ul class="tags"><li class="tag tag--lang">YAML, Helm</li><li class="tag tag--class">least privilege</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>chart snapshot tests updated across 4 files</li>
-            <li>each rule gated on engine.name and provider.name</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">Cluster-wide access → only where it applies.</p>
           <a class="card__link" href="https://github.com/dsx-ai-factory/topograph/pull/432">dsx-ai-factory/topograph #432</a>
-          <a class="card__link card__page" href="/topograph-432">Full write-up: /topograph-432</a>
+          <a class="card__link card__page" href="/topograph-432">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -672,21 +621,12 @@
           <a href="https://github.com/google/highway/pull/3244"><img src="assets/org/google.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google/highway #3244</span>
         </div>
-        <h3 class="card__title">Google Highway: pruned collisions by slice structure</h3>
-        <p class="card__body">I noticed the collision and scan tests were comparing key pairs the slice structure had already ruled out. I pruned by structure so those pairs never reach the compare.</p>
+        <h3 class="card__title">Google Highway: skip pairs that can never collide</h3>
+        <p class="card__body">Tests compared pairs of keys that could never collide. Now they don't.</p>
         
-        <p class="card__cap mono">894,081,141 comparisons to 13,643,737 at one million keys. 65.5x.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">pairwise scan pruned by structure, exact rejection</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>atomic counters in the pairwise check, whole builds</li>
-            <li>6 paired interleaved runs</li>
-            <li>equal duplicate counts on both builds</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">894M → 13.6M comparisons. 65×.</p>
           <a class="card__link" href="https://github.com/google/highway/pull/3244">google/highway #3244</a>
-          <a class="card__link card__page" href="/highway-3244">Full write-up: /highway-3244</a>
+          <a class="card__link card__page" href="/highway-3244">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -713,21 +653,12 @@
           <a href="https://github.com/google/XNNPACK/pull/10801"><img src="assets/org/google.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google/XNNPACK #10801</span>
         </div>
-        <h3 class="card__title">XNNPACK: reusing the leading gap in the memory planner</h3>
-        <p class="card__body">I found the memory planner never considered the free gap sitting before the first live block. I made it reuse that leading gap, which lowers peak workspace.</p>
+        <h3 class="card__title">XNNPACK: unused memory, put to work</h3>
+        <p class="card__body">The on-device AI engine left a free block of memory unused. Now it reuses it.</p>
         
-        <p class="card__cap mono">MobileNet V1 peak 23.862980 to 22.331730 MiB. Workspace 144 MiB to 112 MiB.</p>
-        <ul class="tags"><li class="tag tag--lang">C++ and C</li><li class="tag tag--class">allocation policy, no asymptotic change claimed</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>memory-planner-test 23 of 23 passed</li>
-            <li>30 randomized baseline and candidate MobileNet pairs</li>
-            <li>identical output hashes through the public API</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">MobileNet workspace 144 → 112 MiB.</p>
           <a class="card__link" href="https://github.com/google/XNNPACK/pull/10801">google/XNNPACK #10801</a>
-          <a class="card__link card__page" href="/xnnpack-10801">Full write-up: /xnnpack-10801</a>
+          <a class="card__link card__page" href="/xnnpack-10801">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -753,20 +684,12 @@
           <a href="https://github.com/facebook/pyrefly/pull/4180"><img src="assets/org/facebook.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">landed in facebook/pyrefly #4180</span>
         </div>
-        <h3 class="card__title">Pyrefly: pinning a 208-module recheck propagation panic</h3>
-        <p class="card__body">An export change can consume the 100 epoch incremental budget, produce another export change during forced invalidation, and reach commit with that change still pending. I generated a chain of 208 two-module strongly connected components inside one Rust test and recorded the resulting Transaction has uncommitted changes failure with should_panic, so the bug is pinned rather than argued about.</p>
+        <h3 class="card__title">Pyrefly: a crash that can't come back quietly</h3>
+        <p class="card__body">One change could crash Meta's type checker on big projects. Now a test catches it.</p>
         
-        <p class="card__cap mono">208 two-module SCCs chained in one Rust test. The failure is pinned at the end with should_panic.</p>
-        <ul class="tags"><li class="tag tag--lang">Rust</li><li class="tag tag--class">regression pinned</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>a chain of 208 two-module SCCs generated inside one Rust test</li>
-            <li>the failure pinned with should_panic so it cannot return quietly</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">Pinned by a 208-module test.</p>
           <a class="card__link" href="https://github.com/facebook/pyrefly/pull/4180">facebook/pyrefly #4180</a>
-          <a class="card__link card__page" href="/pyrefly-4180">Full write-up: /pyrefly-4180</a>
+          <a class="card__link card__page" href="/pyrefly-4180">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -792,20 +715,12 @@
           <a href="https://github.com/google-deepmind/mujoco/pull/3450"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco #3450</span>
         </div>
-        <h3 class="card__title">MuJoCo: an inverted point-id table for convex hulls</h3>
-        <p class="card__body">Convex hull graph construction was scanning every pair of points to find a match. I built an inverted point-id table that finds it directly instead.</p>
+        <h3 class="card__title">MuJoCo: meshes load in half the time</h3>
+        <p class="card__body">Loading a mesh checked every point against every other. Now it is one lookup.</p>
         
-        <p class="card__cap mono">16 lines added. 15,361x fewer probes at V=40,962. Cold load 134.400 ms to 71.163 ms.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">probes O(V^2) to O(V)</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>probe counters compiled into the loop on main</li>
-            <li>graph checksums identical at every size</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">Load 134 ms → 71 ms. 16 lines.</p>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco/pull/3450">google-deepmind/mujoco #3450</a>
-          <a class="card__link card__page" href="/mujoco-3450">Full write-up: /mujoco-3450</a>
+          <a class="card__link card__page" href="/mujoco-3450">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -831,20 +746,12 @@
           <a href="https://github.com/openxla/xla/pull/46539"><img src="assets/org/openxla.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">landed in openxla/xla #46539</span>
         </div>
-        <h3 class="card__title">XLA: deterministic GPU codegen in reduction grouping</h3>
-        <p class="card__body">GroupDisjointReductions iterated a hash set to choose which value survived each union-find merge, so the order of grouped_roots depended on hash iteration order and the same XLA program could emit different GPU code between runs. I made the order deterministic in five lines.</p>
+        <h3 class="card__title">XLA: same model, same GPU code, every time</h3>
+        <p class="card__body">The same model, compiled twice, could produce two different GPU programs. Now always one.</p>
         
-        <p class="card__cap mono">Five lines. Same program, two outputs before, one stable output after. XLA compiles for JAX and TensorFlow.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">determinism</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 2 ways</summary>
-            <ul class="ev__list">
-            <li>five lines across two files</li>
-            <li>the same program now emits the same GPU code on every run</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">2 outputs → 1. 5 lines.</p>
           <a class="card__link" href="https://github.com/openxla/xla/pull/46539">openxla/xla #46539</a>
-          <a class="card__link card__page" href="/openxla-46539">Full write-up: /openxla-46539</a>
+          <a class="card__link card__page" href="/openxla-46539">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -873,21 +780,12 @@
           <a href="https://github.com/open2c/polychrom/pull/79"><img src="assets/org/open2c.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into open2c/polychrom #79</span>
         </div>
-        <h3 class="card__title">polychrom: the sign of the linking number, put right</h3>
-        <p class="card__body">polychrom simulates chromosomes as polymers, and getLinkingNumber says whether two closed chains are linked and which way. It summed the signed crossings into L and returned -L/2, so every linked pair came back with the opposite sign to the Gauss linking number and to its own docstring. I made it return L/2, released the new[] buffers with delete[], freed a buffer that leaked, and added a test that pins the sign.</p>
+        <h3 class="card__title">polychrom: tangled chromosomes, right way round</h3>
+        <p class="card__body">The chromosome simulator reported linked loops with the wrong sign.</p>
         
-        <p class="card__cap mono">11 of 11 pairs agree with a Gauss-Legendre integral, up from 1 of 11. pytest 64/64 to 65/65.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">sign convention</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>11 pairs against a Gauss-Legendre double integral: Hopf link in four orientations, T(2,2), T(2,4), T(2,6) in both chiralities, unlinked rings</li>
-            <li>test_hopf_link_sign: -1 for the test's Hopf link, +1 with one ring reversed, and it fails on master</li>
-            <li>valgrind on a 30-point Hopf link: 16 mismatched free() contexts to 0, definitely lost 3,192 bytes to 2,712</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">1/11 correct → 11/11.</p>
           <a class="card__link" href="https://github.com/open2c/polychrom/pull/79">open2c/polychrom #79</a>
-          <a class="card__link card__page" href="/polychrom-79">Full write-up: /polychrom-79</a>
+          <a class="card__link card__page" href="/polychrom-79">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -922,22 +820,12 @@
           <a href="https://github.com/boykopovar/AnyPS5/pull/12609"><img src="assets/org/anyps5.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into boykopovar/AnyPS5 #12609</span>
         </div>
-        <h3 class="card__title">AnyPS5: a stall reported once, not once per frame</h3>
-        <p class="card__body">AnyPS5 ports PS5 executables to Linux and Windows, and trace_digest.py turns a frame trace into the digest an issue or a pull request carries. Its slowest frames were ranked one frame at a time, so a stall several frames long took several lines and pushed the next stall off the list. I added persistent spikes: the 0-dimensional persistence of the frame-time series under a falling threshold, one union-find pass. Each stall is listed once, with its height above the fastest frame that separates it from a longer one.</p>
+        <h3 class="card__title">AnyPS5: one stall, one line</h3>
+        <p class="card__body">One long stall showed up as four slow frames and hid the next one. Now each stall is listed once.</p>
         
-        <p class="card__cap mono">Reviewers measured 0 differences from a brute-force oracle on 60,000 random series, and 10^6 frames in 2.1 s. 79 tests passing.</p>
-        <ul class="tags"><li class="tag tag--lang">Python</li><li class="tag tag--class">persistent homology</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>79 tests in tools/tests/test_trace_digest.py and tools/check_conventions.py, passing on Linux, macOS arm64 and Windows 11, Python 3.9 to 3.15, across four reviewers</li>
-            <li>a brute-force oracle on 60,000 random series: 0 differences; every series of length 0 to 8 over values 0 to 3, 87,381 of them, agrees</li>
-            <li>a public capture, 167,752 events and 177 presents: the 2,400.9 ms stall at present 755 is listed once, and all 55 peaks match the oracle</li>
-            <li>plateaus, shoulders, ties, flat and empty series pinned in five tests, including a plateau merged into one stall and a shoulder measured against its saddle</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">4 lines per stall → 1.</p>
           <a class="card__link" href="https://github.com/boykopovar/AnyPS5/pull/12609">boykopovar/AnyPS5 #12609</a>
-          <a class="card__link card__page" href="/anyps5-12609">Full write-up: /anyps5-12609</a>
+          <a class="card__link card__page" href="/anyps5-12609">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -974,22 +862,12 @@
           <a href="https://github.com/tensorflow/tensorflow/pull/128930"><img src="assets/org/tensorflow.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into tensorflow/tensorflow #128930</span>
         </div>
-        <h3 class="card__title">TensorFlow NMS: padding that outranked real detections</h3>
-        <p class="card__body">Combined NMS prefilled its output with padding at score -1.0, then sorted by score alone, so any real detection scoring below -1.0 lost its slot to the padding and ties came back in heap order. I made the order total: real before padding, then score, class and box index. Packing candidates into 64-bit heap keys and sorting only the emitted prefix paid for it.</p>
+        <h3 class="card__title">TensorFlow: real detections come first</h3>
+        <p class="card__body">Empty padding could outrank real object detections. Now it can't, and it's faster.</p>
         
-        <p class="card__cap mono">Scores [-2, -3, -4] with b2 suppressed returned [-1.0, -2] instead of [-2, -3].</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">correctness</li><li class="tag tag--class">performance</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>an O(n²) oracle: all 35,018 cases match, where master missed 10,302 (10 of 18 named cases, 1,459 of 5,000 tie-rich, 8,833 of 30,000 inputs with NaN, ±inf, ±0.0 and zero-area boxes)</li>
-            <li>median of 61 runs × 3 on a pinned core: 22% faster on detection-like inputs, 24% on 4000×90, 25% padding-heavy; all-equal scores 41% slower</li>
-            <li>ASan and UBSan clean on g++ 15 and clang 21</li>
-            <li>four new CombinedNonMaxSuppressionOpTest cases, 19 CI checks passed</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">10,302 wrong cases → 0. 22% faster.</p>
           <a class="card__link" href="https://github.com/tensorflow/tensorflow/pull/128930">tensorflow/tensorflow #128930</a>
-          <a class="card__link card__page" href="/tensorflow-128930">Full write-up: /tensorflow-128930</a>
+          <a class="card__link card__page" href="/tensorflow-128930">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -1025,22 +903,12 @@
           <a href="https://github.com/meta/zstd/pull/4724"><img src="assets/org/facebook.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into meta/zstd #4724</span>
         </div>
-        <h3 class="card__title">zstd's dictionary trainer was deleting the wrong segment</h3>
-        <p class="card__body">The legacy dictionary trainer builds its segment table by fixpoint and tracks the entry it is about to absorb by array slot. Each merge ends with a rank sort that can move that slot, so the removal that followed deleted an unrelated live segment and left the absorbed one behind as a duplicate. I made the sort report the displacement and the fixpoint re-read the slot after both the sort and the removal. No API, format or ranking change.</p>
+        <h3 class="card__title">zstd: the trainer deleted the wrong data</h3>
+        <p class="card__body">zstd's dictionary trainer deleted the wrong piece of data. Now it deletes the right one.</p>
         
-        <p class="card__cap mono">Four inserts: dev kept only (300, 60); the segment at 1000 joined no merge and was deleted.</p>
-        <ul class="tags"><li class="tag tag--lang">C</li><li class="tag tag--class">correctness</li><li class="tag tag--class">compression</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>an executable port of zdict.c:137-545 over zstd's own lib/: wrongful deletions 6, 15 and 30 at 48, 96 and 192 KB, 0 at every size after</li>
-            <li>tests/fuzzer -i3000 3000/3000 and tests/zstreamtest -i1000 1001/1001, exit 0; an earlier run at -i5000 and -i2000 also exit 0</li>
-            <li>zstd --train-legacy over 49 headers, then compress and decompress each against the 55,860 B dictionary: 49/49 byte-identical</li>
-            <li>no new diagnostics under -Wall -Wextra -Wconversion -Wcast-qual -Wstrict-prototypes</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">51 wrong deletions → 0.</p>
           <a class="card__link" href="https://github.com/meta/zstd/pull/4724">meta/zstd #4724</a>
-          <a class="card__link card__page" href="/zstd-4724">Full write-up: /zstd-4724</a>
+          <a class="card__link card__page" href="/zstd-4724">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -1076,22 +944,12 @@
           <a href="https://github.com/NVIDIA/warp/pull/2421"><img src="assets/org/NVIDIA.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into NVIDIA/warp #2421</span>
         </div>
-        <h3 class="card__title">NVIDIA Warp graph coloring, no longer quadratic</h3>
-        <p class="card__body">Warp colours a graph one connected component at a time, and each time it finished one it looked for the next unvisited node starting from index 0. A graph with C components paid C scans over the visited prefix, so a scene full of isolated particles coloured in quadratic time. Visited nodes never become unvisited, so the first unvisited index only moves forward, and the scan now resumes from its last hit. Three lines, same node order, same colours.</p>
+        <h3 class="card__title">NVIDIA Warp: graph colouring, 179× faster</h3>
+        <p class="card__body">Colouring a simulation's graph took seconds. Now it takes milliseconds.</p>
         
-        <p class="card__cap mono">Newton coupled VBD-MPM, 96,848 particles: builder.color() 2.36 s to 13.2 ms.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">performance</li><li class="tag tag--class">simulation</li></ul>
-                  <details class="ev">
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>Newton example_vbd_mpm_coupled_solver, builder.color() only, one pinned core, 15 interleaved runs per side, median: 12,153 particles 53 ms to 8.8 ms, 28,774 219 ms to 9.4 ms, 96,848 2.36 s to 13.2 ms; colour groups hash-identical at all three</li>
-            <li>a new test, test_coloring_mcs_many_isolated_nodes: 20,000 nodes, a valid 3-colouring, every isolated node at colour 0; 97.6 ms to 0.15 ms on the same graph without its bridging edge (CPU, min of 7)</li>
-            <li>probe count at most N + C, checked in an instrumented standalone build on random and isolated-heavy graphs</li>
-            <li>warp/tests/test_coloring.py: 18 passed, 1 skipped; not tested on a GPU, and this code runs on the host</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">2.36 s → 13.2 ms.</p>
           <a class="card__link" href="https://github.com/NVIDIA/warp/pull/2421">NVIDIA/warp #2421</a>
-          <a class="card__link card__page" href="/warp-2421">Full write-up: /warp-2421</a>
+          <a class="card__link card__page" href="/warp-2421">How I did it →</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -1116,7 +974,7 @@
 </div>
 </article>
     </div>
-    <p class="muted mono">Every number on this page is in a merged diff, or on the pull request that landed it, under my GitHub username.</p>
+    <p class="muted mono">Every number is in the merged PR.</p>
     <div class="cta-row">
       <a class="btn btn--primary" href="mailto:teerths57@gmail.com">Email me</a>
       <a class="btn--text" href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume (PDF)</a>
@@ -1129,7 +987,7 @@
     <div class="promo">
       <div class="card card--panel promo__tile">
         <h2>I also build my own.</h2>
-        <p>I keep fifteen public repositories. Some are topology, some are numerics, some are systems. What they share is that each one ends in a number I can measure.</p>
+        <p>Fifteen public repos. Topology, numerics, systems. Built for the same reason.</p>
         <a class="card__link" href="work.html">See the personal work <span aria-hidden="true">&#8250;</span></a>
       </div>
       <a class="card card--panel promo__tile promo__tile--3d" href="https://www.evilseal.si">
