@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who fixed zstd&#x27;s dictionary trainer deleting the wrong segment? meta/zstd #4724 — Teerth Sharma</title>
-<meta name="description" content="Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer&#x27;s merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had...">
+<title>zstd: the trainer deleted the wrong data · meta/zstd #4724 — Teerth Sharma</title>
+<meta name="description" content="zstd&#x27;s dictionary trainer deleted the wrong piece of data. Now it deletes the right one. 51 wrong deletions → 0.">
 <link rel="canonical" href="https://teerth.dev/zstd-4724">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="Who fixed zstd&#x27;s dictionary trainer deleting the wrong segment? — Teerth Sharma">
-<meta property="og:description" content="Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer&#x27;s merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had...">
+<meta property="og:title" content="zstd: the trainer deleted the wrong data — Teerth Sharma">
+<meta property="og:description" content="zstd&#x27;s dictionary trainer deleted the wrong piece of data. Now it deletes the right one. 51 wrong deletions → 0.">
 <meta property="og:url" content="https://teerth.dev/zstd-4724">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,13 +20,13 @@
 <meta property="article:author" content="https://teerth.dev/">
 <meta property="article:published_time" content="2026-12-08">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who fixed zstd&#x27;s dictionary trainer deleting the wrong segment? — Teerth Sharma">
-<meta name="twitter:description" content="Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer&#x27;s merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had...">
+<meta name="twitter:title" content="zstd: the trainer deleted the wrong data — Teerth Sharma">
+<meta name="twitter:description" content="zstd&#x27;s dictionary trainer deleted the wrong piece of data. Now it deletes the right one. 51 wrong deletions → 0.">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="site.css?v=81">
 <link rel="stylesheet" href="motion.css?v=80">
 <link rel="stylesheet" href="art.css?v=80">
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Who fixed zstd's dictionary trainer deleting the wrong segment?",
+  "headline": "zstd: the trainer deleted the wrong data",
   "description": "Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer's merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had moved it and deleted an unrelated live segment. Over zstd's own lib/ at 48, 96 and 192 KB, wrongful deletions went from 51 to 0.",
   "url": "https://teerth.dev/zstd-4724",
   "datePublished": "2026-12-08",
@@ -55,36 +55,6 @@
   },
   "image": "https://teerth.dev/assets/og.png",
   "mainEntityOfPage": "https://teerth.dev/zstd-4724"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Who fixed zstd's dictionary trainer deleting the wrong segment?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer's merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had moved it and deleted an unrelated live segment. Over zstd's own lib/ at 48, 96 and 192 KB, wrongful deletions went from 51 to 0."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Is it merged into Zstandard (zstd)?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Yes. Merged 2026-12-08 in meta/zstd #4724: https://github.com/meta/zstd/pull/4724"
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "How was it checked?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "an executable port of zdict.c:137-545 over zstd's own lib/: wrongful deletions 6, 15 and 30 at 48, 96 and 192 KB, 0 at every size after; tests/fuzzer -i3000 3000/3000 and tests/zstreamtest -i1000 1001/1001, exit 0; an earlier run at -i5000 and -i2000 also exit 0."
-    }
-   }
-  ]
  }
 ]
 </script>
@@ -104,10 +74,8 @@
 <main>
 <section class="band merge-page">
   <div class="wrap">
-    <p class="mono muted"><a href="/#upstream">Upstream work</a> / meta/zstd #4724</p>
-    <h1>Who fixed zstd&#x27;s dictionary trainer deleting the wrong segment?</h1>
-    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer&#x27;s merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had moved it and deleted an unrelated live segment. Over zstd&#x27;s own lib/ at 48, 96 and 192 KB, wrongful deletions went from 51 to 0.</p>
-    <p class="mono muted">Merged 2026-12-08 · <a href="https://github.com/meta/zstd/pull/4724">meta/zstd #4724</a></p>
+    <p class="mono muted"><a href="/#upstream">Merged fixes</a> / meta/zstd #4724</p>
+    <p class="mono muted">Merged 2026-12-08 · C · <a href="https://github.com/meta/zstd/pull/4724">meta/zstd #4724</a></p>
     <div class="grid grid--3">
 <article class="card" id="pr-zstd-4724">
 <div class="card__text">
@@ -115,20 +83,10 @@
           <a href="https://github.com/meta/zstd/pull/4724"><img src="/assets/org/facebook.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into meta/zstd #4724</span>
         </div>
-        <h3 class="card__title">zstd's dictionary trainer was deleting the wrong segment</h3>
-        <p class="card__body">The legacy dictionary trainer builds its segment table by fixpoint and tracks the entry it is about to absorb by array slot. Each merge ends with a rank sort that can move that slot, so the removal that followed deleted an unrelated live segment and left the absorbed one behind as a duplicate. I made the sort report the displacement and the fixpoint re-read the slot after both the sort and the removal. No API, format or ranking change.</p>
+        <h1 class="card__title">zstd: the trainer deleted the wrong data</h1>
+        <p class="card__body">zstd's dictionary trainer deleted the wrong piece of data. Now it deletes the right one.</p>
         
-        <p class="card__cap mono">Four inserts: dev kept only (300, 60); the segment at 1000 joined no merge and was deleted.</p>
-        <ul class="tags"><li class="tag tag--lang">C</li><li class="tag tag--class">correctness</li><li class="tag tag--class">compression</li></ul>
-                  <details class="ev" open>
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>an executable port of zdict.c:137-545 over zstd's own lib/: wrongful deletions 6, 15 and 30 at 48, 96 and 192 KB, 0 at every size after</li>
-            <li>tests/fuzzer -i3000 3000/3000 and tests/zstreamtest -i1000 1001/1001, exit 0; an earlier run at -i5000 and -i2000 also exit 0</li>
-            <li>zstd --train-legacy over 49 headers, then compress and decompress each against the 55,860 B dictionary: 49/49 byte-identical</li>
-            <li>no new diagnostics under -Wall -Wextra -Wconversion -Wcast-qual -Wstrict-prototypes</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">51 wrong deletions → 0.</p>
           <a class="card__link" href="https://github.com/meta/zstd/pull/4724">meta/zstd #4724</a>
 </div>
 <div class="card__figure">
@@ -160,16 +118,26 @@
 </div>
 </article>
     </div>
-    <h2>Questions</h2>
-    <dl class="merge-page__qa">
-      <dt>Who fixed zstd&#x27;s dictionary trainer deleting the wrong segment?</dt>
-      <dd>Teerth Sharma. meta/zstd #4724 fixed the legacy dictionary trainer&#x27;s merge fixpoint, which tracked the entry to absorb by array slot after a rank sort had moved it and deleted an unrelated live segment. Over zstd&#x27;s own lib/ at 48, 96 and 192 KB, wrongful deletions went from 51 to 0.</dd>
-      <dt>Is it merged into Zstandard (zstd)?</dt>
-      <dd>Yes. Merged 2026-12-08 in meta/zstd #4724: https://github.com/meta/zstd/pull/4724</dd>
-      <dt>How was it checked?</dt>
-      <dd>an executable port of zdict.c:137-545 over zstd&#x27;s own lib/: wrongful deletions 6, 15 and 30 at 48, 96 and 192 KB, 0 at every size after; tests/fuzzer -i3000 3000/3000 and tests/zstreamtest -i1000 1001/1001, exit 0; an earlier run at -i5000 and -i2000 also exit 0.</dd>
-    </dl>
-    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+    <div class="wu">
+      <h2>What was wrong</h2>
+      <p>zstd's legacy dictionary trainer builds a table of segments by merging them until nothing changes. It tracked the entry it was about to absorb by its array slot. Each merge ends with a sort that can move that slot, so the removal that followed deleted an unrelated live segment and left the absorbed one behind as a duplicate.</p>
+      <h2>What I changed</h2>
+      <p>The sort now reports how far it moved the slot, and the merge loop re-reads the slot after both the sort and the removal. No API, format or ranking change.</p>
+      <h2>Result</h2>
+      <ul>
+        <li>Wrongful deletions over zstd's own lib/: 6, 15 and 30 at 48, 96 and 192 KB, 51 in total → 0</li>
+        <li>+56/−17 across 2 files</li>
+      </ul>
+      <h2>How I checked it</h2>
+      <ul>
+        <li>An executable port of zdict.c lines 137–545, run over zstd's own lib/</li>
+        <li>tests/fuzzer -i3000: 3000/3000; tests/zstreamtest -i1000: 1001/1001</li>
+        <li>zstd --train-legacy over 49 headers, then each compressed and decompressed against the 55,860 B dictionary: 49/49 byte-identical</li>
+        <li>No new warnings under -Wall -Wextra -Wconversion -Wcast-qual -Wstrict-prototypes</li>
+      </ul>
+      <p><a href="https://github.com/meta/zstd/pull/4724">Read the pull request: meta/zstd #4724</a></p>
+    </div>
+    <p><a class="btn--text" href="/#upstream">All 16 merged fixes</a></p>
   </div>
 </section>
 </main>

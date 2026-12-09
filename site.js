@@ -124,7 +124,7 @@
         var metric = out.getAttribute('data-metric');
         if (metric === 'before') out.textContent = fmt(before);
         else if (metric === 'after') out.textContent = fmt(after);
-        else out.textContent = 'ntree = ' + fmt(n) + ', scratch ' + fmt(before) + ' B to ' + fmt(after) + ' B';
+        else out.textContent = fmt(n) + ' trees: ' + fmt(before) + ' B before, ' + fmt(after) + ' B now';
       });
     }
 

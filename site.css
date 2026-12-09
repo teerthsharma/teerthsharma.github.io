@@ -1243,3 +1243,12 @@ html:has(.psub) .nav{ border-bottom-color:transparent; }
 /* plain-language headline as the h2; the project name sits under it as the subtitle */
 .pt .proj__name, .pgal .pt .proj__name, .pgal .pt--long .proj__name { font-size:clamp(26px, 3.2vw, 42px); line-height:1.12; letter-spacing:-0.02em; text-wrap:balance; }
 .pt__sub{ margin:6px 0 0; font-family:'JetBrains Mono', ui-monospace, monospace; font-size:14px; letter-spacing:.02em; color:var(--muted); }
+
+/* write-up pages: what was wrong, what changed, result, checks */
+.wu{ max-width:68ch; margin:40px 0 32px; }
+.wu h2{ margin-top:36px; font-size:var(--fs-2, 1.35rem); }
+.wu p{ margin-top:12px; font-size:var(--fs-1); line-height:1.7; color:var(--ink); }
+.wu ul{ margin-top:12px; list-style:disc; padding-left:1.25em; }
+.wu li{ margin-top:8px; font-size:var(--fs-1); line-height:1.6; color:var(--ink); }
+.wu a{ text-decoration:underline; }
+.merge-page h1.card__title{ font-size:var(--fs-3); line-height:1.2; }

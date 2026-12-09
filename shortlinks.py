@@ -69,10 +69,10 @@ def sections():
             yield anchor[len(prefix):], f"{page}#{anchor}", html.unescape(text(head.group(1))), desc
 
 # --- merge pages -------------------------------------------------------------
-# Every upstream contribution gets a real, indexable page at /<slug>: the
-# question a person would type, answered in the first sentence with the name,
-# then the card itself (copied from index.html, so the two never disagree),
-# a short Q&A and TechArticle + FAQPage JSON-LD pointing at the Person node.
+# Every upstream contribution gets a real, indexable page at /<slug>: the card
+# from index.html (so the two never disagree) as the header, then the write-up
+# from writeups.py, and TechArticle JSON-LD pointing at the Person node.
+# The answer below is the JSON-LD description.
 # Personal-work sections (p-*) keep the noindex stub above.
 #   slug: (question, answer, project, repository, language, ISO date, landed-as)
 MERGES = {
@@ -131,7 +131,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{q} {proj} — Teerth Sharma</title>
+<title>{title} · {repo_label} — Teerth Sharma</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}/{slug}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -139,7 +139,7 @@ PAGE = """<!doctype html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="{q} — Teerth Sharma">
+<meta property="og:title" content="{title} — Teerth Sharma">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{slug}">
 <meta property="og:image" content="{SITE}/assets/og.png">
@@ -148,7 +148,7 @@ PAGE = """<!doctype html>
 <meta property="article:author" content="{SITE}/">
 <meta property="article:published_time" content="{date}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{q} — Teerth Sharma">
+<meta name="twitter:title" content="{title} — Teerth Sharma">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE}/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,18 +164,27 @@ PAGE = """<!doctype html>
 <main>
 <section class="band merge-page">
   <div class="wrap">
-    <p class="mono muted"><a href="/#upstream">Upstream work</a> / {repo_label}</p>
-    <h1>{q}</h1>
-    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">{answer}</p>
-    <p class="mono muted">{status} · <a href="{pr}">{repo_label}</a></p>
+    <p class="mono muted"><a href="/#upstream">Merged fixes</a> / {repo_label}</p>
+    <p class="mono muted">{status} · {lang} · <a href="{pr}">{repo_label}</a></p>
     <div class="grid grid--3">
 {card}
     </div>
-    <h2>Questions</h2>
-    <dl class="merge-page__qa">
-{qa}
-    </dl>
-    <p><a class="btn--text" href="/#upstream">All {n} merged contributions by Teerth Sharma</a></p>
+    <div class="wu">
+      <h2>What was wrong</h2>
+{wrong}
+      <h2>What I changed</h2>
+{change}
+      <h2>Result</h2>
+      <ul>
+{result}
+      </ul>
+      <h2>How I checked it</h2>
+      <ul>
+{checked}
+      </ul>
+      <p><a href="{pr}">Read the pull request: {repo_label}</a></p>
+    </div>
+    <p><a class="btn--text" href="/#upstream">All {n} merged fixes</a></p>
   </div>
 </section>
 </main>
@@ -188,50 +197,50 @@ PAGE = """<!doctype html>
 
 def merge_pages():
     import json
+    from writeups import WRITEUPS
     src = open("index.html", encoding="utf-8").read()
     head = src[:src.index("</head>")]
     css = "\n".join(re.findall(r'<link rel="stylesheet"[^>]*>', head))
     nav = src[src.index('<nav class="nav">'):src.index("</nav>", src.index('<nav class="nav">')) + 6]
     foot = src[src.index('<footer class="foot">'):src.index("</footer>") + 9]
     scripts = "\n".join(s for s in re.findall(r"<script src=\"[^\"]+\" defer></script>", src) if "fig.js" in s or "track.js" in s)
+    n = len(re.findall(r'<article class="card" id="pr-', src))
     urls = []
     for m in re.finditer(r'<article class="card" id="pr-([a-z0-9-]+)">', src):
         slug = m.group(1)
         end = src.index("</article>", m.start()) + len("</article>")
-        card = src[m.start():end].replace('<details class="ev">', '<details class="ev" open>')
-        card = card.replace('src="assets/', 'src="/assets/')
+        card = src[m.start():end].replace('src="assets/', 'src="/assets/')
         card = re.sub(r'\n\s*<a class="card__link card__page"[^>]*>[^<]*</a>', '', card)
-        q, answer, proj, repo, lang, date, landed = MERGES[slug]
+        # the card title is this page's h1
+        card = re.sub(r'<h3 class="card__title">(.*?)</h3>', r'<h1 class="card__title">\1</h1>', card, count=1, flags=re.S)
+        _q, answer, proj, repo, lang, date, landed = MERGES[slug]
+        w = WRITEUPS[slug]
+        title = text(re.search(r'card__title">(.*?)</h1>', card, re.S).group(1))
+        body = text(re.search(r'card__body">(.*?)</p>', card, re.S).group(1))
+        cap = text(re.search(r'card__cap mono">(.*?)</p>', card, re.S).group(1))
         pr = re.search(r'<a class="card__link" href="([^"]+)">([^<]+)</a>', card)
         pr_url, repo_label = pr.group(1), pr.group(2)
-        checks = [text(x) for x in re.findall(r"<li>(.*?)</li>", card[card.index("ev__list"):], re.S)]
         status = (f"Landed {date} as commit {landed}" if landed else f"Merged {date}")
-        qa_pairs = [
-            (q, answer),
-            (f"Is it merged into {proj}?", f"Yes. {status} in {repo_label}: {pr_url}"),
-            ("How was it checked?", "; ".join(checks[:2]) + "."),
-        ]
-        qa = "\n".join(f"      <dt>{html.escape(a)}</dt>\n      <dd>{html.escape(b)}</dd>" for a, b in qa_pairs)
-        desc = answer if len(answer) <= 160 else answer[:157].rsplit(" ", 1)[0] + "..."
+        desc = html.unescape(f"{body} {cap}")
+        para = lambda xs: "\n".join(f"      <p>{html.escape(x, quote=False)}</p>" for x in xs)
+        items = lambda xs: "\n".join(f"        <li>{html.escape(x, quote=False)}</li>" for x in xs)
         ld = [{
             "@context": "https://schema.org", "@type": "TechArticle",
-            "headline": q, "description": answer, "url": f"{SITE}/{slug}",
+            "headline": html.unescape(title), "description": answer, "url": f"{SITE}/{slug}",
             "datePublished": date, "inLanguage": "en",
             "author": {"@type": "Person", "@id": f"{SITE}/#person", "name": "Teerth Sharma", "url": SITE},
             "isBasedOn": pr_url, "citation": pr_url,
             "about": {"@type": "SoftwareSourceCode", "name": proj, "codeRepository": repo, "programmingLanguage": lang},
             "image": f"{SITE}/assets/og.png",
             "mainEntityOfPage": f"{SITE}/{slug}",
-        }, {
-            "@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in qa_pairs],
         }]
-        n = len(re.findall(r'<article class="card" id="pr-', src))
-        page = PAGE.format(SITE=SITE, slug=slug, q=html.escape(q), proj=html.escape(f"{repo_label}"),
-                           desc=html.escape(desc), date=date, css=css, nav=nav, foot=foot, scripts=scripts,
+        page = PAGE.format(SITE=SITE, slug=slug, title=title, desc=html.escape(desc), date=date,
+                           css=css, nav=nav, foot=foot, scripts=scripts,
                            ld=json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/"),
-                           repo_label=html.escape(repo_label), answer=html.escape(answer), status=status,
-                           pr=pr_url, card=card, qa=qa, n=n)
+                           repo_label=html.escape(repo_label), status=status, lang=html.escape(lang),
+                           pr=pr_url, card=card, n=n,
+                           wrong=para(w["wrong"]), change=para(w["change"]),
+                           result=items(w["result"]), checked=items(w["checked"]))
         with open(f"{slug}.html", "w", encoding="utf-8", newline="\n") as f:
             f.write(page)
         urls.append((slug, date))

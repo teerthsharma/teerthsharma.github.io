@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="site.css?v=81">
 <link rel="stylesheet" href="motion.css?v=80">
 <link rel="stylesheet" href="art.css?v=80">
 
@@ -163,7 +163,7 @@
 <header class="hero hero--product">
   <div class="wrap">
     <h1 class="hero__h1">The work nobody asked me to do.</h1>
-    <p class="hero__sub">Thirteen of my fifteen public repositories are below. Some are topology, some are numerics, some are systems. Each one ends in a number I can measure, which is the only way I know to tell whether an idea worked.</p>
+    <p class="hero__sub">Thirteen of my fifteen public repos. Topology, numerics, systems. Each one ends in a number, because that is how I know an idea worked.</p>
   </div>
 </header>
 
@@ -173,9 +173,9 @@
 <article class="proj pt" id="p-alcyone" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">A JEPA that predicts the watershed of what it cannot see</h2>
+          <h2 class="proj__name">Predicting the hidden part of a particle collision</h2>
           <p class="pt__sub">Alcyone-W</p>
-          <p class="pt__tagline">It predicts where the rain pools in a hidden window.</p>
+          <p class="pt__tagline">Hide part of a real collision. It fills in where the energy pools.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/Alcyone-W">View on GitHub<span class="sr-only">: Alcyone-W</span></a>
@@ -196,12 +196,12 @@
                   <text x="235" y="530" text-anchor="middle" font-size="15" fill="var(--muted)">the flood runs here; the guess is the model's</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">One real collision on a flat torus turning in four dimensions. Alcyone guesses the hidden window; the exact flood runs here, in your browser.</figcaption>
+            <figcaption class="fig__cap">A real collision. The model guesses the hidden window; the exact answer is computed live, in your browser.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I trained Alcyone to predict the flood inside a hidden window of a real collision, against exact targets instead of a teacher network.</p>
+        <p class="proj__claim">Trained on real CERN collisions, and scored against exact answers, not another model's guesses.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">0.945</b> <span class="spec__l">basin count, held-out file</span></span>
           <span class="spec"><b class="spec__n">5.9M</b> <span class="spec__l">trained parameters</span></span>
@@ -210,7 +210,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">exact targets, no teacher</li>
           <li><a class="tag tag--doi" href="https://huggingface.co/teerthsharma/Alcyone-W">Hugging Face</a></li>
         </ul>
 </div>
@@ -219,9 +218,9 @@
 <article class="proj pt" id="p-resolvent" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Picking the best prediction when every candidate shares one error</h2>
+          <h2 class="proj__name">Attention and Markov chains are the same maths</h2>
           <p class="pt__sub">resolvent</p>
-          <p class="pt__tagline">Attention and Markov paths share one operator.</p>
+          <p class="pt__tagline">One operator, proved in Lean 4.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/resolvent">View on GitHub<span class="sr-only">: resolvent</span></a>
@@ -243,12 +242,12 @@
                   <text x="235" y="516" text-anchor="middle" font-size="16" fill="var(--muted)">175 declarations in Lean 4, zero sorry</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Every hop of the series is one slice, so the path from in-state to out-state becomes a solid, and the deeper terms, carrying less of the mass, crumble into dust. Look straight down it and the slices land on their sum, with no account of the path between them.</figcaption>
+            <figcaption class="fig__cap">Each hop is one slice. Deeper hops carry less and fade. From above, only their sum is left.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I proved softmax attention and Markov path composition are settings of one operator, then found that reading it through a resolvent gives the same closed form Wheeler's S-matrix had in 1937.</p>
+        <p class="proj__claim">Softmax attention and Markov path composition are settings of one operator. Read through a resolvent, it gives the same closed form as Wheeler's S-matrix from 1937.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">175</b> <span class="spec__l">declarations</span></span>
           <span class="spec spec--t">Lean 4</span>
@@ -257,7 +256,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">Lean 4 verified, 0 sorry</li>
         </ul>
 </div>
 </article>
@@ -265,9 +263,9 @@
 <article class="proj pt" id="p-epsilon-hollow" data-lang="Rust" data-doi="true">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">World's first topologically derived OS for machine learning at scale, in Rust</h2>
+          <h2 class="proj__name">An operating system for machine learning, from bare metal</h2>
           <p class="pt__sub">Epsilon-Hollow</p>
-          <p class="pt__tagline">Memory, files and scheduler, on one sphere.</p>
+          <p class="pt__tagline">Memory, files and scheduler as points on one sphere.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/Epsilon-Hollow">View on GitHub<span class="sr-only">: Epsilon-Hollow</span></a>
@@ -289,12 +287,12 @@
                   <text x="235" y="514" text-anchor="middle" font-size="16" fill="var(--muted)">bare metal x86_64, no POSIX, no libc</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Eviction folds a point onto its neighbour, so the population thins and the shape never changes.</figcaption>
+            <figcaption class="fig__cap">Evicting memory folds a point onto its neighbour: fewer points, same shape.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I wrote an operating system from bare metal where memory, files and the scheduler live as points on a sphere, and the kernel's day job is machine learning.</p>
+        <p class="proj__claim">No POSIX, no libc. Memory, files and the scheduler live as points on a sphere, and the kernel's main job is machine learning.</p>
         <div class="proj__nums pt__specs">
           <span class="spec spec--t">bare metal x86_64</span>
           <span class="spec spec--t">no POSIX</span>
@@ -302,7 +300,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Rust</li>
-          <li class="tag tag--class">bare metal, no libc</li>
           <li><a class="tag tag--doi" href="https://doi.org/10.5281/zenodo.20264206">DOI</a></li>
         </ul>
 </div>
@@ -311,9 +308,9 @@
 <article class="proj pt" id="p-aether-lang" data-lang="Rust" data-doi="true">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">A loop that stops when the shape of your data stops changing</h2>
+          <h2 class="proj__name">A language whose loops stop when the data settles</h2>
           <p class="pt__sub">Aether-Lang</p>
-          <p class="pt__tagline">Loops stop when their shape stops changing.</p>
+          <p class="pt__tagline">No counter. A loop ends when its shape stops changing.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/Aether-Lang">View on GitHub<span class="sr-only">: Aether-Lang</span></a>
@@ -335,19 +332,18 @@
                   <text x="235" y="524" text-anchor="middle" font-size="15" fill="var(--muted)">runtime compiles <tspan class="mono">no_std</tspan> to bare metal</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">The loop exits on the first pass whose persistent homology comes back unchanged, not when a counter runs out.</figcaption>
+            <figcaption class="fig__cap">The loop exits when the shape comes back unchanged, not when a counter runs out.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I built a language where a loop stops because its shape stopped changing, not because a counter ran out.</p>
+        <p class="proj__claim">Topology is built into the language. A loop exits on the first pass where the shape of its data comes back unchanged. The runtime compiles to bare metal.</p>
         <div class="proj__nums pt__specs">
           <span class="spec spec--t">persistent homology as a language primitive</span>
           <span class="spec spec--t">runtime compiles no_std to bare metal</span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Rust</li>
-          <li class="tag tag--class">topology as a primitive</li>
           <li><a class="tag tag--doi" href="https://doi.org/10.5281/zenodo.21997728">DOI</a></li>
         </ul>
 </div>
@@ -356,9 +352,9 @@
 <article class="proj pt" id="p-caustic" data-lang="Python" data-doi="true">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Detecting LLM hallucinations without labels</h2>
+          <h2 class="proj__name">Catching LLM hallucinations without an answer key</h2>
           <p class="pt__sub">caustic</p>
-          <p class="pt__tagline">Hallucination, measurable with no ground truth.</p>
+          <p class="pt__tagline">0.995 AUROC, no labels.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/caustic">View on GitHub<span class="sr-only">: caustic</span></a>
@@ -381,19 +377,18 @@
                   <text x="235" y="534" text-anchor="middle" font-size="15" fill="var(--muted)">five proved bounds, no ground truth used</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">The same 128 tokens in front of every question: as coherent prose all 20 entities reach their own answers, as " the" repeated they all collapse onto one, and the certificate marks the collapse wrong without the answer key.</figcaption>
+            <figcaption class="fig__cap">Clean text in front: 20 questions, 20 answers. Junk in front: all 20 collapse onto one, and it is flagged without the answer key.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I found that when a model cannot reach a fact it collapses distinct entities onto one answer, and that collapse is measurable with no ground truth at all.</p>
+        <p class="proj__claim">When a model can't reach a fact, it collapses different questions onto one answer. That collapse can be measured without knowing the right answer.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">0.995</b> <span class="spec__l">AUROC</span></span>
           <span class="spec"><b class="spec__n">five</b> <span class="spec__l">proved bounds</span></span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">0.995 AUROC</li>
           <li><a class="tag tag--doi" href="https://doi.org/10.5281/zenodo.21997746">DOI</a></li>
         </ul>
 </div>
@@ -416,9 +411,9 @@
        zero/lean/FCPA/), and any CUDA claim (the repo holds no CUDA source; the GPU engine is stage 6, "in build"). -->
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Learning a changing stream without relearning laws that return</h2>
+          <h2 class="proj__name">Learning a changing stream without relearning the past</h2>
           <p class="pt__sub">Asmodeus</p>
-          <p class="pt__tagline">A time traveller on a chronal fluid.</p>
+          <p class="pt__tagline">When an old pattern returns, it remembers instead of relearning.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/Asmodeus">View on GitHub<span class="sr-only">: Asmodeus</span></a>
@@ -448,12 +443,12 @@
                   <text x="235" y="524" text-anchor="middle" font-size="15" fill="var(--muted)">Python reference, Lean 4 proofs with zero sorry</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">The weight is the project's own filter run on a made-up stream. When a law returns, it lands on the era that already holds it, and the arc goes back to the stretch where that law was last seen.</figcaption>
+            <figcaption class="fig__cap">When a pattern returns, the weight jumps back to the model that already learned it.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">Asmodeus is inspired by Laplace's demon, the intellect that, knowing the present state, could read any past or future from it. The code is narrower: a softmax weight over a bank of small models, one for each stretch of time, that answers from a single one while the stream's law holds and moves to an earlier one when that law returns.</p>
+        <p class="proj__claim">A bank of small models, one per stretch of time. It answers from one while the pattern holds, and switches back to an earlier one when that pattern returns. Named after Laplace's demon.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">11&times;</b> <span class="spec__l">lower regret than the best baseline</span></span>
           <span class="spec"><b class="spec__n">10/10</b> <span class="spec__l">fresh seeds</span></span>
@@ -462,7 +457,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">11&times; lower regret</li>
         </ul>
 </div>
 </article>
@@ -470,9 +464,9 @@
 <article class="proj pt" id="p-monodromy" data-lang="Python" data-doi="true">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Telling whether a function can be reversed, without its derivative</h2>
+          <h2 class="proj__name">Can a function be reversed? Answered without derivatives</h2>
           <p class="pt__sub">monodromy</p>
-          <p class="pt__tagline">Can it be undone? Topology answers.</p>
+          <p class="pt__tagline">Topology instead of a Jacobian.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/monodromy">View on GitHub<span class="sr-only">: monodromy</span></a>
@@ -491,19 +485,18 @@
                   <text x="235" y="472" text-anchor="middle" font-size="15" fill="var(--muted)">answered from topology, no Jacobian required</text>
                   <text x="235" y="500" text-anchor="middle" font-size="16" fill="var(--muted)">5 dependencies, torch not required</text>
                 </svg></div>
-            <figcaption class="fig__cap">One lap closes the loop below but lands on the other root above, and no derivative is taken to see it.</figcaption>
+            <figcaption class="fig__cap">One lap closes the loop below but lands on the other root above. No derivative needed to see it.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I wanted to know whether a transformation could be undone without ever computing a derivative, so I built the tools that answer it from topology instead.</p>
+        <p class="proj__claim">It tells whether a transformation can be undone without computing a single derivative. Five dependencies, no PyTorch needed.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">5</b> <span class="spec__l">dependencies</span></span>
           <span class="spec spec--t">torch not required</span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">no Jacobian required</li>
           <li><a class="tag tag--doi" href="https://doi.org/10.5281/zenodo.22064739">DOI</a></li>
         </ul>
 </div>
@@ -517,9 +510,9 @@
 <article class="proj pt pt--long" id="p-topological-ml-toolkit" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Using the shape of data as ML features, with a certificate</h2>
+          <h2 class="proj__name">The shape of data, as a normal ML feature</h2>
           <p class="pt__sub">topological-ml-toolkit</p>
-          <p class="pt__tagline">The shape of data, as an ordinary feature.</p>
+          <p class="pt__tagline">Drop it into sklearn or PyTorch.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/topological-ml-toolkit">View on GitHub<span class="sr-only">: topological-ml-toolkit</span></a>
@@ -541,19 +534,18 @@
                   <text x="235" y="550" text-anchor="middle" font-size="15" fill="var(--muted)">persistent homology, Rust core with a Python API</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Grow the scale and each hole in the data is born and dies. The long bars are structure, the short ones are noise, and the cut between them is the feature.</figcaption>
+            <figcaption class="fig__cap">Holes appear and vanish as the scale grows. Long-lived ones are structure; short ones are noise.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I wanted the shape of data to be an ordinary feature, usable by anyone already building with sklearn or PyTorch.</p>
+        <p class="proj__claim">A Rust core with a Python API. It turns the holes and loops in your data into features you use like any other.</p>
         <div class="proj__nums pt__specs">
           <span class="spec spec--t">Rust core, Python API</span>
           <span class="spec spec--t">persistent homology and Betti-curve features</span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python and Rust</li>
-          <li class="tag tag--class">shape as a feature</li>
         </ul>
 </div>
 </article>
@@ -561,9 +553,9 @@
 <article class="proj pt" id="p-faraday" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">A counting law linking a cavity's electric and magnetic modes</h2>
+          <h2 class="proj__name">How a cavity's electric and magnetic fields couple</h2>
           <p class="pt__sub">faraday</p>
-          <p class="pt__tagline">The field coupling, found rather than assumed.</p>
+          <p class="pt__tagline">The coupling is found, not assumed.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/faraday">View on GitHub<span class="sr-only">: faraday</span></a>
@@ -585,19 +577,18 @@
                   <text x="235" y="492" text-anchor="middle" font-size="16" fill="var(--muted)">Faraday tensor, coupling by fixed point projection</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Two fields at right angles settle onto one fixed point, and only then does their coupling E × H rise where they meet.</figcaption>
+            <figcaption class="fig__cap">Two fields at right angles settle on one point. Only then does their coupling rise.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I compute the Faraday tensor directly, so the coupling between the electric and magnetic fields is found rather than assumed.</p>
+        <p class="proj__claim">It computes the Faraday tensor directly, so the link between the electric and magnetic fields comes out of the maths instead of being put in.</p>
         <div class="proj__nums pt__specs">
           <span class="spec spec--t">computational Faraday tensor</span>
           <span class="spec spec--t">topology-fixed-point projection</span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">coupling, not assumption</li>
         </ul>
 </div>
 </article>
@@ -605,9 +596,9 @@
 <article class="proj pt" id="p-nerve" data-lang="Rust" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Can a machine-learning model see knots in polymer chains?</h2>
+          <h2 class="proj__name">Can a model see knots in polymer chains?</h2>
           <p class="pt__sub">nerve</p>
-          <p class="pt__tagline">The control that could kill my result.</p>
+          <p class="pt__tagline">I built the test that could kill my own result.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/nerve">View on GitHub<span class="sr-only">: nerve</span></a>
@@ -629,19 +620,18 @@
                   <text x="235" y="546" text-anchor="middle" font-size="16" fill="var(--muted)">224 tests passing</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">One chain, one crossing. I tested four hypotheses against their own controls.</figcaption>
+            <figcaption class="fig__cap">One chain, one crossing, four hypotheses, each against its own control.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I built the control that could kill my own result, then published what it said.</p>
+        <p class="proj__claim">Four hypotheses, each tested against its own control. Three failed, and I published that.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">224</b> <span class="spec__l">tests passing</span></span>
           <span class="spec"><b class="spec__n">3</b> <span class="spec__l">of its own 4 hypotheses withdrawn</span></span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Rust</li>
-          <li class="tag tag--class">3 of 4 hypotheses withdrawn</li>
         </ul>
 </div>
 </article>
@@ -649,9 +639,9 @@
 <article class="proj pt" id="p-separatrix" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Is your top-k result real, or just floating-point rounding?</h2>
+          <h2 class="proj__name">Is your top-k result real, or just rounding?</h2>
           <p class="pt__sub">separatrix</p>
-          <p class="pt__tagline">Decided by the data, not by rounding.</p>
+          <p class="pt__tagline">Decided by the data, or nothing returned.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/separatrix">View on GitHub<span class="sr-only">: separatrix</span></a>
@@ -673,19 +663,18 @@
                   <text x="235" y="503" text-anchor="middle" font-size="15" fill="var(--muted)">the ordering would be the arithmetic, not the data</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Every start flows to one side of the separatrix. If its rounding touches the curve, the side is the arithmetic and not the data, and nothing is returned.</figcaption>
+            <figcaption class="fig__cap">If rounding touches the dividing line, the answer is arithmetic, not data, so nothing is returned.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I certify that a top-k or an argmin was decided by the data, and not by where the kernel happened to round.</p>
+        <p class="proj__claim">It checks that a top-k, argmin or threshold was decided by the data, not by where the hardware happened to round. If it can't tell, it refuses.</p>
         <div class="proj__nums pt__specs">
           <span class="spec spec--t">top-k, argmin and threshold</span>
           <span class="spec spec--t">certified or refused</span>
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">decided by data, not rounding</li>
         </ul>
 </div>
 </article>
@@ -693,9 +682,9 @@
 <article class="proj pt" id="p-planimeter" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Counting the rooms in a floor plan, with proof or a refusal</h2>
+          <h2 class="proj__name">Counting rooms in a floor plan: exact, or refused</h2>
           <p class="pt__sub">planimeter</p>
-          <p class="pt__tagline">Exact, or refused.</p>
+          <p class="pt__tagline">0 wrong answers on 528 files.</p>
         </div>
         <div class="pt__ctas">
           <a class="pt__cta" href="https://github.com/teerthsharma/planimeter">View on GitHub<span class="sr-only">: planimeter</span></a>
@@ -717,12 +706,12 @@
                   <text x="235" y="526" text-anchor="middle" font-size="15" fill="var(--muted)">a wrong answer does not announce itself</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">The same 528 files: planimeter answers 495 exactly and refuses 33, while shapely.polygonize_full answers every one and gets 336 wrong.</figcaption>
+            <figcaption class="fig__cap">528 floor plans: 495 exact, 33 refused, 0 wrong.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">shapely.polygonize_full returns 336 wrong answers on the files where planimeter returns none.</p>
+        <p class="proj__claim">On the same 528 files, shapely gets 336 wrong. planimeter answers 495 exactly, refuses 33, and gets none wrong.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">495</b> <span class="spec__l">exact</span></span>
           <span class="spec"><b class="spec__n">33</b> <span class="spec__l">refused</span></span>
@@ -731,7 +720,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">exact or refused</li>
         </ul>
 </div>
 </article>
@@ -739,7 +727,7 @@
 <article class="proj pt" id="p-tangle" data-lang="Python" data-doi="false">
 <div class="pt__head">
         <div class="pt__titles">
-          <h2 class="proj__name">Proving two cables are linked from a photograph</h2>
+          <h2 class="proj__name">Proving two cables are linked, from a photo</h2>
           <p class="pt__sub">tangle</p>
           <p class="pt__tagline">It refuses rather than guesses.</p>
         </div>
@@ -763,12 +751,12 @@
                   <text x="235" y="506" text-anchor="middle" font-size="15" fill="var(--muted)">0 wrong certificates in 2,000 diagrams and 80 scenes</text>
                 </svg>
               </div>
-            <figcaption class="fig__cap">Two crossings, one linking number, and a certificate I can hand you.</figcaption>
+            <figcaption class="fig__cap">Two crossings, one linking number, one certificate.</figcaption>
           </figure>
         </div>
 </div>
 <div class="pt__body">
-        <p class="proj__claim">I built tangle to never return a wrong answer. It refuses rather than guesses.</p>
+        <p class="proj__claim">0 wrong certificates across 2,000 diagrams, 80 scenes and 247 photos. When it isn't sure, it says so.</p>
         <div class="proj__nums pt__specs">
           <span class="spec"><b class="spec__n">2,000</b> <span class="spec__l">diagrams</span></span>
           <span class="spec"><b class="spec__n">80</b> <span class="spec__l">scenes</span></span>
@@ -777,7 +765,6 @@
         </div>
         <ul class="tags proj__tags">
           <li class="tag tag--lang">Python</li>
-          <li class="tag tag--class">certificate or nothing</li>
         </ul>
 </div>
 </article>
@@ -817,7 +804,7 @@
 </footer>
 
 <script src="fig.js?v=84" defer></script>
-<script src="site.js?v=81" defer></script>
+<script src="site.js?v=82" defer></script>
   <script src="track.js?v=2" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e66bc9d7e424aa18b1cb68291aeebe8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

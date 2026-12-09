@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who fixed the sign of polychrom&#x27;s linking number? open2c/polychrom #79 — Teerth Sharma</title>
-<meta name="description" content="Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree...">
+<title>polychrom: tangled chromosomes, right way round · open2c/polychrom #79 — Teerth Sharma</title>
+<meta name="description" content="The chromosome simulator reported linked loops with the wrong sign. 1/11 correct → 11/11.">
 <link rel="canonical" href="https://teerth.dev/polychrom-79">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="Who fixed the sign of polychrom&#x27;s linking number? — Teerth Sharma">
-<meta property="og:description" content="Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree...">
+<meta property="og:title" content="polychrom: tangled chromosomes, right way round — Teerth Sharma">
+<meta property="og:description" content="The chromosome simulator reported linked loops with the wrong sign. 1/11 correct → 11/11.">
 <meta property="og:url" content="https://teerth.dev/polychrom-79">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,13 +20,13 @@
 <meta property="article:author" content="https://teerth.dev/">
 <meta property="article:published_time" content="2026-10-04">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who fixed the sign of polychrom&#x27;s linking number? — Teerth Sharma">
-<meta name="twitter:description" content="Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree...">
+<meta name="twitter:title" content="polychrom: tangled chromosomes, right way round — Teerth Sharma">
+<meta name="twitter:description" content="The chromosome simulator reported linked loops with the wrong sign. 1/11 correct → 11/11.">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="site.css?v=81">
 <link rel="stylesheet" href="motion.css?v=80">
 <link rel="stylesheet" href="art.css?v=80">
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Who fixed the sign of polychrom's linking number?",
+  "headline": "polychrom: tangled chromosomes, right way round",
   "description": "Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree with a Gauss-Legendre double integral, up from 1 of 11, and valgrind's mismatched-free contexts went from 16 to 0.",
   "url": "https://teerth.dev/polychrom-79",
   "datePublished": "2026-10-04",
@@ -55,36 +55,6 @@
   },
   "image": "https://teerth.dev/assets/og.png",
   "mainEntityOfPage": "https://teerth.dev/polychrom-79"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Who fixed the sign of polychrom's linking number?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree with a Gauss-Legendre double integral, up from 1 of 11, and valgrind's mismatched-free contexts went from 16 to 0."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Is it merged into polychrom?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Yes. Merged 2026-10-04 in open2c/polychrom #79: https://github.com/open2c/polychrom/pull/79"
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "How was it checked?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "11 pairs against a Gauss-Legendre double integral: Hopf link in four orientations, T(2,2), T(2,4), T(2,6) in both chiralities, unlinked rings; test_hopf_link_sign: -1 for the test's Hopf link, +1 with one ring reversed, and it fails on master."
-    }
-   }
-  ]
  }
 ]
 </script>
@@ -104,10 +74,8 @@
 <main>
 <section class="band merge-page">
   <div class="wrap">
-    <p class="mono muted"><a href="/#upstream">Upstream work</a> / open2c/polychrom #79</p>
-    <h1>Who fixed the sign of polychrom&#x27;s linking number?</h1>
-    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree with a Gauss-Legendre double integral, up from 1 of 11, and valgrind&#x27;s mismatched-free contexts went from 16 to 0.</p>
-    <p class="mono muted">Merged 2026-10-04 · <a href="https://github.com/open2c/polychrom/pull/79">open2c/polychrom #79</a></p>
+    <p class="mono muted"><a href="/#upstream">Merged fixes</a> / open2c/polychrom #79</p>
+    <p class="mono muted">Merged 2026-10-04 · C++ · <a href="https://github.com/open2c/polychrom/pull/79">open2c/polychrom #79</a></p>
     <div class="grid grid--3">
 <article class="card" id="pr-polychrom-79">
 <div class="card__text">
@@ -115,19 +83,10 @@
           <a href="https://github.com/open2c/polychrom/pull/79"><img src="/assets/org/open2c.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into open2c/polychrom #79</span>
         </div>
-        <h3 class="card__title">polychrom: the sign of the linking number, put right</h3>
-        <p class="card__body">polychrom simulates chromosomes as polymers, and getLinkingNumber says whether two closed chains are linked and which way. It summed the signed crossings into L and returned -L/2, so every linked pair came back with the opposite sign to the Gauss linking number and to its own docstring. I made it return L/2, released the new[] buffers with delete[], freed a buffer that leaked, and added a test that pins the sign.</p>
+        <h1 class="card__title">polychrom: tangled chromosomes, right way round</h1>
+        <p class="card__body">The chromosome simulator reported linked loops with the wrong sign.</p>
         
-        <p class="card__cap mono">11 of 11 pairs agree with a Gauss-Legendre integral, up from 1 of 11. pytest 64/64 to 65/65.</p>
-        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">sign convention</li></ul>
-                  <details class="ev" open>
-            <summary class="ev__sum">How it was checked, 3 ways</summary>
-            <ul class="ev__list">
-            <li>11 pairs against a Gauss-Legendre double integral: Hopf link in four orientations, T(2,2), T(2,4), T(2,6) in both chiralities, unlinked rings</li>
-            <li>test_hopf_link_sign: -1 for the test's Hopf link, +1 with one ring reversed, and it fails on master</li>
-            <li>valgrind on a 30-point Hopf link: 16 mismatched free() contexts to 0, definitely lost 3,192 bytes to 2,712</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">1/11 correct → 11/11.</p>
           <a class="card__link" href="https://github.com/open2c/polychrom/pull/79">open2c/polychrom #79</a>
 </div>
 <div class="card__figure">
@@ -157,16 +116,26 @@
 </div>
 </article>
     </div>
-    <h2>Questions</h2>
-    <dl class="merge-page__qa">
-      <dt>Who fixed the sign of polychrom&#x27;s linking number?</dt>
-      <dd>Teerth Sharma. open2c/polychrom #79 fixed getLinkingNumber, which returned the negated Gauss linking number on every linked pair: 11 of 11 pairs now agree with a Gauss-Legendre double integral, up from 1 of 11, and valgrind&#x27;s mismatched-free contexts went from 16 to 0.</dd>
-      <dt>Is it merged into polychrom?</dt>
-      <dd>Yes. Merged 2026-10-04 in open2c/polychrom #79: https://github.com/open2c/polychrom/pull/79</dd>
-      <dt>How was it checked?</dt>
-      <dd>11 pairs against a Gauss-Legendre double integral: Hopf link in four orientations, T(2,2), T(2,4), T(2,6) in both chiralities, unlinked rings; test_hopf_link_sign: -1 for the test&#x27;s Hopf link, +1 with one ring reversed, and it fails on master.</dd>
-    </dl>
-    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+    <div class="wu">
+      <h2>What was wrong</h2>
+      <p>polychrom simulates chromosomes as polymers. getLinkingNumber says whether two closed chains are linked, and which way. It summed the signed crossings into L and returned −L/2, so every linked pair came back with the wrong sign: against the Gauss linking number, and against its own docstring. It also freed new[] buffers with free() and leaked one.</p>
+      <h2>What I changed</h2>
+      <p>It returns L/2. The buffers are released with delete[], the leak is freed, and a new test pins the sign.</p>
+      <h2>Result</h2>
+      <ul>
+        <li>11 of 11 test pairs agree with the integral, up from 1 of 11</li>
+        <li>pytest 64/64 → 65/65</li>
+        <li>valgrind: 16 mismatched free() contexts → 0; definitely lost 3,192 → 2,712 bytes</li>
+      </ul>
+      <h2>How I checked it</h2>
+      <ul>
+        <li>11 pairs against a Gauss-Legendre double integral: the Hopf link in four orientations, T(2,2), T(2,4), T(2,6) in both chiralities, and unlinked rings</li>
+        <li>test_hopf_link_sign: −1 for the test's Hopf link, +1 with one ring reversed; it fails on master</li>
+        <li>valgrind on a 30-point Hopf link</li>
+      </ul>
+      <p><a href="https://github.com/open2c/polychrom/pull/79">Read the pull request: open2c/polychrom #79</a></p>
+    </div>
+    <p><a class="btn--text" href="/#upstream">All 16 merged fixes</a></p>
   </div>
 </section>
 </main>

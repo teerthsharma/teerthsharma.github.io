@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Who made AnyPS5&#x27;s trace digest count each frame-time stall once? boykopovar/AnyPS5 #12609 — Teerth Sharma</title>
-<meta name="description" content="Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each...">
+<title>AnyPS5: one stall, one line · boykopovar/AnyPS5 #12609 — Teerth Sharma</title>
+<meta name="description" content="One long stall showed up as four slow frames and hid the next one. Now each stall is listed once. 4 lines per stall → 1.">
 <link rel="canonical" href="https://teerth.dev/anyps5-12609">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="Who made AnyPS5&#x27;s trace digest count each frame-time stall once? — Teerth Sharma">
-<meta property="og:description" content="Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each...">
+<meta property="og:title" content="AnyPS5: one stall, one line — Teerth Sharma">
+<meta property="og:description" content="One long stall showed up as four slow frames and hid the next one. Now each stall is listed once. 4 lines per stall → 1.">
 <meta property="og:url" content="https://teerth.dev/anyps5-12609">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,13 +20,13 @@
 <meta property="article:author" content="https://teerth.dev/">
 <meta property="article:published_time" content="2026-11-02">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who made AnyPS5&#x27;s trace digest count each frame-time stall once? — Teerth Sharma">
-<meta name="twitter:description" content="Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each...">
+<meta name="twitter:title" content="AnyPS5: one stall, one line — Teerth Sharma">
+<meta name="twitter:description" content="One long stall showed up as four slow frames and hid the next one. Now each stall is listed once. 4 lines per stall → 1.">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="site.css?v=81">
 <link rel="stylesheet" href="motion.css?v=80">
 <link rel="stylesheet" href="art.css?v=80">
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
  {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Who made AnyPS5's trace digest count each frame-time stall once?",
+  "headline": "AnyPS5: one stall, one line",
   "description": "Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each stall is listed once. Reviewers found 0 differences from a brute-force oracle on 60,000 random series.",
   "url": "https://teerth.dev/anyps5-12609",
   "datePublished": "2026-11-02",
@@ -55,36 +55,6 @@
   },
   "image": "https://teerth.dev/assets/og.png",
   "mainEntityOfPage": "https://teerth.dev/anyps5-12609"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Who made AnyPS5's trace digest count each frame-time stall once?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each stall is listed once. Reviewers found 0 differences from a brute-force oracle on 60,000 random series."
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "Is it merged into AnyPS5?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Yes. Merged 2026-11-02 in boykopovar/AnyPS5 #12609: https://github.com/boykopovar/AnyPS5/pull/12609"
-    }
-   },
-   {
-    "@type": "Question",
-    "name": "How was it checked?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "79 tests in tools/tests/test_trace_digest.py and tools/check_conventions.py, passing on Linux, macOS arm64 and Windows 11, Python 3.9 to 3.15, across four reviewers; a brute-force oracle on 60,000 random series: 0 differences; every series of length 0 to 8 over values 0 to 3, 87,381 of them, agrees."
-    }
-   }
-  ]
  }
 ]
 </script>
@@ -104,10 +74,8 @@
 <main>
 <section class="band merge-page">
   <div class="wrap">
-    <p class="mono muted"><a href="/#upstream">Upstream work</a> / boykopovar/AnyPS5 #12609</p>
-    <h1>Who made AnyPS5&#x27;s trace digest count each frame-time stall once?</h1>
-    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each stall is listed once. Reviewers found 0 differences from a brute-force oracle on 60,000 random series.</p>
-    <p class="mono muted">Merged 2026-11-02 · <a href="https://github.com/boykopovar/AnyPS5/pull/12609">boykopovar/AnyPS5 #12609</a></p>
+    <p class="mono muted"><a href="/#upstream">Merged fixes</a> / boykopovar/AnyPS5 #12609</p>
+    <p class="mono muted">Merged 2026-11-02 · Python · <a href="https://github.com/boykopovar/AnyPS5/pull/12609">boykopovar/AnyPS5 #12609</a></p>
     <div class="grid grid--3">
 <article class="card" id="pr-anyps5-12609">
 <div class="card__text">
@@ -115,20 +83,10 @@
           <a href="https://github.com/boykopovar/AnyPS5/pull/12609"><img src="/assets/org/anyps5.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into boykopovar/AnyPS5 #12609</span>
         </div>
-        <h3 class="card__title">AnyPS5: a stall reported once, not once per frame</h3>
-        <p class="card__body">AnyPS5 ports PS5 executables to Linux and Windows, and trace_digest.py turns a frame trace into the digest an issue or a pull request carries. Its slowest frames were ranked one frame at a time, so a stall several frames long took several lines and pushed the next stall off the list. I added persistent spikes: the 0-dimensional persistence of the frame-time series under a falling threshold, one union-find pass. Each stall is listed once, with its height above the fastest frame that separates it from a longer one.</p>
+        <h1 class="card__title">AnyPS5: one stall, one line</h1>
+        <p class="card__body">One long stall showed up as four slow frames and hid the next one. Now each stall is listed once.</p>
         
-        <p class="card__cap mono">Reviewers measured 0 differences from a brute-force oracle on 60,000 random series, and 10^6 frames in 2.1 s. 79 tests passing.</p>
-        <ul class="tags"><li class="tag tag--lang">Python</li><li class="tag tag--class">persistent homology</li></ul>
-                  <details class="ev" open>
-            <summary class="ev__sum">How it was checked, 4 ways</summary>
-            <ul class="ev__list">
-            <li>79 tests in tools/tests/test_trace_digest.py and tools/check_conventions.py, passing on Linux, macOS arm64 and Windows 11, Python 3.9 to 3.15, across four reviewers</li>
-            <li>a brute-force oracle on 60,000 random series: 0 differences; every series of length 0 to 8 over values 0 to 3, 87,381 of them, agrees</li>
-            <li>a public capture, 167,752 events and 177 presents: the 2,400.9 ms stall at present 755 is listed once, and all 55 peaks match the oracle</li>
-            <li>plateaus, shoulders, ties, flat and empty series pinned in five tests, including a plateau merged into one stall and a shoulder measured against its saddle</li>
-            </ul>
-          </details>
+        <p class="card__cap mono">4 lines per stall → 1.</p>
           <a class="card__link" href="https://github.com/boykopovar/AnyPS5/pull/12609">boykopovar/AnyPS5 #12609</a>
 </div>
 <div class="card__figure">
@@ -161,16 +119,27 @@
 </div>
 </article>
     </div>
-    <h2>Questions</h2>
-    <dl class="merge-page__qa">
-      <dt>Who made AnyPS5&#x27;s trace digest count each frame-time stall once?</dt>
-      <dd>Teerth Sharma. AnyPS5 #12609 added persistent spikes to trace_digest: the 0-dimensional persistence of the frame-time series in one union-find pass, so each stall is listed once. Reviewers found 0 differences from a brute-force oracle on 60,000 random series.</dd>
-      <dt>Is it merged into AnyPS5?</dt>
-      <dd>Yes. Merged 2026-11-02 in boykopovar/AnyPS5 #12609: https://github.com/boykopovar/AnyPS5/pull/12609</dd>
-      <dt>How was it checked?</dt>
-      <dd>79 tests in tools/tests/test_trace_digest.py and tools/check_conventions.py, passing on Linux, macOS arm64 and Windows 11, Python 3.9 to 3.15, across four reviewers; a brute-force oracle on 60,000 random series: 0 differences; every series of length 0 to 8 over values 0 to 3, 87,381 of them, agrees.</dd>
-    </dl>
-    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+    <div class="wu">
+      <h2>What was wrong</h2>
+      <p>AnyPS5 ports PS5 executables to Linux and Windows. trace_digest.py turns a frame trace into the summary that issues and pull requests carry. It ranked the slowest frames one at a time, so a stall several frames long took several lines, and pushed the next stall off the list.</p>
+      <h2>What I changed</h2>
+      <p>Persistent spikes: lower a threshold across the frame-time series and track when each peak appears and when it joins a bigger one. That is 0-dimensional persistence, computed in one union-find pass. Each stall is listed once, with its height above the lowest frame that separates it from a longer stall.</p>
+      <h2>Result</h2>
+      <ul>
+        <li>One line per stall</li>
+        <li>10^6 frames in 2.1 s</li>
+        <li>On a public capture, the 2,400.9 ms stall at present 755 is listed once</li>
+      </ul>
+      <h2>How I checked it</h2>
+      <ul>
+        <li>79 tests passing on Linux, macOS arm64 and Windows 11, Python 3.9 to 3.15, across four reviewers</li>
+        <li>A brute-force oracle on 60,000 random series: 0 differences; all 87,381 series of length 0 to 8 over values 0 to 3 agree</li>
+        <li>A public capture of 167,752 events and 177 presents: all 55 peaks match the oracle</li>
+        <li>Plateaus, shoulders, ties, flat and empty series pinned in five tests</li>
+      </ul>
+      <p><a href="https://github.com/boykopovar/AnyPS5/pull/12609">Read the pull request: boykopovar/AnyPS5 #12609</a></p>
+    </div>
+    <p><a class="btn--text" href="/#upstream">All 16 merged fixes</a></p>
   </div>
 </section>
 </main>
