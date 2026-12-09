@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who made NVIDIA Warp graph coloring 179 times faster? NVIDIA/warp #2421 — Teerth Sharma</title>
+<meta name="description" content="Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs...">
+<link rel="canonical" href="https://teerth.dev/warp-2421">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Teerth Sharma">
+<meta property="og:title" content="Who made NVIDIA Warp graph coloring 179 times faster? — Teerth Sharma">
+<meta property="og:description" content="Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs...">
+<meta property="og:url" content="https://teerth.dev/warp-2421">
+<meta property="og:image" content="https://teerth.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="https://teerth.dev/">
+<meta property="article:published_time" content="2026-12-09">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who made NVIDIA Warp graph coloring 179 times faster? — Teerth Sharma">
+<meta name="twitter:description" content="Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs...">
+<meta name="twitter:image" content="https://teerth.dev/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="motion.css?v=80">
+<link rel="stylesheet" href="art.css?v=80">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who made NVIDIA Warp graph coloring 179 times faster?",
+  "description": "Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs of isolated particles: in Newton's coupled VBD-MPM example with 96,848 particles, builder.color() went from 2.36 s to 13.2 ms, colour groups hash-identical.",
+  "url": "https://teerth.dev/warp-2421",
+  "datePublished": "2026-12-09",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "@id": "https://teerth.dev/#person",
+   "name": "Teerth Sharma",
+   "url": "https://teerth.dev"
+  },
+  "isBasedOn": "https://github.com/NVIDIA/warp/pull/2421",
+  "citation": "https://github.com/NVIDIA/warp/pull/2421",
+  "about": {
+   "@type": "SoftwareSourceCode",
+   "name": "NVIDIA Warp",
+   "codeRepository": "https://github.com/NVIDIA/warp",
+   "programmingLanguage": "C++"
+  },
+  "image": "https://teerth.dev/assets/og.png",
+  "mainEntityOfPage": "https://teerth.dev/warp-2421"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who made NVIDIA Warp graph coloring 179 times faster?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs of isolated particles: in Newton's coupled VBD-MPM example with 96,848 particles, builder.color() went from 2.36 s to 13.2 ms, colour groups hash-identical."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it merged into NVIDIA Warp?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Merged 2026-12-09 in NVIDIA/warp #2421: https://github.com/NVIDIA/warp/pull/2421"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How was it checked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Newton example_vbd_mpm_coupled_solver, builder.color() only, one pinned core, 15 interleaved runs per side, median: 12,153 particles 53 ms to 8.8 ms, 28,774 219 ms to 9.4 ms, 96,848 2.36 s to 13.2 ms; colour groups hash-identical at all three; a new test, test_coloring_mcs_many_isolated_nodes: 20,000 nodes, a valid 3-colouring, every isolated node at colour 0; 97.6 ms to 0.15 ms on the same graph without its bridging edge (CPU, min of 7)."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="index.html">Teerth Sharma</a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html#upstream">Upstream</a>
+      <a class="nav__link" href="work.html">Personal work</a>
+      <a class="nav__link" href="https://teerth.blog">Essays</a>
+      <a class="nav__link" href="mailto:teerths57@gmail.com">Email</a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="band merge-page">
+  <div class="wrap">
+    <p class="mono muted"><a href="/#upstream">Upstream work</a> / NVIDIA/warp #2421</p>
+    <h1>Who made NVIDIA Warp graph coloring 179 times faster?</h1>
+    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs of isolated particles: in Newton&#x27;s coupled VBD-MPM example with 96,848 particles, builder.color() went from 2.36 s to 13.2 ms, colour groups hash-identical.</p>
+    <p class="mono muted">Merged 2026-12-09 · <a href="https://github.com/NVIDIA/warp/pull/2421">NVIDIA/warp #2421</a></p>
+    <div class="grid grid--3">
+<article class="card" id="pr-warp-2421">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/NVIDIA/warp/pull/2421"><img src="/assets/org/NVIDIA.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into NVIDIA/warp #2421</span>
+        </div>
+        <h3 class="card__title">NVIDIA Warp graph coloring, no longer quadratic</h3>
+        <p class="card__body">Warp colours a graph one connected component at a time, and each time it finished one it looked for the next unvisited node starting from index 0. A graph with C components paid C scans over the visited prefix, so a scene full of isolated particles coloured in quadratic time. Visited nodes never become unvisited, so the first unvisited index only moves forward, and the scan now resumes from its last hit. Three lines, same node order, same colours.</p>
+        
+        <p class="card__cap mono">Newton coupled VBD-MPM, 96,848 particles: builder.color() 2.36 s to 13.2 ms.</p>
+        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">performance</li><li class="tag tag--class">simulation</li></ul>
+                  <details class="ev" open>
+            <summary class="ev__sum">How it was checked, 4 ways</summary>
+            <ul class="ev__list">
+            <li>Newton example_vbd_mpm_coupled_solver, builder.color() only, one pinned core, 15 interleaved runs per side, median: 12,153 particles 53 ms to 8.8 ms, 28,774 219 ms to 9.4 ms, 96,848 2.36 s to 13.2 ms; colour groups hash-identical at all three</li>
+            <li>a new test, test_coloring_mcs_many_isolated_nodes: 20,000 nodes, a valid 3-colouring, every isolated node at colour 0; 97.6 ms to 0.15 ms on the same graph without its bridging edge (CPU, min of 7)</li>
+            <li>probe count at most N + C, checked in an instrumented standalone build on random and isolated-heavy graphs</li>
+            <li>warp/tests/test_coloring.py: 18 passed, 1 skipped; not tested on a GPU, and this code runs on the host</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/NVIDIA/warp/pull/2421">NVIDIA/warp #2421</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="mcs" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="pr-warp-2421-t pr-warp-2421-d">
+                  <title id="pr-warp-2421-t">The restart scan run two ways: from node 0 every time, then from the last hit</title>
+                  <desc id="pr-warp-2421-d">An illustration of the change on a 16-node toy graph, not a benchmark. On a plane at the top, a ring on nodes 4, 5 and 6, a path on 10, 11 and 12, and ten isolated nodes: 12 connected components, drawn in their final colours, which are the same either way. Below, the nodes in index order on two glass rails, run at the same probe rate. Each time the search finishes a component it scans for the next unvisited node, and each probe lifts a glass column on the node it tested. On the coral rail, before the change, every restart scans from node 0, so the first columns grow tallest, node 0 probed twelve times, and the scan takes 113 probes. On the blue rail, after the change, the scan resumes at its last hit, no column grows past two probes, and it finishes in 27, within the bound of N plus C, 28. In Newton's coupled VBD-MPM example with 96,848 particles, colouring fell from 2.36 seconds to 13.2 milliseconds with the colour groups hash-identical. The change is 35 lines added and 2 removed across 3 files.</desc>
+                  <text x="235" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)"><tspan class="mono">graph_coloring_mcs_vector</tspan>, the restart scan</text>
+                  <text x="235" y="56" text-anchor="middle" font-size="15" fill="var(--muted)">16 nodes, 12 components, same probe rate</text>
+                  <text x="48" y="206" font-size="14" font-weight="700" fill="var(--coral-700)">before: every restart scans from node 0</text>
+                  <text x="48" y="352" font-size="14" font-weight="700" fill="var(--blue-700)">after: resume at the last hit</text>
+                  <text x="40" y="297" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">0</text>
+                  <text x="434" y="297" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">15</text>
+                  <text x="235" y="452" text-anchor="middle" font-size="16" font-weight="700" fill="var(--coral-700)">113 probes where 27 do</text>
+                  <text x="235" y="476" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue-700)">Newton, 96,848 particles: 2.36 s → 13.2 ms</text>
+                  <text x="235" y="500" text-anchor="middle" font-size="14" fill="var(--muted)">colour groups hash-identical</text>
+                  <text x="235" y="524" text-anchor="middle" font-size="14" fill="var(--muted)">+35/-2 across 3 files</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+    </div>
+    <h2>Questions</h2>
+    <dl class="merge-page__qa">
+      <dt>Who made NVIDIA Warp graph coloring 179 times faster?</dt>
+      <dd>Teerth Sharma. NVIDIA/warp #2421 made the MCS graph-coloring restart scan resume from its last hit instead of index 0, removing a quadratic term on graphs of isolated particles: in Newton&#x27;s coupled VBD-MPM example with 96,848 particles, builder.color() went from 2.36 s to 13.2 ms, colour groups hash-identical.</dd>
+      <dt>Is it merged into NVIDIA Warp?</dt>
+      <dd>Yes. Merged 2026-12-09 in NVIDIA/warp #2421: https://github.com/NVIDIA/warp/pull/2421</dd>
+      <dt>How was it checked?</dt>
+      <dd>Newton example_vbd_mpm_coupled_solver, builder.color() only, one pinned core, 15 interleaved runs per side, median: 12,153 particles 53 ms to 8.8 ms, 28,774 219 ms to 9.4 ms, 96,848 2.36 s to 13.2 ms; colour groups hash-identical at all three; a new test, test_coloring_mcs_many_isolated_nodes: 20,000 nodes, a valid 3-colouring, every isolated node at colour 0; 97.6 ms to 0.15 ms on the same graph without its bridging edge (CPU, min of 7).</dd>
+    </dl>
+    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="foot__name">Teerth Sharma</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:teerths57@gmail.com">Email</a>
+      <a href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume</a>
+      <a href="https://github.com/teerthsharma">GitHub</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://teerth.blog">Essays</a>
+      <a href="https://blog.teerth.dev">Project docs</a>
+      <a href="https://www.linkedin.com/in/teerth-sharma-seal/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="fig.js?v=84" defer></script>
+<script src="track.js?v=2" defer></script>
+</body>
+</html>

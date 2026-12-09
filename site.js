@@ -378,7 +378,9 @@
       { org: 'dsx-ai-factory/topograph #432', num: '4 files', label: 'permissions gated to what applies', sub: 'cluster wide RBAC narrowed by engine and provider', shape: 'gate' },
       { org: 'facebook/pyrefly #4180', num: '208 SCCs', label: 'a regression pinned so it cannot return', sub: 'capped recheck propagation, caught in one Rust test', shape: 'chainlong' },
       { org: 'open2c/polychrom #79', num: '11 of 11', label: 'linking numbers with the right sign', sub: 'up from 1 of 11 against the Gauss integral', shape: 'hopf' },
-      { org: 'boykopovar/AnyPS5 #12609', num: '1 per stall', label: 'frame-time spikes counted once', sub: '0 differences from an oracle on 60,000 series', shape: 'stall' }
+      { org: 'boykopovar/AnyPS5 #12609', num: '1 per stall', label: 'frame-time spikes counted once', sub: '0 differences from an oracle on 60,000 series', shape: 'stall' },
+      { org: 'meta/zstd #4724', num: '51 to 0', label: 'wrong dictionary segments deleted', sub: '6 + 15 + 30 over lib/ at 48, 96, 192 KB', shape: 'slots' },
+      { org: 'NVIDIA/warp #2421', num: '179x', label: 'faster graph coloring', sub: 'Newton, 96,848 particles, 2.36 s to 13.2 ms', shape: 'staircase' }
     ];
 
     var CHAIN_NODES = [4, 14, 24, 34];
@@ -387,6 +389,18 @@
     var CHAINLONG_COLS = [2, 6, 10, 14, 18, 22, 26, 30, 34, 38];
 
     var SHAPES = {
+      // staircase: probe columns, tallest at the start of the index (the old restart scan).
+      staircase: function (col, row) {
+        if (col % 2) return false;
+        var h = col < 24 ? 10 - Math.floor(col / 3) : 1;
+        return row >= 10 - h;
+      },
+      // slots: three table rows; the middle one hollow, the slot that was deleted.
+      slots: function (col, row) {
+        if (row === 1 || row === 2 || row === 7 || row === 8) return col > 2 && col < 37;
+        if (row === 4 || row === 5) return (col === 3 || col === 36) || (row === 4 && col > 2 && col < 37 && col % 3 === 0);
+        return false;
+      },
       // stall: frame-time bars on the 40x10 grid, a four-bar plateau among short ones.
       stall: function (col, row) {
         var H = [2, 2, 2, 3, 2, 2, 9, 10, 9, 9, 2, 2, 5, 4, 6, 2, 2, 4, 2, 2];

@@ -3,20 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reusing the leading gap in the memory planner — Teerth Sharma</title>
-<meta name="description" content="I found the memory planner never considered the free gap sitting before the first live block. I made it reuse that leading gap, which lowers peak workspace.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+<title>Who cut XNNPACK&#x27;s inference workspace by 32 MiB? google/XNNPACK #10801 — Teerth Sharma</title>
+<meta name="description" content="Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and...">
+<link rel="canonical" href="https://teerth.dev/xnnpack-10801">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="Reusing the leading gap in the memory planner — Teerth Sharma">
-<meta property="og:description" content="I found the memory planner never considered the free gap sitting before the first live block. I made it reuse that leading gap, which lowers peak workspace.">
+<meta property="og:title" content="Who cut XNNPACK&#x27;s inference workspace by 32 MiB? — Teerth Sharma">
+<meta property="og:description" content="Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and...">
 <meta property="og:url" content="https://teerth.dev/xnnpack-10801">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="article:author" content="https://teerth.dev/">
+<meta property="article:published_time" content="2026-07-23">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who cut XNNPACK&#x27;s inference workspace by 32 MiB? — Teerth Sharma">
+<meta name="twitter:description" content="Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and...">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
-<script>location.replace("/index.html#pr-xnnpack-10801");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="motion.css?v=80">
+<link rel="stylesheet" href="art.css?v=80">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who cut XNNPACK's inference workspace by 32 MiB?",
+  "description": "Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and MobileNet V1 peak allocation fell 6.42%, with identical output hashes.",
+  "url": "https://teerth.dev/xnnpack-10801",
+  "datePublished": "2026-07-23",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "@id": "https://teerth.dev/#person",
+   "name": "Teerth Sharma",
+   "url": "https://teerth.dev"
+  },
+  "isBasedOn": "https://github.com/google/XNNPACK/pull/10801",
+  "citation": "https://github.com/google/XNNPACK/pull/10801",
+  "about": {
+   "@type": "SoftwareSourceCode",
+   "name": "XNNPACK",
+   "codeRepository": "https://github.com/google/XNNPACK",
+   "programmingLanguage": "C"
+  },
+  "image": "https://teerth.dev/assets/og.png",
+  "mainEntityOfPage": "https://teerth.dev/xnnpack-10801"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who cut XNNPACK's inference workspace by 32 MiB?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and MobileNet V1 peak allocation fell 6.42%, with identical output hashes."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it merged into XNNPACK?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Merged 2026-07-23 in google/XNNPACK #10801: https://github.com/google/XNNPACK/pull/10801"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How was it checked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "memory-planner-test 23 of 23 passed; 30 randomized baseline and candidate MobileNet pairs."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
-<body><p><a href="/index.html#pr-xnnpack-10801">Reusing the leading gap in the memory planner</a></p></body>
+<body>
+<nav class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="index.html">Teerth Sharma</a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html#upstream">Upstream</a>
+      <a class="nav__link" href="work.html">Personal work</a>
+      <a class="nav__link" href="https://teerth.blog">Essays</a>
+      <a class="nav__link" href="mailto:teerths57@gmail.com">Email</a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="band merge-page">
+  <div class="wrap">
+    <p class="mono muted"><a href="/#upstream">Upstream work</a> / google/XNNPACK #10801</p>
+    <h1>Who cut XNNPACK&#x27;s inference workspace by 32 MiB?</h1>
+    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and MobileNet V1 peak allocation fell 6.42%, with identical output hashes.</p>
+    <p class="mono muted">Merged 2026-07-23 · <a href="https://github.com/google/XNNPACK/pull/10801">google/XNNPACK #10801</a></p>
+    <div class="grid grid--3">
+<article class="card" id="pr-xnnpack-10801">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/google/XNNPACK/pull/10801"><img src="/assets/org/google.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into google/XNNPACK #10801</span>
+        </div>
+        <h3 class="card__title">XNNPACK: reusing the leading gap in the memory planner</h3>
+        <p class="card__body">I found the memory planner never considered the free gap sitting before the first live block. I made it reuse that leading gap, which lowers peak workspace.</p>
+        
+        <p class="card__cap mono">MobileNet V1 peak 23.862980 to 22.331730 MiB. Workspace 144 MiB to 112 MiB.</p>
+        <ul class="tags"><li class="tag tag--lang">C++ and C</li><li class="tag tag--class">allocation policy, no asymptotic change claimed</li></ul>
+                  <details class="ev" open>
+            <summary class="ev__sum">How it was checked, 3 ways</summary>
+            <ul class="ev__list">
+            <li>memory-planner-test 23 of 23 passed</li>
+            <li>30 randomized baseline and candidate MobileNet pairs</li>
+            <li>identical output hashes through the public API</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/google/XNNPACK/pull/10801">google/XNNPACK #10801</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/520">
+                <canvas data-fig="arena" data-vb="470 520" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 520" role="img" aria-labelledby="pr-xnnpack-10801-t pr-xnnpack-10801-d">
+  <title id="pr-xnnpack-10801-t">The value that fits in the leading gap, stacked on top and then set into it</title>
+  <desc id="pr-xnnpack-10801-d">An illustration of the planner's decision, drawn from a small generated memory plan rather than the MobileNet plan itself. Time runs left to right in operator steps and memory offset runs upward from the floor of the arena. Every value is a translucent slab spanning the steps it is live for, at the offset the planner gave it, and the arena has to be as tall as its highest slab for the whole run, so its lid is the peak. The wall of values builds itself first. Below the first live block there is a free cave. The old planner never looked there: its search starts at the first live block, sweeps upward, finds no gap, and stacks the amber value on top, so the lid rises from 112 to 144 across every step although the value is live for only a few of them. The fix looks from the floor, finds the cave, and the value is carried down and set into it, so the lid comes back down to 112 and the old peak is left as a faint coral mark. Every other value is placed identically both ways. Measured on MobileNet V1, FP32 peak workspace fell from 23.862980 to 22.331730 MiB, 6.42 percent lower, and FP16 from 21.255882 to 19.916039 MiB, 6.30 percent lower. Through the public API the workspace fell from 144 MiB to 112 MiB with identical output hashes. memory-planner-test passed 23 of 23, and 30 randomized paired runs reproduced the deltas exactly.</desc>
+  <text x="235" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">a free gap sat below the first live block</text>
+  <text x="235" y="54" text-anchor="middle" font-size="15" fill="var(--muted)">the old planner never looked there, so the arena grew</text>
+  <text x="235" y="448" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">reused: workspace <tspan fill="var(--coral-700)">144 MiB</tspan> to <tspan fill="var(--blue-700)">112 MiB</tspan></text>
+  <text x="235" y="472" text-anchor="middle" font-size="15" fill="var(--muted)">FP32 MobileNet V1 peak 6.42% lower, FP16 6.30% lower</text>
+  <text x="235" y="496" text-anchor="middle" font-size="15" fill="var(--muted)">memory-planner-test 23/23, 30 paired runs</text>
+</svg>
+              </div>
+        </div>
+</div>
+</article>
+    </div>
+    <h2>Questions</h2>
+    <dl class="merge-page__qa">
+      <dt>Who cut XNNPACK&#x27;s inference workspace by 32 MiB?</dt>
+      <dd>Teerth Sharma. XNNPACK #10801 made the memory planner reuse the free gap before the first live block: runtime workspace went from 144 MiB to 112 MiB and MobileNet V1 peak allocation fell 6.42%, with identical output hashes.</dd>
+      <dt>Is it merged into XNNPACK?</dt>
+      <dd>Yes. Merged 2026-07-23 in google/XNNPACK #10801: https://github.com/google/XNNPACK/pull/10801</dd>
+      <dt>How was it checked?</dt>
+      <dd>memory-planner-test 23 of 23 passed; 30 randomized baseline and candidate MobileNet pairs.</dd>
+    </dl>
+    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="foot__name">Teerth Sharma</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:teerths57@gmail.com">Email</a>
+      <a href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume</a>
+      <a href="https://github.com/teerthsharma">GitHub</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://teerth.blog">Essays</a>
+      <a href="https://blog.teerth.dev">Project docs</a>
+      <a href="https://www.linkedin.com/in/teerth-sharma-seal/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="fig.js?v=84" defer></script>
+<script src="track.js?v=2" defer></script>
+</body>
 </html>

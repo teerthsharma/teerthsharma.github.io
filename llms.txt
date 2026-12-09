@@ -17,8 +17,8 @@ Email: teerths57@gmail.com
 
 Landed upstream contributions
 
-Thirteen changes by Teerth Sharma are on the default branch of a major upstream project.
-Two of the thirteen show "merged: false" on GitHub because Google and Meta import a pull
+Sixteen changes by Teerth Sharma are on the default branch of a major upstream project.
+Two of the sixteen show "merged: false" on GitHub because Google and Meta import a pull
 request into an internal monorepo, merge it there, and export it back as a commit. Those
 are marked "landed in" and the commit is named so the claim can be checked directly.
 
@@ -81,7 +81,27 @@ are marked "landed in" and the commit is named so the claim can be checked direc
     differences from a brute-force oracle on 60,000 random series and on all 87,381
     series of length 0 to 8 over values 0 to 3; 79 tests passing. Language Python.
 
-What the thirteen cover, which is the point: memory that grew with the square of the
+14. tensorflow/tensorflow #128930, merged. CombinedNonMaxSuppression prefilled its output
+    with padding at score -1.0 and sorted by score alone, so real detections scoring below
+    -1.0 lost their slot and ties came back in heap order. The order is now total (real
+    before padding, then score, class, box index). All 35,018 cases match an O(n^2) oracle
+    where master missed 10,302; 22% faster on detection-like inputs. Language C++.
+    Page: https://teerth.dev/tensorflow-128930
+15. meta/zstd #4724, merged as 7c1d37c. The legacy dictionary trainer's merge fixpoint
+    tracked the entry to absorb by array slot, and the rank sort after each merge could
+    move it, so ZDICT_removeDictItem deleted an unrelated live segment. The sort now
+    reports the displacement and the slot is re-read. Over zstd's own lib/ at 48, 96 and
+    192 KB, wrongful deletions went from 6 + 15 + 30 = 51 to 0; 49/49 headers round-trip
+    byte-identical against the trained dictionary. Language C.
+    Page: https://teerth.dev/zstd-4724
+16. NVIDIA/warp #2421, merged as b7c101b. The MCS graph-coloring restart scan looked for
+    the next unvisited node from index 0 once per connected component, quadratic on
+    graphs of isolated particles. It now resumes from the last hit (at most N + C probes).
+    Newton's coupled VBD-MPM example, 96,848 particles: builder.color() 2.36 s to 13.2 ms
+    (179x), colour groups hash-identical. Language C++.
+    Page: https://teerth.dev/warp-2421
+
+What the sixteen cover, which is the point: memory that grew with the square of the
 input, time spent on work already ruled out, space never reclaimed, results that were
 wrong or not reproducible, state and privilege that leaked, two capabilities added, and
 one regression pinned so it cannot return.

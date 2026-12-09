@@ -3,20 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A missing back-propagation in transitive reduction — Teerth Sharma</title>
-<meta name="description" content="I traced a correctness bug: transitive reduction was documented as full reachability but never back-propagated, so a redundant control edge with a longer alternate path survived the prune. I fixed...">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+<title>Who fixed TensorFlow&#x27;s collective-op ordering for reproducible distributed training? tensorflow/tensorflow #124410 — Teerth Sharma</title>
+<meta name="description" content="Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass&#x27;s reachability, documented as transitive but never closed, as an exact bit-matrix...">
+<link rel="canonical" href="https://teerth.dev/tensorflow-124410">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="A missing back-propagation in transitive reduction — Teerth Sharma">
-<meta property="og:description" content="I traced a correctness bug: transitive reduction was documented as full reachability but never back-propagated, so a redundant control edge with a longer alternate path survived the prune. I fixed...">
+<meta property="og:title" content="Who fixed TensorFlow&#x27;s collective-op ordering for reproducible distributed training? — Teerth Sharma">
+<meta property="og:description" content="Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass&#x27;s reachability, documented as transitive but never closed, as an exact bit-matrix...">
 <meta property="og:url" content="https://teerth.dev/tensorflow-124410">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="article:author" content="https://teerth.dev/">
+<meta property="article:published_time" content="2026-08-05">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who fixed TensorFlow&#x27;s collective-op ordering for reproducible distributed training? — Teerth Sharma">
+<meta name="twitter:description" content="Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass&#x27;s reachability, documented as transitive but never closed, as an exact bit-matrix...">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
-<script>location.replace("/index.html#pr-tensorflow-124410");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="motion.css?v=80">
+<link rel="stylesheet" href="art.css?v=80">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who fixed TensorFlow's collective-op ordering for reproducible distributed training?",
+  "description": "Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass's reachability, documented as transitive but never closed, as an exact bit-matrix closure, so the emitted control edges are a function of the model alone.",
+  "url": "https://teerth.dev/tensorflow-124410",
+  "datePublished": "2026-08-05",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "@id": "https://teerth.dev/#person",
+   "name": "Teerth Sharma",
+   "url": "https://teerth.dev"
+  },
+  "isBasedOn": "https://github.com/tensorflow/tensorflow/pull/124410",
+  "citation": "https://github.com/tensorflow/tensorflow/pull/124410",
+  "about": {
+   "@type": "SoftwareSourceCode",
+   "name": "TensorFlow",
+   "codeRepository": "https://github.com/tensorflow/tensorflow",
+   "programmingLanguage": "C++"
+  },
+  "image": "https://teerth.dev/assets/og.png",
+  "mainEntityOfPage": "https://teerth.dev/tensorflow-124410"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who fixed TensorFlow's collective-op ordering for reproducible distributed training?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass's reachability, documented as transitive but never closed, as an exact bit-matrix closure, so the emitted control edges are a function of the model alone."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it merged into TensorFlow?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Merged 2026-08-05 in tensorflow/tensorflow #124410: https://github.com/tensorflow/tensorflow/pull/124410"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How was it checked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "the defect reproduced from the existing VLOG output; the unique transitive reduction derived by hand and asserted."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
-<body><p><a href="/index.html#pr-tensorflow-124410">A missing back-propagation in transitive reduction</a></p></body>
+<body>
+<nav class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="index.html">Teerth Sharma</a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html#upstream">Upstream</a>
+      <a class="nav__link" href="work.html">Personal work</a>
+      <a class="nav__link" href="https://teerth.blog">Essays</a>
+      <a class="nav__link" href="mailto:teerths57@gmail.com">Email</a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="band merge-page">
+  <div class="wrap">
+    <p class="mono muted"><a href="/#upstream">Upstream work</a> / tensorflow/tensorflow #124410</p>
+    <h1>Who fixed TensorFlow&#x27;s collective-op ordering for reproducible distributed training?</h1>
+    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass&#x27;s reachability, documented as transitive but never closed, as an exact bit-matrix closure, so the emitted control edges are a function of the model alone.</p>
+    <p class="mono muted">Merged 2026-08-05 · <a href="https://github.com/tensorflow/tensorflow/pull/124410">tensorflow/tensorflow #124410</a></p>
+    <div class="grid grid--3">
+<article class="card" id="pr-tensorflow-124410">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/tensorflow/tensorflow/pull/124410"><img src="/assets/org/tensorflow.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into tensorflow/tensorflow #124410</span>
+        </div>
+        <h3 class="card__title">TensorFlow: a missing back-propagation in transitive reduction</h3>
+        <p class="card__body">I traced a correctness bug: transitive reduction was documented as full reachability but never back-propagated, so a redundant control edge with a longer alternate path survived the prune. I fixed the back-propagation so the prune removes it.</p>
+        
+        <p class="card__cap mono">Four control edges emitted where the unique transitive reduction is three.</p>
+        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">correctness</li></ul>
+                  <details class="ev" open>
+            <summary class="ev__sum">How it was checked, 2 ways</summary>
+            <ul class="ev__list">
+            <li>the defect reproduced from the existing VLOG output</li>
+            <li>the unique transitive reduction derived by hand and asserted</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/tensorflow/tensorflow/pull/124410">tensorflow/tensorflow #124410</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="closure" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="pr-tensorflow-124410-t pr-tensorflow-124410-d">
+                  <title id="pr-tensorflow-124410-t">Four collectives run in order, and the control edge the prune should have removed</title>
+                  <desc id="pr-tensorflow-124410-d">An illustration of the change, not a measurement. Four CollectiveReduce ops on one device are drawn as rings, each an all-reduce across a ring of workers whose number is illustrative: the gradient chunks grow on the first lap and carry the sum on the second, until every worker holds the same value. The rings are stacked in the order they run, c4 first and c1 last, and the axis through them is the chain of control edges that serializes them. The edges are created in the order c4 to c3, c4 to c1, c3 to c2, c2 to c1, and the small rings round each op count what the pass believes that op reaches. Before the fix that belief was copied once, when each edge was created, and never back-propagated, so c3 never learns it reaches c1. The prune asks whether c4 reaches c1 some other way, the question stops at c2, and the bypass from c4 to c1 survives outside the tower: four control edges where the unique transitive reduction is three, and the extra edge over-serializes the collectives. After the fix reachability is closed first, climbing from c1, so c3 learns it reaches c1, the same question runs all the way down, and the prune removes the bypass. The collectives then run on three edges. The change is 362 lines added and 26 removed across 4 files.</desc>
+                  <text x="235" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">four <tspan class="mono">CollectiveReduce</tspan> ops, run in order</text>
+                  <text x="235" y="56" text-anchor="middle" font-size="15" fill="var(--muted)">each waits on the one above it, by a control edge</text>
+                  <text x="82" y="127" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)" class="mono">c4</text>
+                  <text x="82" y="209" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)" class="mono">c3</text>
+                  <text x="82" y="291" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)" class="mono">c2</text>
+                  <text x="82" y="373" text-anchor="end" font-size="16" font-weight="600" fill="var(--ink)" class="mono">c1</text>
+                  <text x="235" y="454" text-anchor="middle" font-size="19" font-weight="700" fill="var(--coral-700)">4 edges emitted where the reduction is 3</text>
+                  <text x="235" y="478" text-anchor="middle" font-size="16" font-weight="600" fill="var(--blue-700)">back-propagated, the prune removes 4 → 1</text>
+                  <text x="235" y="504" text-anchor="middle" font-size="15" fill="var(--muted)">the extra edge over-serializes the collectives</text>
+                  <text x="235" y="526" text-anchor="middle" font-size="15" fill="var(--muted)">+362/-26 across 4 files</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+    </div>
+    <h2>Questions</h2>
+    <dl class="merge-page__qa">
+      <dt>Who fixed TensorFlow&#x27;s collective-op ordering for reproducible distributed training?</dt>
+      <dd>Teerth Sharma. tensorflow #124410 rebuilt the collective-ordering pass&#x27;s reachability, documented as transitive but never closed, as an exact bit-matrix closure, so the emitted control edges are a function of the model alone.</dd>
+      <dt>Is it merged into TensorFlow?</dt>
+      <dd>Yes. Merged 2026-08-05 in tensorflow/tensorflow #124410: https://github.com/tensorflow/tensorflow/pull/124410</dd>
+      <dt>How was it checked?</dt>
+      <dd>the defect reproduced from the existing VLOG output; the unique transitive reduction derived by hand and asserted.</dd>
+    </dl>
+    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="foot__name">Teerth Sharma</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:teerths57@gmail.com">Email</a>
+      <a href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume</a>
+      <a href="https://github.com/teerthsharma">GitHub</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://teerth.blog">Essays</a>
+      <a href="https://blog.teerth.dev">Project docs</a>
+      <a href="https://www.linkedin.com/in/teerth-sharma-seal/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="fig.js?v=84" defer></script>
+<script src="track.js?v=2" defer></script>
+</body>
 </html>

@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teerth Sharma: Performance Engineer, GPU Kernels and ML Infrastructure</title>
-<meta name="description" content="Teerth Sharma, 20, performance engineer. 14 fixes merged upstream at Google DeepMind (MuJoCo), TensorFlow, OpenXLA, NVIDIA, OpenAI Triton and Meta.">
+<meta name="description" content="Teerth Sharma, 20, performance engineer. 16 fixes merged upstream at Google DeepMind (MuJoCo), TensorFlow, OpenXLA, NVIDIA (Warp), OpenAI Triton and Meta (zstd).">
 <link rel="canonical" href="https://teerth.dev/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Teerth Sharma: Performance Engineer, GPU Kernels and ML Infrastructure">
-<meta property="og:description" content="Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta. Fourteen landed contributions: memory, speed, determinism, correctness and least privilege.">
+<meta property="og:description" content="Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta. Sixteen landed contributions: memory, speed, determinism, correctness and least privilege.">
 <meta property="og:url" content="https://teerth.dev/">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Teerth Sharma: performance engineer, GPU kernels, ML infrastructure. 14 contributions landed upstream.">
+<meta property="og:image:alt" content="Teerth Sharma: performance engineer, GPU kernels, ML infrastructure. 16 contributions landed upstream.">
 <meta property="og:site_name" content="Teerth Sharma">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
 <meta name="twitter:title" content="Teerth Sharma: Performance Engineer, GPU Kernels and ML Infrastructure">
-<meta name="twitter:description" content="Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta. Fourteen landed contributions: memory, speed, determinism, correctness and least privilege.">
+<meta name="twitter:description" content="Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta. Sixteen landed contributions: memory, speed, determinism, correctness and least privilege.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,8 +38,10 @@
   "sameAs": ["https://github.com/teerthsharma", "https://www.evilseal.si", "https://teerth.blog", "https://blog.teerth.dev", "https://www.linkedin.com/in/teerth-sharma-seal/", "https://orcid.org/0009-0005-0882-9168"],
   "email": "teerths57@gmail.com",
   "jobTitle": "Performance and Systems Engineer",
+  "alternateName": ["Seal", "teerthsharma"],
+  "subjectOf": ["https://teerth.dev/mujoco-warp-1541", "https://teerth.dev/nemo-relay-481", "https://teerth.dev/triton-kernels-22", "https://teerth.dev/mujoco-3396", "https://teerth.dev/tensorflow-124410", "https://teerth.dev/topograph-432", "https://teerth.dev/highway-3244", "https://teerth.dev/xnnpack-10801", "https://teerth.dev/pyrefly-4180", "https://teerth.dev/mujoco-3450", "https://teerth.dev/openxla-46539", "https://teerth.dev/polychrom-79", "https://teerth.dev/anyps5-12609", "https://teerth.dev/tensorflow-128930", "https://teerth.dev/zstd-4724", "https://teerth.dev/warp-2421"],
   "description": "Teerth Sharma is a twenty year old programmer whose work is running in production at Google DeepMind, Google, TensorFlow, OpenXLA, NVIDIA, OpenAI's Triton and Meta.",
-  "knowsAbout": ["GPU kernels", "CUDA", "Triton", "sparse attention", "compiler optimization", "performance engineering", "ML infrastructure", "computational topology", "persistent homology", "MuJoCo", "TensorFlow", "XNNPACK", "Highway", "NVIDIA NeMo", "Rust", "open source contribution", "OpenXLA", "Kubernetes RBAC", "static analysis"]
+  "knowsAbout": ["GPU kernels", "CUDA", "Triton", "sparse attention", "compiler optimization", "performance engineering", "ML infrastructure", "computational topology", "persistent homology", "MuJoCo", "TensorFlow", "XNNPACK", "Highway", "NVIDIA NeMo", "Rust", "open source contribution", "OpenXLA", "Kubernetes RBAC", "static analysis", "NVIDIA Warp", "Newton physics", "graph coloring", "Zstandard", "data compression"]
 }
 </script>
 </head>
@@ -60,7 +62,7 @@
   <div class="wrap">
     <div class="hero--split">
       <div class="hero__copy">
-        <h1 class="hero__h1">Hi, I'm Teerth.</h1>
+        <h1 class="hero__h1">Hi, I'm Teerth Sharma.</h1>
         <p class="hero__sub muted">A twenty year old tech lover who likes turning maths and ideas into solid code. Some of those ideas now live inside the codebases of companies like these.</p>
         <p class="hero__note"><a class="btn--text" href="work.html">See the personal work</a></p>
       </div>
@@ -324,6 +326,48 @@
             <img class="proofcell__org" src="assets/org/tensorflow.png" alt="" loading="lazy">
             <span class="proofcell__num mono">35,018 cases match</span>
           </a>
+          <a class="proofcell" href="#pr-zstd-4724" aria-label="meta/zstd pull request 4724: 51 wrongful deletions to 0">
+            <div class="proofcell__art">
+              <svg class="proofcell__mark" viewBox="0 0 120 48" role="img" aria-labelledby="hc15-t hc15-d">
+                <title id="hc15-t">The dictionary trainer stops deleting the wrong segment</title>
+                <desc id="hc15-d">On the left, a table of three slots where the held slot points at an isolated segment, which is crossed out in coral. On the right, the held slot follows the absorbed entry and both real segments survive in blue.</desc>
+                <rect class="pop" x="6" y="6" width="30" height="9" rx="2" fill="var(--blue-500)"/>
+                <rect class="pop" x="6" y="19" width="30" height="9" rx="2" fill="none" stroke="var(--coral-500)" stroke-width="1.6"/>
+                <line pathLength="1" class="draw" x1="8" y1="27" x2="34" y2="20" stroke="var(--coral-500)" stroke-width="2" stroke-linecap="round"/>
+                <rect class="pop" x="6" y="32" width="30" height="9" rx="2" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+                <line pathLength="1" class="draw" x1="46" y1="24" x2="66" y2="24" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <path pathLength="1" class="draw" d="M62,20 L66,24 L62,28" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect class="pop" x="76" y="6" width="30" height="9" rx="2" fill="var(--blue-500)"/>
+                <rect class="pop" x="76" y="19" width="30" height="9" rx="2" fill="var(--violet-500)"/>
+                <circle class="pop" cx="112" cy="36" r="3.5" fill="var(--mint-500)"/>
+              </svg>
+            </div>
+            <img class="proofcell__org" src="assets/org/facebook.png" alt="" loading="lazy">
+            <span class="proofcell__num mono">51 → 0 wrong deletions</span>
+          </a>
+          <a class="proofcell" href="#pr-warp-2421" aria-label="NVIDIA/warp pull request 2421: 179x faster coloring">
+            <div class="proofcell__art">
+              <svg class="proofcell__mark" viewBox="0 0 120 48" role="img" aria-labelledby="hc16-t hc16-d">
+                <title id="hc16-t">The restart scan stops going back to zero</title>
+                <desc id="hc16-d">On the left, coral probe columns stand tallest at the first nodes because every restart scans from index zero. On the right, every blue column is one or two probes tall because the scan resumes at its last hit.</desc>
+                <rect class="pop" x="6" y="8" width="5" height="32" rx="1.5" fill="var(--coral-500)"/>
+                <rect class="pop" x="13" y="14" width="5" height="26" rx="1.5" fill="var(--coral-500)"/>
+                <rect class="pop" x="20" y="20" width="5" height="20" rx="1.5" fill="var(--coral-500)"/>
+                <rect class="pop" x="27" y="26" width="5" height="14" rx="1.5" fill="var(--coral-500)"/>
+                <rect class="pop" x="34" y="32" width="5" height="8" rx="1.5" fill="var(--coral-500)"/>
+                <line pathLength="1" class="draw" x1="46" y1="24" x2="64" y2="24" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <path pathLength="1" class="draw" d="M60,20 L64,24 L60,28" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect class="pop" x="72" y="34" width="5" height="6" rx="1.5" fill="var(--blue-500)"/>
+                <rect class="pop" x="79" y="34" width="5" height="6" rx="1.5" fill="var(--blue-500)"/>
+                <rect class="pop" x="86" y="34" width="5" height="6" rx="1.5" fill="var(--blue-500)"/>
+                <rect class="pop" x="93" y="34" width="5" height="6" rx="1.5" fill="var(--blue-500)"/>
+                <rect class="pop" x="100" y="34" width="5" height="6" rx="1.5" fill="var(--blue-500)"/>
+                <circle class="pop" cx="111" cy="20" r="4" fill="var(--mint-500)"/>
+              </svg>
+            </div>
+            <img class="proofcell__org" src="assets/org/NVIDIA.png" alt="" loading="lazy">
+            <span class="proofcell__num mono">179x faster coloring</span>
+          </a>
         </div>
       </div>
     </div>
@@ -356,12 +400,15 @@
     <li>facebook/pyrefly #4180: 208 two-module SCC chain, recheck propagation panic pinned</li>
     <li>open2c/polychrom #79: linking number sign fixed, 11 of 11 pairs agree with the Gauss integral, up from 1 of 11</li>
     <li>boykopovar/AnyPS5 #12609: persistent frame-time spikes, one entry per stall, 0 differences from a brute-force oracle on 60,000 series</li>
+    <li>tensorflow/tensorflow #128930: CombinedNonMaxSuppression made a total order, all 35,018 oracle cases match</li>
+    <li>meta/zstd #4724: dictionary trainer stops deleting the wrong segment, 51 wrongful deletions to 0</li>
+    <li>NVIDIA/warp #2421: graph coloring no longer quadratic, 2.36 s to 13.2 ms on 96,848 particles</li>
   </ul>
 </noscript>
 <section class="band" id="upstream">
   <div class="wrap">
     <h2>What I fixed, and where.</h2>
-    <p>Fourteen landed contributions. Every number below was measured on a named machine against a control, and every one of them sits in a merged diff or on the default branch it targets.</p>
+    <p>Sixteen landed contributions. Every number below was measured on a named machine against a control, and every one of them sits in a merged diff or on the default branch it targets.</p>
     <div class="grid grid--3">
       <article class="card" id="pr-mujoco-warp-1541">
 <div class="card__text">
@@ -369,7 +416,7 @@
           <a href="https://github.com/google-deepmind/mujoco_warp/pull/1541"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco_warp #1541</span>
         </div>
-        <h3 class="card__title">A linear-memory GPU disjoint-set union</h3>
+        <h3 class="card__title">MuJoCo Warp: a linear-memory GPU disjoint-set union</h3>
         <p class="card__body">I found that the GPU island-discovery kernel carried the same quadratic memory shape onto the device. I replaced it with a linear-memory disjoint-set union.</p>
         
         <p class="card__cap mono">156.738 us to 101.097 us. Scratch 7,929,856 bytes to 180,224.</p>
@@ -383,6 +430,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco_warp/pull/1541">google-deepmind/mujoco_warp #1541</a>
+          <a class="card__link card__page" href="/mujoco-warp-1541">Full write-up: /mujoco-warp-1541</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -409,7 +457,7 @@
           <a href="https://github.com/NVIDIA/NeMo-Relay/pull/481"><img src="assets/org/NVIDIA.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into NVIDIA/NeMo-Relay #481</span>
         </div>
-        <h3 class="card__title">One scaffold, not one profile per task</h3>
+        <h3 class="card__title">NVIDIA NeMo-Relay: one scaffold, not one profile per task</h3>
         <p class="card__body">I found the learning key included the first user message, so one unchanging system prompt and tool schema fragmented into a new profile per task and observations never accumulated. I keyed it on the stable scaffold instead, with a fingerprint gate that fails closed.</p>
         
         <p class="card__cap mono">One unchanging scaffold now keys to one profile instead of one per task. 23 files.</p>
@@ -422,6 +470,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/NVIDIA/NeMo-Relay/pull/481">NVIDIA/NeMo-Relay #481</a>
+          <a class="card__link card__page" href="/nemo-relay-481">Full write-up: /nemo-relay-481</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -450,7 +499,7 @@
           <a href="https://github.com/triton-lang/kernels/pull/22"><img src="assets/org/openai.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into triton-lang/kernels #22</span>
         </div>
-        <h3 class="card__title">A topology-derived sparse attention kernel</h3>
+        <h3 class="card__title">Triton: a topology-derived sparse attention kernel</h3>
         <p class="card__body">I built a forward-only Triton kernel that schedules causal attention blocks by a topology-derived salience score, instead of scanning every block in the lower triangle.</p>
         
         <p class="card__cap mono">A topology derived sparse attention kernel. 804 lines added, 17 tests passing.</p>
@@ -464,6 +513,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/triton-lang/kernels/pull/22">triton-lang/kernels #22</a>
+          <a class="card__link card__page" href="/triton-kernels-22">Full write-up: /triton-kernels-22</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -489,7 +539,7 @@
           <a href="https://github.com/google-deepmind/mujoco/pull/3396"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco #3396</span>
         </div>
-        <h3 class="card__title">Quadratic scratch in island discovery</h3>
+        <h3 class="card__title">MuJoCo: quadratic scratch in island discovery</h3>
         <p class="card__body">Island discovery was allocating scratch that grew with the square of the tree count. I rebuilt it to compute the same partition from a disjoint-set forest, so the allocation grows linearly instead.</p>
         
         <p class="card__cap mono">84,033,568 bytes to 65,568 at ntree 4,096. 1,281.6x less.</p>
@@ -509,6 +559,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco/pull/3396">google-deepmind/mujoco #3396</a>
+          <a class="card__link card__page" href="/mujoco-3396">Full write-up: /mujoco-3396</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -537,7 +588,7 @@
           <a href="https://github.com/tensorflow/tensorflow/pull/124410"><img src="assets/org/tensorflow.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into tensorflow/tensorflow #124410</span>
         </div>
-        <h3 class="card__title">A missing back-propagation in transitive reduction</h3>
+        <h3 class="card__title">TensorFlow: a missing back-propagation in transitive reduction</h3>
         <p class="card__body">I traced a correctness bug: transitive reduction was documented as full reachability but never back-propagated, so a redundant control edge with a longer alternate path survived the prune. I fixed the back-propagation so the prune removes it.</p>
         
         <p class="card__cap mono">Four control edges emitted where the unique transitive reduction is three.</p>
@@ -550,6 +601,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/tensorflow/tensorflow/pull/124410">tensorflow/tensorflow #124410</a>
+          <a class="card__link card__page" href="/tensorflow-124410">Full write-up: /tensorflow-124410</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -581,7 +633,7 @@
           <a href="https://github.com/dsx-ai-factory/topograph/pull/432"><img src="assets/org/topograph.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into dsx-ai-factory/topograph #432</span>
         </div>
-        <h3 class="card__title">Gating cluster wide RBAC to the rules that apply</h3>
+        <h3 class="card__title">NVIDIA topograph: gating cluster wide RBAC to the rules that apply</h3>
         <p class="card__body">The API server ClusterRole rendered the same Kubernetes RBAC rules regardless of engine and provider, so an install that never reached the Kubernetes API, for example provider test with engine slurm, was still granted pods list, nodes get and list, and daemonsets get, cluster wide. I gated each rule on engine.name and provider.name.</p>
         
         <p class="card__cap mono">145 lines changed across 4 files. pods, nodes and daemonsets access no longer granted cluster wide.</p>
@@ -594,6 +646,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/dsx-ai-factory/topograph/pull/432">dsx-ai-factory/topograph #432</a>
+          <a class="card__link card__page" href="/topograph-432">Full write-up: /topograph-432</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -619,7 +672,7 @@
           <a href="https://github.com/google/highway/pull/3244"><img src="assets/org/google.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google/highway #3244</span>
         </div>
-        <h3 class="card__title">Pruned collisions by slice structure</h3>
+        <h3 class="card__title">Google Highway: pruned collisions by slice structure</h3>
         <p class="card__body">I noticed the collision and scan tests were comparing key pairs the slice structure had already ruled out. I pruned by structure so those pairs never reach the compare.</p>
         
         <p class="card__cap mono">894,081,141 comparisons to 13,643,737 at one million keys. 65.5x.</p>
@@ -633,6 +686,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/google/highway/pull/3244">google/highway #3244</a>
+          <a class="card__link card__page" href="/highway-3244">Full write-up: /highway-3244</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -659,7 +713,7 @@
           <a href="https://github.com/google/XNNPACK/pull/10801"><img src="assets/org/google.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google/XNNPACK #10801</span>
         </div>
-        <h3 class="card__title">Reusing the leading gap in the memory planner</h3>
+        <h3 class="card__title">XNNPACK: reusing the leading gap in the memory planner</h3>
         <p class="card__body">I found the memory planner never considered the free gap sitting before the first live block. I made it reuse that leading gap, which lowers peak workspace.</p>
         
         <p class="card__cap mono">MobileNet V1 peak 23.862980 to 22.331730 MiB. Workspace 144 MiB to 112 MiB.</p>
@@ -673,6 +727,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/google/XNNPACK/pull/10801">google/XNNPACK #10801</a>
+          <a class="card__link card__page" href="/xnnpack-10801">Full write-up: /xnnpack-10801</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -698,7 +753,7 @@
           <a href="https://github.com/facebook/pyrefly/pull/4180"><img src="assets/org/facebook.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">landed in facebook/pyrefly #4180</span>
         </div>
-        <h3 class="card__title">Pinning a 208-module recheck propagation panic</h3>
+        <h3 class="card__title">Pyrefly: pinning a 208-module recheck propagation panic</h3>
         <p class="card__body">An export change can consume the 100 epoch incremental budget, produce another export change during forced invalidation, and reach commit with that change still pending. I generated a chain of 208 two-module strongly connected components inside one Rust test and recorded the resulting Transaction has uncommitted changes failure with should_panic, so the bug is pinned rather than argued about.</p>
         
         <p class="card__cap mono">208 two-module SCCs chained in one Rust test. The failure is pinned at the end with should_panic.</p>
@@ -711,6 +766,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/facebook/pyrefly/pull/4180">facebook/pyrefly #4180</a>
+          <a class="card__link card__page" href="/pyrefly-4180">Full write-up: /pyrefly-4180</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -736,7 +792,7 @@
           <a href="https://github.com/google-deepmind/mujoco/pull/3450"><img src="assets/org/google-deepmind.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into google-deepmind/mujoco #3450</span>
         </div>
-        <h3 class="card__title">An inverted point-id table for convex hulls</h3>
+        <h3 class="card__title">MuJoCo: an inverted point-id table for convex hulls</h3>
         <p class="card__body">Convex hull graph construction was scanning every pair of points to find a match. I built an inverted point-id table that finds it directly instead.</p>
         
         <p class="card__cap mono">16 lines added. 15,361x fewer probes at V=40,962. Cold load 134.400 ms to 71.163 ms.</p>
@@ -749,6 +805,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/google-deepmind/mujoco/pull/3450">google-deepmind/mujoco #3450</a>
+          <a class="card__link card__page" href="/mujoco-3450">Full write-up: /mujoco-3450</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -774,7 +831,7 @@
           <a href="https://github.com/openxla/xla/pull/46539"><img src="assets/org/openxla.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">landed in openxla/xla #46539</span>
         </div>
-        <h3 class="card__title">Deterministic GPU codegen in reduction grouping</h3>
+        <h3 class="card__title">XLA: deterministic GPU codegen in reduction grouping</h3>
         <p class="card__body">GroupDisjointReductions iterated a hash set to choose which value survived each union-find merge, so the order of grouped_roots depended on hash iteration order and the same XLA program could emit different GPU code between runs. I made the order deterministic in five lines.</p>
         
         <p class="card__cap mono">Five lines. Same program, two outputs before, one stable output after. XLA compiles for JAX and TensorFlow.</p>
@@ -787,6 +844,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/openxla/xla/pull/46539">openxla/xla #46539</a>
+          <a class="card__link card__page" href="/openxla-46539">Full write-up: /openxla-46539</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -815,7 +873,7 @@
           <a href="https://github.com/open2c/polychrom/pull/79"><img src="assets/org/open2c.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into open2c/polychrom #79</span>
         </div>
-        <h3 class="card__title">The sign of the linking number, put right</h3>
+        <h3 class="card__title">polychrom: the sign of the linking number, put right</h3>
         <p class="card__body">polychrom simulates chromosomes as polymers, and getLinkingNumber says whether two closed chains are linked and which way. It summed the signed crossings into L and returned -L/2, so every linked pair came back with the opposite sign to the Gauss linking number and to its own docstring. I made it return L/2, released the new[] buffers with delete[], freed a buffer that leaked, and added a test that pins the sign.</p>
         
         <p class="card__cap mono">11 of 11 pairs agree with a Gauss-Legendre integral, up from 1 of 11. pytest 64/64 to 65/65.</p>
@@ -829,6 +887,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/open2c/polychrom/pull/79">open2c/polychrom #79</a>
+          <a class="card__link card__page" href="/polychrom-79">Full write-up: /polychrom-79</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -863,7 +922,7 @@
           <a href="https://github.com/boykopovar/AnyPS5/pull/12609"><img src="assets/org/anyps5.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into boykopovar/AnyPS5 #12609</span>
         </div>
-        <h3 class="card__title">A stall reported once, not once per frame</h3>
+        <h3 class="card__title">AnyPS5: a stall reported once, not once per frame</h3>
         <p class="card__body">AnyPS5 ports PS5 executables to Linux and Windows, and trace_digest.py turns a frame trace into the digest an issue or a pull request carries. Its slowest frames were ranked one frame at a time, so a stall several frames long took several lines and pushed the next stall off the list. I added persistent spikes: the 0-dimensional persistence of the frame-time series under a falling threshold, one union-find pass. Each stall is listed once, with its height above the fastest frame that separates it from a longer one.</p>
         
         <p class="card__cap mono">Reviewers measured 0 differences from a brute-force oracle on 60,000 random series, and 10^6 frames in 2.1 s. 79 tests passing.</p>
@@ -878,6 +937,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/boykopovar/AnyPS5/pull/12609">boykopovar/AnyPS5 #12609</a>
+          <a class="card__link card__page" href="/anyps5-12609">Full write-up: /anyps5-12609</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -914,7 +974,7 @@
           <a href="https://github.com/tensorflow/tensorflow/pull/128930"><img src="assets/org/tensorflow.png" class="card__mark" alt=""></a>
           <span class="card__repo mono">merged into tensorflow/tensorflow #128930</span>
         </div>
-        <h3 class="card__title">Padding that outranked real detections</h3>
+        <h3 class="card__title">TensorFlow NMS: padding that outranked real detections</h3>
         <p class="card__body">Combined NMS prefilled its output with padding at score -1.0, then sorted by score alone, so any real detection scoring below -1.0 lost its slot to the padding and ties came back in heap order. I made the order total: real before padding, then score, class and box index. Packing candidates into 64-bit heap keys and sorting only the emitted prefix paid for it.</p>
         
         <p class="card__cap mono">Scores [-2, -3, -4] with b2 suppressed returned [-1.0, -2] instead of [-2, -3].</p>
@@ -929,6 +989,7 @@
             </ul>
           </details>
           <a class="card__link" href="https://github.com/tensorflow/tensorflow/pull/128930">tensorflow/tensorflow #128930</a>
+          <a class="card__link card__page" href="/tensorflow-128930">Full write-up: /tensorflow-128930</a>
 </div>
 <div class="card__figure">
 <div class="card__art fig">
@@ -953,6 +1014,102 @@
                   <text x="235" y="481" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue-700)">real, then score, class, box index: all 35,018 oracle cases</text>
                   <text x="235" y="504" text-anchor="middle" font-size="14" fill="var(--muted)">22% faster on detection-like inputs</text>
                   <text x="235" y="526" text-anchor="middle" font-size="14" fill="var(--muted)">+194/-29 across 2 files</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+<article class="card" id="pr-zstd-4724">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/meta/zstd/pull/4724"><img src="assets/org/facebook.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into meta/zstd #4724</span>
+        </div>
+        <h3 class="card__title">zstd's dictionary trainer was deleting the wrong segment</h3>
+        <p class="card__body">The legacy dictionary trainer builds its segment table by fixpoint and tracks the entry it is about to absorb by array slot. Each merge ends with a rank sort that can move that slot, so the removal that followed deleted an unrelated live segment and left the absorbed one behind as a duplicate. I made the sort report the displacement and the fixpoint re-read the slot after both the sort and the removal. No API, format or ranking change.</p>
+        
+        <p class="card__cap mono">Four inserts: dev kept only (300, 60); the segment at 1000 joined no merge and was deleted.</p>
+        <ul class="tags"><li class="tag tag--lang">C</li><li class="tag tag--class">correctness</li><li class="tag tag--class">compression</li></ul>
+                  <details class="ev">
+            <summary class="ev__sum">How it was checked, 4 ways</summary>
+            <ul class="ev__list">
+            <li>an executable port of zdict.c:137-545 over zstd's own lib/: wrongful deletions 6, 15 and 30 at 48, 96 and 192 KB, 0 at every size after</li>
+            <li>tests/fuzzer -i3000 3000/3000 and tests/zstreamtest -i1000 1001/1001, exit 0; an earlier run at -i5000 and -i2000 also exit 0</li>
+            <li>zstd --train-legacy over 49 headers, then compress and decompress each against the 55,860 B dictionary: 49/49 byte-identical</li>
+            <li>no new diagnostics under -Wall -Wextra -Wconversion -Wcast-qual -Wstrict-prototypes</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/meta/zstd/pull/4724">meta/zstd #4724</a>
+          <a class="card__link card__page" href="/zstd-4724">Full write-up: /zstd-4724</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="fixpoint" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="pr-zstd-4724-t pr-zstd-4724-d">
+                  <title id="pr-zstd-4724-t">The merge fixpoint run two ways: the held slot goes stale, then the held slot is re-read</title>
+                  <desc id="pr-zstd-4724-d">An illustration of the change using the pull request's own reproduction, not a benchmark. Along the top, the sample buffer is a ribbon with the 700 bytes between position 360 and position 1000 folded away. Three segments sit on it, (300, 20), (340, 20) and (1000, 10), and below are two glass tables of three shelves, the segment table ranked by savings: (1000, 10, 200) in slot 1, (340, 20, 100) in slot 2, (300, 20, 90) in slot 3. A fourth segment, (320, 30), bridges the two near ones. It merges into slot 2, and a turning ring marks that slot as the one the caller holds. The grown segment now reaches (300, 20) in slot 3, which absorbs it, swells and climbs to slot 1, pushing slots 1 and 2 back one. On the left, before the change, the ring stays on slot 2, which now holds the isolated segment at 1000; it turns coral and that segment, which took part in no merge, shatters. On the right, after the change, the ring follows the absorbed entry to slot 3 and that entry is removed, so (300, 60) and (1000, 10) both survive. Over zstd's own lib directory at 48, 96 and 192 kilobytes the trainer made 6, 15 and 30 wrongful deletions, 51 in all, and makes none with the change. The change is 56 lines added and 17 removed across 2 files.</desc>
+                  <text x="235" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)"><tspan class="mono">ZDICT_insertDictItem</tspan>, the merge fixpoint</text>
+                  <text x="235" y="56" text-anchor="middle" font-size="15" fill="var(--muted)">four inserts, table ranked by savings</text>
+                  <text x="80" y="176" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">300</text>
+                  <text x="164" y="176" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">340</text>
+                  <text x="205" y="176" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">360</text>
+                  <text x="300" y="176" text-anchor="middle" font-size="11" fill="var(--muted)">700 bytes</text>
+                  <text x="368" y="176" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">1000</text>
+                  <text x="236" y="240" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">slot 1</text>
+                  <text x="236" y="302" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">slot 2</text>
+                  <text x="236" y="364" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">slot 3</text>
+                  <text x="132" y="400" text-anchor="middle" font-size="15" font-weight="700" fill="var(--coral-700)">before: caller keeps slot 2</text>
+                  <text x="340" y="400" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue-700)">after: slot re-read</text>
+                  <text x="235" y="438" text-anchor="middle" font-size="16" font-weight="700" fill="var(--coral-700)">deleted (1000, 10, 200), which joined no merge</text>
+                  <text x="235" y="462" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue-700)">51 wrongful deletions → 0 over lib/ at 48, 96, 192 KB</text>
+                  <text x="235" y="486" text-anchor="middle" font-size="14" fill="var(--muted)">49/49 round-trips byte-identical · fuzzer 3000/3000</text>
+                  <text x="235" y="510" text-anchor="middle" font-size="14" fill="var(--muted)">+56/-17 across 2 files</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+<article class="card" id="pr-warp-2421">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/NVIDIA/warp/pull/2421"><img src="assets/org/NVIDIA.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into NVIDIA/warp #2421</span>
+        </div>
+        <h3 class="card__title">NVIDIA Warp graph coloring, no longer quadratic</h3>
+        <p class="card__body">Warp colours a graph one connected component at a time, and each time it finished one it looked for the next unvisited node starting from index 0. A graph with C components paid C scans over the visited prefix, so a scene full of isolated particles coloured in quadratic time. Visited nodes never become unvisited, so the first unvisited index only moves forward, and the scan now resumes from its last hit. Three lines, same node order, same colours.</p>
+        
+        <p class="card__cap mono">Newton coupled VBD-MPM, 96,848 particles: builder.color() 2.36 s to 13.2 ms.</p>
+        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">performance</li><li class="tag tag--class">simulation</li></ul>
+                  <details class="ev">
+            <summary class="ev__sum">How it was checked, 4 ways</summary>
+            <ul class="ev__list">
+            <li>Newton example_vbd_mpm_coupled_solver, builder.color() only, one pinned core, 15 interleaved runs per side, median: 12,153 particles 53 ms to 8.8 ms, 28,774 219 ms to 9.4 ms, 96,848 2.36 s to 13.2 ms; colour groups hash-identical at all three</li>
+            <li>a new test, test_coloring_mcs_many_isolated_nodes: 20,000 nodes, a valid 3-colouring, every isolated node at colour 0; 97.6 ms to 0.15 ms on the same graph without its bridging edge (CPU, min of 7)</li>
+            <li>probe count at most N + C, checked in an instrumented standalone build on random and isolated-heavy graphs</li>
+            <li>warp/tests/test_coloring.py: 18 passed, 1 skipped; not tested on a GPU, and this code runs on the host</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/NVIDIA/warp/pull/2421">NVIDIA/warp #2421</a>
+          <a class="card__link card__page" href="/warp-2421">Full write-up: /warp-2421</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="mcs" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="pr-warp-2421-t pr-warp-2421-d">
+                  <title id="pr-warp-2421-t">The restart scan run two ways: from node 0 every time, then from the last hit</title>
+                  <desc id="pr-warp-2421-d">An illustration of the change on a 16-node toy graph, not a benchmark. On a plane at the top, a ring on nodes 4, 5 and 6, a path on 10, 11 and 12, and ten isolated nodes: 12 connected components, drawn in their final colours, which are the same either way. Below, the nodes in index order on two glass rails, run at the same probe rate. Each time the search finishes a component it scans for the next unvisited node, and each probe lifts a glass column on the node it tested. On the coral rail, before the change, every restart scans from node 0, so the first columns grow tallest, node 0 probed twelve times, and the scan takes 113 probes. On the blue rail, after the change, the scan resumes at its last hit, no column grows past two probes, and it finishes in 27, within the bound of N plus C, 28. In Newton's coupled VBD-MPM example with 96,848 particles, colouring fell from 2.36 seconds to 13.2 milliseconds with the colour groups hash-identical. The change is 35 lines added and 2 removed across 3 files.</desc>
+                  <text x="235" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)"><tspan class="mono">graph_coloring_mcs_vector</tspan>, the restart scan</text>
+                  <text x="235" y="56" text-anchor="middle" font-size="15" fill="var(--muted)">16 nodes, 12 components, same probe rate</text>
+                  <text x="48" y="206" font-size="14" font-weight="700" fill="var(--coral-700)">before: every restart scans from node 0</text>
+                  <text x="48" y="352" font-size="14" font-weight="700" fill="var(--blue-700)">after: resume at the last hit</text>
+                  <text x="40" y="297" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">0</text>
+                  <text x="434" y="297" text-anchor="middle" font-size="12" fill="var(--muted)" class="mono">15</text>
+                  <text x="235" y="452" text-anchor="middle" font-size="16" font-weight="700" fill="var(--coral-700)">113 probes where 27 do</text>
+                  <text x="235" y="476" text-anchor="middle" font-size="15" font-weight="600" fill="var(--blue-700)">Newton, 96,848 particles: 2.36 s → 13.2 ms</text>
+                  <text x="235" y="500" text-anchor="middle" font-size="14" fill="var(--muted)">colour groups hash-identical</text>
+                  <text x="235" y="524" text-anchor="middle" font-size="14" fill="var(--muted)">+35/-2 across 3 files</text>
                 </svg>
               </div>
         </div>
@@ -1005,8 +1162,8 @@
     </nav>
   </div>
 </footer>
-<script src="fig.js?v=83" defer></script>
-<script src="site.js?v=80" defer></script>
+<script src="fig.js?v=84" defer></script>
+<script src="site.js?v=81" defer></script>
   <script src="track.js?v=2" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e66bc9d7e424aa18b1cb68291aeebe8"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

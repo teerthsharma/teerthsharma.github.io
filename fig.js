@@ -10940,6 +10940,436 @@
     }
   }
 
+  /* shared by the two figures below: tokens resolved once, glossy spheres,
+     halos and tilted rings drawn the same way as nms. */
+  function kit(cache) {
+    if (cache.k) return cache.k;
+    var hex = function (name, fb) {
+      var h = (token(name, fb) || fb).trim().replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      var n = parseInt(h, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    var K = {};
+    K.rgb = function (c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a == null ? 1 : a) + ')'; };
+    K.mix = function (a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+    K.WH = [255, 255, 255];
+    K.b5 = hex('--blue-500', '#2456dc'); K.b7 = hex('--blue-700', '#163a9a');
+    K.m5 = hex('--mint-500', '#0b93ab'); K.m7 = hex('--mint-700', '#0a6b7c');
+    K.v5 = hex('--violet-500', '#a66cf0'); K.v7 = hex('--violet-700', '#6b35c4');
+    K.c5 = hex('--coral-500', '#d9376e'); K.c7 = hex('--coral-700', '#a0183f');
+    K.mu = hex('--muted', '#5f5b53');
+    cache.k = K;
+    return K;
+  }
+  function kball(g, K, x, y, r, c5, c7, a) {
+    if (a <= 0 || r <= 0) return;
+    g.beginPath(); g.ellipse(x, y + r + 3, r * 0.9, r * 0.28, 0, 0, Math.PI * 2);
+    g.fillStyle = K.rgb(K.mu, 0.12 * a); g.fill();
+    var gr = g.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r);
+    gr.addColorStop(0, K.rgb(K.mix(c5, K.WH, 0.78), a));
+    gr.addColorStop(0.42, K.rgb(c5, a));
+    gr.addColorStop(1, K.rgb(c7, a));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+  }
+  function kglass(g, K, x, y, r, a) {
+    if (a <= 0) return;
+    var gr = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r);
+    gr.addColorStop(0, K.rgb(K.WH, 0.7 * a));
+    gr.addColorStop(1, K.rgb(K.mu, 0.14 * a));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+    g.strokeStyle = K.rgb(K.mu, 0.35 * a); g.lineWidth = 1; g.stroke();
+  }
+  function khalo(g, K, x, y, r, c, a) {
+    if (a <= 0) return;
+    var gr = g.createRadialGradient(x, y, r * 0.2, x, y, r);
+    gr.addColorStop(0, K.rgb(c, 0.32 * a)); gr.addColorStop(1, K.rgb(c, 0));
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+  }
+  function kring(g, K, cx, cy, rx, ry, c, a, w, ph) {
+    if (a <= 0) return;
+    var TAU = Math.PI * 2;
+    g.lineWidth = w;
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, Math.PI, TAU);
+    g.strokeStyle = K.rgb(c, 0.35 * a); g.stroke();
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI);
+    g.strokeStyle = K.rgb(c, 0.85 * a); g.stroke();
+    var th = ph % TAU;
+    khalo(g, K, cx + rx * Math.cos(th), cy + ry * Math.sin(th), 7, c, a * (Math.sin(th) > 0 ? 1 : 0.4));
+  }
+
+  /* ==================================================================== */
+  /* mcs — NVIDIA/warp #2421                                              */
+  /* ==================================================================== */
+  function mcs(g, vb, t, st) {
+    /* warp #2421, the MCS graph-coloring restart scan.
+
+       graph_coloring_mcs_vector colors one connected component at a time.
+       When its weight buckets run empty it restarts, looking for the next
+       unvisited node, once per component. It used to look from index 0, so a
+       graph of C components paid C scans over the already-visited prefix,
+       quadratic when most nodes are isolated. Visited nodes keep weight -1,
+       so the first unvisited index never moves backward, and the scan now
+       resumes from the last hit.
+
+       A 16-node toy: a ring on nodes 4, 5, 6, a path on 10, 11, 12, the rest
+       isolated, so 12 components. The graph sits on the plane at the top in
+       its final colors, which are the same either way. Below, the nodes in
+       index order on two rails, run at the same probe rate. Each probe lifts
+       a glass column on the node it tested. The coral rail restarts from 0
+       every time and its first columns grow tall; the blue rail resumes at
+       its last hit and finishes long before. The probe counts are computed
+       here from the same rule and match the labels: 113 and 27.
+
+       Words live in the overlay. */
+    var TAU = Math.PI * 2;
+    var N = 16, P = 12400;
+    var X0 = 62, DX = 23, RAIL = [292, 412], COLH = 5.2;
+    var M = mcs.cache || (mcs.cache = {});
+    var K = kit(M);
+    if (!M.ev) {
+      var adj = [];
+      var i;
+      for (i = 0; i < N; i++) adj.push([]);
+      var E = [[4, 5], [5, 6], [6, 4], [10, 11], [11, 12]];
+      for (i = 0; i < E.length; i++) { adj[E[i][0]].push(E[i][1]); adj[E[i][1]].push(E[i][0]); }
+      M.E = E;
+      /* one run of the coloring order: probes from the restart scan, and
+         visits that come from the weight buckets */
+      var run = function (resume) {
+        var seen = [], ev = [], probes = 0, start = 0, j;
+        for (j = 0; j < N; j++) seen.push(false);
+        var flood = function (s) {
+          var q = [s]; seen[s] = true; ev.push({ k: 'v', i: s });
+          while (q.length) {
+            var u = q.shift();
+            for (var a = 0; a < adj[u].length; a++) {
+              var w = adj[u][a];
+              if (!seen[w]) { seen[w] = true; q.push(w); ev.push({ k: 'v', i: w }); }
+            }
+          }
+        };
+        flood(0);
+        for (;;) {
+          var from = resume ? start : 0, hit = -1;
+          for (j = from; j < N; j++) {
+            probes++; ev.push({ k: 'p', i: j, hit: !seen[j] });
+            if (!seen[j]) { hit = j; break; }
+          }
+          if (hit < 0) break;
+          start = hit;
+          ev.push({ k: 'h', i: hit });
+          seen[hit] = false; flood(hit);
+        }
+        return { ev: ev, probes: probes };
+      };
+      M.ev = [run(false), run(true)];                 /* 113 and 27 probes */
+      /* final colors: greedy over the visit order, the same for both */
+      var col = [];
+      for (i = 0; i < N; i++) col.push(-1);
+      var order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+      for (i = 0; i < N; i++) {
+        var u = order[i], used = {};
+        for (var a = 0; a < adj[u].length; a++) if (col[adj[u][a]] >= 0) used[col[adj[u][a]]] = 1;
+        var c = 0; while (used[c]) c++;
+        col[u] = c;
+      }
+      M.col = col;
+      /* where each node sits on the plane, a foreshortened sheet */
+      M.uv = function (u, v) {
+        var xl = 92 + (40 - 92) * v, xr = 378 + (430 - 378) * v;
+        return [xl + (xr - xl) * u, 82 + 96 * v];
+      };
+      var V = [0.30, 0.72, 0.20, 0.62, 0.25, 0.80, 0.55, 0.15, 0.68, 0.36, 0.22, 0.78, 0.40, 0.82, 0.18, 0.58];
+      M.pos = [];
+      for (i = 0; i < N; i++) M.pos.push(M.uv(0.04 + 0.92 * i / (N - 1), V[i]));
+    }
+    var rgb = K.rgb;
+    var tc = REDUCED ? 10400 : t % P;
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var seg = function (a, d) { return REDUCED ? 1 : ease(clamp((tc - a) / d)); };
+    var fade = REDUCED ? 1 : 1 - seg(11500, 900);
+    var appear = seg(0, 700);
+    var breathe = REDUCED ? 0 : Math.sin(t / 900);
+    var PAL = [[K.m5, K.m7], [K.b5, K.b7], [K.v5, K.v7]];
+
+    /* --- the graph on its plane --------------------------------------- */
+    var q = function (u0, v0, u1, v1) {
+      var a = M.uv(u0, v0), b = M.uv(u1, v0), c = M.uv(u1, v1), d = M.uv(u0, v1);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath();
+    };
+    q(0, 0, 1, 1);
+    var sheet = g.createLinearGradient(0, 82, 0, 178);
+    sheet.addColorStop(0, rgb(K.mu, 0.03 * appear)); sheet.addColorStop(1, rgb(K.mu, 0.10 * appear));
+    g.fillStyle = sheet; g.fill();
+    g.strokeStyle = rgb(K.mu, 0.28 * appear); g.lineWidth = 1; g.stroke();
+    var i, e;
+    for (e = 0; e < M.E.length; e++) {
+      var pa = M.pos[M.E[e][0]], pb = M.pos[M.E[e][1]];
+      g.beginPath(); g.moveTo(pa[0], pa[1] - 6); g.lineTo(pb[0], pb[1] - 6);
+      g.strokeStyle = rgb(K.mu, 0.55 * appear * fade); g.lineWidth = 2; g.stroke();
+    }
+    var done = seg(9800, 800) * fade;
+    for (i = 0; i < N; i++) {
+      var p = M.pos[i], pc = PAL[M.col[i]];
+      var pop = REDUCED ? 1 : ease(clamp((tc - 120 - i * 40) / 500));
+      kball(g, K, p[0], p[1] - 6 + 1.2 * breathe * done, 7, pc[0], pc[1], pop * fade);
+    }
+    if (done > 0) for (i = 0; i < N; i++) khalo(g, K, M.pos[i][0], M.pos[i][1] - 6, 16, K.b5, done * (0.5 + 0.3 * breathe));
+
+    /* --- the two rails -------------------------------------------------- */
+    var RUN0 = 900, RUN1 = 9100;
+    var rate = M.ev[0].ev.length / (RUN1 - RUN0);       /* events per ms, shared */
+    for (var r = 0; r < 2; r++) {
+      var y = RAIL[r], hue = r ? K.b5 : K.c5, hue7 = r ? K.b7 : K.c7;
+      var evs = M.ev[r].ev;
+      var now = REDUCED ? evs.length : clamp((tc - RUN0) * rate / evs.length) * evs.length;
+      var n = Math.floor(now), frac = now - n;
+      /* the rail: a glass bar seen from slightly above */
+      var bar = g.createLinearGradient(0, y - 6, 0, y + 10);
+      bar.addColorStop(0, rgb(K.WH, 0.6 * appear)); bar.addColorStop(1, rgb(hue, 0.12 * appear));
+      g.beginPath(); g.ellipse(X0 - 14, y + 2, 6, 8, 0, 0, TAU);
+      g.fillStyle = rgb(hue, 0.08 * appear); g.fill();
+      g.fillStyle = bar; g.fillRect(X0 - 14, y - 6, DX * (N - 1) + 28, 16);
+      g.strokeStyle = rgb(hue7, 0.22 * appear); g.lineWidth = 1;
+      g.strokeRect(X0 - 14, y - 6, DX * (N - 1) + 28, 16);
+      /* tally the probes so far per node, and what is visited */
+      var hits = [], vis = [], last = 0;
+      for (i = 0; i < N; i++) { hits.push(0); vis.push(false); }
+      for (var k = 0; k < n && k < evs.length; k++) {
+        var ev = evs[k];
+        if (ev.k === 'p') { hits[ev.i]++; last = ev.i; }
+        if (ev.k === 'v') vis[ev.i] = true;
+      }
+      /* probe columns: one glass column per node, as tall as its probe count */
+      for (i = 0; i < N; i++) {
+        if (!hits[i]) continue;
+        var x = X0 + DX * i, hgt = hits[i] * COLH;
+        var col = g.createLinearGradient(x - 7, 0, x + 7, 0);
+        col.addColorStop(0, rgb(hue, 0.20 * fade)); col.addColorStop(0.35, rgb(K.WH, 0.45 * fade));
+        col.addColorStop(1, rgb(hue, 0.34 * fade));
+        g.fillStyle = col; g.fillRect(x - 7, y - 14 - hgt, 14, hgt);
+        g.beginPath(); g.ellipse(x, y - 14 - hgt, 7, 2.6, 0, 0, TAU);
+        g.fillStyle = rgb(hue, 0.55 * fade); g.fill();
+      }
+      /* the nodes on the rail */
+      for (i = 0; i < N; i++) {
+        var xx = X0 + DX * i;
+        if (vis[i]) kball(g, K, xx, y - 1, 7.5, PAL[M.col[i]][0], PAL[M.col[i]][1], appear * fade);
+        else kglass(g, K, xx, y - 1, 7.5, appear * fade);
+      }
+      /* the scan head, gliding between probes */
+      if (n < evs.length && tc > RUN0 && !REDUCED) {
+        var cur = last, nxt = cur;
+        for (var kk = n; kk < evs.length; kk++) if (evs[kk].k === 'p') { nxt = evs[kk].i; break; }
+        var sm = ease(frac), hx = X0 + DX * (cur + (nxt - cur) * sm);
+        khalo(g, K, hx, y - 1, 18, hue, fade);
+        g.beginPath(); g.arc(hx, y + 14, 3.4, 0, TAU); g.fillStyle = rgb(hue7, fade); g.fill();
+      }
+      /* finished: the rail glows once */
+      if (n >= evs.length) {
+        var gl = REDUCED ? 1 : clamp((tc - RUN0 - evs.length / rate) / 600);
+        kring(g, K, X0 + DX * (N - 1) / 2, y + 2, DX * (N - 1) / 2 + 22, 9, hue, gl * fade, 1.6, (REDUCED ? 0.6 : t / 1400) + r);
+      }
+    }
+  }
+
+  /* ==================================================================== */
+  /* fixpoint — meta/zstd #4724                                           */
+  /* ==================================================================== */
+  function fixpoint(g, vb, t, st) {
+    /* zstd #4724, the legacy dictionary trainer's merge fixpoint.
+
+       The PR's own reproduction. Three segments of the sample buffer sit in
+       a table ranked by savings: (1000, 10, 200) in slot 1, (340, 20, 100) in
+       slot 2, (300, 20, 90) in slot 3. A fourth, (320, 30, 60), bridges the
+       two near ones. It merges into slot 2, and the fixpoint remembers that
+       slot. The grown interval now reaches (300, 20) in slot 3, which absorbs
+       it; merging raises its savings, so the rank sort lifts it from slot 3
+       to slot 1 and pushes slots 1 and 2 back one.
+
+       Left, before: the caller still holds slot 2, which now holds the
+       isolated segment at 1000, so that is the one removed; it took part in
+       no merge. Right, after: the sort reports the displacement, the held
+       slot follows the absorbed entry to slot 3 and that entry is removed,
+       leaving (300, 60) and (1000, 10). The surviving rows are the PR's
+       table: one entry on dev, two with the change.
+
+       The ring marks the slot the caller holds. Words live in the overlay. */
+    var TAU = Math.PI * 2;
+    var P = 13200;
+    var COL = [132, 340];
+    var SLOT = [0, 222, 284, 346];
+    var M = fixpoint.cache || (fixpoint.cache = {});
+    var K = kit(M);
+    if (!M.uv) {
+      M.uv = function (u, v) {
+        var xl = 96 + (44 - 96) * v, xr = 374 + (426 - 374) * v;
+        return [xl + (xr - xl) * u, 86 + 70 * v];
+      };
+      /* buffer position -> u on the ribbon, with the 700-byte gap folded */
+      M.bu = function (pos) {
+        if (pos <= 400) return 0.04 + (pos - 290) / 110 * 0.60;
+        return 0.78 + (pos - 995) / 20 * 0.18;
+      };
+    }
+    var rgb = K.rgb, mix = K.mix;
+    var tc = REDUCED ? 9800 : t % P;
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var seg = function (a, d) { return REDUCED ? 1 : ease(clamp((tc - a) / d)); };
+    var fade = REDUCED ? 1 : 1 - seg(12200, 900);
+    var appear = seg(0, 700);
+    var breathe = REDUCED ? 0 : Math.sin(t / 900);
+    var spin = REDUCED ? 0.6 : t / 2400;
+
+    /* --- the sample buffer, a foreshortened ribbon ------------------- */
+    var quad = function (u0, v0, u1, v1) {
+      var a = M.uv(u0, v0), b = M.uv(u1, v0), c = M.uv(u1, v1), d = M.uv(u0, v1);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath();
+    };
+    quad(0, 0, 0.68, 1);
+    var sheet = g.createLinearGradient(0, 86, 0, 156);
+    sheet.addColorStop(0, rgb(K.mu, 0.03 * appear)); sheet.addColorStop(1, rgb(K.mu, 0.10 * appear));
+    g.fillStyle = sheet; g.fill(); g.strokeStyle = rgb(K.mu, 0.28 * appear); g.lineWidth = 1; g.stroke();
+    quad(0.74, 0, 1, 1);
+    g.fillStyle = sheet; g.fill(); g.stroke();
+    /* the fold that stands for 700 bytes nobody touches */
+    for (var z = 0; z < 2; z++) {
+      var f0 = M.uv(0.68 + z * 0.06, 0), f1 = M.uv(0.68 + z * 0.06, 1);
+      g.beginPath(); g.moveTo(f0[0], f0[1]);
+      for (var zz = 1; zz <= 6; zz++) {
+        var fv = zz / 6, fp = M.uv(0.68 + z * 0.06 + (zz % 2 ? 0.012 : -0.012), fv);
+        g.lineTo(fp[0], fp[1]);
+      }
+      g.lineTo(f1[0], f1[1]);
+      g.strokeStyle = rgb(K.mu, 0.35 * appear); g.stroke();
+    }
+    function slab(p0, p1, v0, v1, c5, a, dash) {
+      if (a <= 0) return;
+      var u0 = M.bu(p0), u1 = M.bu(p1);
+      quad(u0, v0, u1, v1);
+      g.fillStyle = rgb(c5, 0.16 * a); g.fill();
+      g.setLineDash(dash ? [4, 3] : []);
+      g.strokeStyle = rgb(c5, 0.95 * a); g.lineWidth = 2; g.stroke(); g.setLineDash([]);
+      /* the slab's lit top edge, so it reads as raised glass */
+      var a0 = M.uv(u0, v0), a1 = M.uv(u1, v0);
+      g.beginPath(); g.moveTo(a0[0], a0[1] - 3); g.lineTo(a1[0], a1[1] - 3);
+      g.strokeStyle = rgb(K.WH, 0.8 * a); g.lineWidth = 1.5; g.stroke();
+    }
+    function cen(p0, p1, v) { return M.uv((M.bu(p0) + M.bu(p1)) / 2, v); }
+
+    var bridge = seg(2600, 700);              /* (320, 30) appears */
+    var merge1 = seg(3300, 700);              /* into slot 2 */
+    var merge2 = seg(4300, 900);              /* slot 3 absorbs the grown entry */
+    var sort = seg(5300, 1300);               /* rank sort: 3 -> 1, 1 and 2 back */
+    var rm = seg(7000, 900);                  /* the removal */
+    var settle = seg(8200, 900);
+
+    /* ribbon state is shared: it is the buffer, not the table. Only the
+       before side loses the segment at 1000, so the ribbon shows both:
+       a coral ghost of the deletion over the surviving slab. */
+    var aB = appear * fade;
+    var cEnd = 320 + 40 * merge2;
+    slab(300, cEnd, 0.24, 0.76, K.b5, aB);
+    slab(340 - 20 * merge1, 360, 0.18, 0.82, K.m5, aB * (1 - 0.8 * merge2));
+    slab(320, 350, 0.30, 0.70, K.mu, aB * bridge * (1 - merge1), true);
+    slab(1000, 1010, 0.20, 0.80, K.v5, aB);
+    if (rm > 0) {
+      var cA = cen(1000, 1010, 0.5);
+      khalo(g, K, cA[0], cA[1], 30, K.c5, rm * (1 - settle * 0.5) * fade * (0.7 + 0.3 * breathe));
+    }
+
+    /* --- the two tables ------------------------------------------------ */
+    var s;
+    for (var k = 0; k < 2; k++) {
+      var x = COL[k], hue = k ? K.b5 : K.c5, hue7 = k ? K.b7 : K.c7;
+      var body = g.createLinearGradient(x - 46, 0, x + 46, 0);
+      body.addColorStop(0, rgb(hue, 0.02)); body.addColorStop(0.3, rgb(K.WH, 0.32));
+      body.addColorStop(0.7, rgb(hue, 0.05)); body.addColorStop(1, rgb(hue, 0.10));
+      g.fillStyle = body; g.fillRect(x - 46, 196, 92, 172);
+      g.beginPath(); g.moveTo(x - 46, 196); g.lineTo(x - 46, 368); g.moveTo(x + 46, 196); g.lineTo(x + 46, 368);
+      g.strokeStyle = rgb(hue7, 0.2 * appear); g.lineWidth = 1; g.stroke();
+      for (s = 1; s <= 3; s++) {
+        g.beginPath(); g.ellipse(x, SLOT[s] + 14, 40, 9, 0, 0, TAU);
+        var shelf = g.createRadialGradient(x - 12, SLOT[s] + 10, 2, x, SLOT[s] + 14, 40);
+        shelf.addColorStop(0, rgb(K.WH, 0.75 * appear)); shelf.addColorStop(1, rgb(K.mu, 0.14 * appear));
+        g.fillStyle = shelf; g.fill(); g.strokeStyle = rgb(K.mu, 0.35 * appear); g.lineWidth = 1; g.stroke();
+      }
+    }
+
+    /* where each entry is, by phase; slot heights are interpolated so a
+       move is a smooth glide with a small arc */
+    function sy(a, b, kk) { return SLOT[a] + (SLOT[b] - SLOT[a]) * kk; }
+    function drop(src, slotY, a, d) {
+      var kk = seg(a, d);
+      return [src[0], src[1] + (slotY - src[1]) * kk - Math.sin(Math.PI * kk) * 18, kk];
+    }
+    for (k = 0; k < 2; k++) {
+      x = COL[k];
+      var after = k === 1;
+      /* A (1000) violet, B (340) mint, C (300) blue */
+      var dA = drop(cen(1000, 1010, 0.5), SLOT[1], 800, 900);
+      var dB = drop(cen(340, 360, 0.5), SLOT[2], 1200, 900);
+      var dC = drop(cen(300, 320, 0.5), SLOT[3], 1600, 900);
+      var xs = function (d) { return d[0] + (x - d[0]) * d[2]; };
+      var yA = dA[2] < 1 ? dA[1] : sy(1, 2, sort);
+      var yB = dB[2] < 1 ? dB[1] : sy(2, 3, sort);
+      var yC = dC[2] < 1 ? dC[1] : sy(3, 1, sort);
+      var arcC = Math.sin(Math.PI * sort) * 30;   /* C swings out as it climbs */
+      var R = 12, RC = R + 4 * merge2;
+      /* the bridge item falls into slot 2 and is taken in */
+      if (bridge > 0 && merge1 < 1) {
+        var b0 = cen(320, 350, 0.5), bk = merge1;
+        kglass(g, K, b0[0] + (x - b0[0]) * bk, b0[1] + (SLOT[2] - b0[1]) * bk, 9 * (1 - 0.6 * bk), bridge * fade);
+      }
+      /* B: mint, swells on the first merge, absorbed on the second */
+      var bA = fade * Math.min(1, dB[2] * 4);
+      var bKill = after ? rm : 0;                           /* after: B is the one removed */
+      var bGone = after ? 0 : rm * 0.85;                    /* before: survives as a duplicate, then fades */
+      var bR = (R + 2 * merge1) * (1 - 0.35 * merge2);
+      if (bKill > 0) for (var pz = 0; pz < 10; pz++) {
+        var ang = pz * TAU / 10 + 0.4, rr = 8 + 26 * bKill;
+        g.beginPath(); g.arc(x + rr * Math.cos(ang), yB + rr * 0.55 * Math.sin(ang), 2 * (1 - bKill), 0, TAU);
+        g.fillStyle = rgb(K.m5, 0.8 * (1 - bKill) * fade); g.fill();
+      }
+      if (merge2 > 0.2 && !after) {
+        /* the duplicate: hollow, still holding a slot */
+        g.setLineDash([3, 3]);
+        g.beginPath(); g.arc(xs(dB) + 0 * 1, yB, bR, 0, TAU);
+        g.strokeStyle = rgb(K.mu, 0.7 * bA * (1 - bGone) * (1 - settle)); g.lineWidth = 1.4; g.stroke(); g.setLineDash([]);
+      }
+      kball(g, K, xs(dB), yB + 1.2 * breathe, bR, K.m5, K.m7, bA * (1 - bKill) * (1 - 0.9 * merge2) * (1 - bGone));
+      /* A: violet, the isolated segment */
+      var aKill = after ? 0 : rm;
+      var aA = fade * Math.min(1, dA[2] * 4);
+      if (aKill > 0) {
+        for (pz = 0; pz < 14; pz++) {
+          var an = pz * TAU / 14 + 0.2, r2 = 8 + 34 * aKill;
+          g.beginPath(); g.arc(x + r2 * Math.cos(an), yA + r2 * 0.55 * Math.sin(an), 2.4 * (1 - aKill), 0, TAU);
+          g.fillStyle = rgb(K.c5, 0.9 * (1 - aKill) * fade); g.fill();
+        }
+        khalo(g, K, x, SLOT[2], 34, K.c5, aKill * fade * (0.6 + 0.4 * breathe));
+      }
+      kball(g, K, xs(dA), yA + 1.2 * breathe, R, aKill > 0 ? mix(K.v5, K.c5, aKill) : K.v5, aKill > 0 ? mix(K.v7, K.c7, aKill) : K.v7, aA * (1 - aKill));
+      /* C: blue, absorbs and climbs */
+      var cA = fade * Math.min(1, dC[2] * 4);
+      kball(g, K, xs(dC) + arcC * (k ? 1 : -1), yC + 1.2 * breathe, RC, K.b5, K.b7, cA);
+      if (merge2 > 0 && merge2 < 1) khalo(g, K, x, SLOT[3], 26, K.b5, merge2 * (1 - merge2) * 4 * fade);
+      /* the held slot: a ring that turns. It appears with the first merge on
+         slot 2. After the sort it stays on slot 2 on the left and follows the
+         absorbed entry to slot 3 on the right. */
+      var hold = merge1 * (1 - rm) * fade;
+      var ry = after ? sy(2, 3, sort) : SLOT[2];
+      var rc = after ? K.b5 : mix(K.mu, K.c5, sort);
+      kring(g, K, x, ry + 10, 30, 8, rc, hold, 2, spin + k * 2);
+      /* after: compaction, A moves up into the gap left by B */
+      if (after && settle > 0) {
+        khalo(g, K, x, SLOT[1], 30, K.b5, settle * fade * (0.55 + 0.35 * breathe));
+        khalo(g, K, x, SLOT[2], 30, K.b5, settle * fade * (0.55 - 0.35 * breathe));
+      }
+    }
+  }
+
   var RENDER = { caustic: caustic, units: units, funnel: funnel,
                  transport: transport, collapse: collapse,
                  witness: witness, gather: gather,
@@ -10960,7 +11390,9 @@
                  linking: linking,
                  asmodeus: asmodeus,
                  spikes: spikes,
-                 watershed: watershed };
+                 watershed: watershed,
+                 fixpoint: fixpoint,
+                 mcs: mcs };
 
   /* ------------------------------------------------------------------ */
   var live = [];

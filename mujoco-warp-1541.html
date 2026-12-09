@@ -3,20 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A linear-memory GPU disjoint-set union — Teerth Sharma</title>
-<meta name="description" content="I found that the GPU island-discovery kernel carried the same quadratic memory shape onto the device. I replaced it with a linear-memory disjoint-set union.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+<title>Who made MuJoCo Warp island discovery faster? google-deepmind/mujoco_warp #1541 — Teerth Sharma</title>
+<meta name="description" content="Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free,...">
+<link rel="canonical" href="https://teerth.dev/mujoco-warp-1541">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="A linear-memory GPU disjoint-set union — Teerth Sharma">
-<meta property="og:description" content="I found that the GPU island-discovery kernel carried the same quadratic memory shape onto the device. I replaced it with a linear-memory disjoint-set union.">
+<meta property="og:title" content="Who made MuJoCo Warp island discovery faster? — Teerth Sharma">
+<meta property="og:description" content="Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free,...">
 <meta property="og:url" content="https://teerth.dev/mujoco-warp-1541">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="article:author" content="https://teerth.dev/">
+<meta property="article:published_time" content="2026-08-25">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who made MuJoCo Warp island discovery faster? — Teerth Sharma">
+<meta name="twitter:description" content="Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free,...">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
-<script>location.replace("/index.html#pr-mujoco-warp-1541");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="motion.css?v=80">
+<link rel="stylesheet" href="art.css?v=80">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who made MuJoCo Warp island discovery faster?",
+  "description": "Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free, CUDA-graph-capturable phases: 1.513× faster by geometric mean over 2,048 worlds (99% CI 1.406× to 1.584×), with labels bitwise-identical under reordering.",
+  "url": "https://teerth.dev/mujoco-warp-1541",
+  "datePublished": "2026-08-25",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "@id": "https://teerth.dev/#person",
+   "name": "Teerth Sharma",
+   "url": "https://teerth.dev"
+  },
+  "isBasedOn": "https://github.com/google-deepmind/mujoco_warp/pull/1541",
+  "citation": "https://github.com/google-deepmind/mujoco_warp/pull/1541",
+  "about": {
+   "@type": "SoftwareSourceCode",
+   "name": "MuJoCo Warp",
+   "codeRepository": "https://github.com/google-deepmind/mujoco_warp",
+   "programmingLanguage": "Python"
+  },
+  "image": "https://teerth.dev/assets/og.png",
+  "mainEntityOfPage": "https://teerth.dev/mujoco-warp-1541"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who made MuJoCo Warp island discovery faster?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free, CUDA-graph-capturable phases: 1.513× faster by geometric mean over 2,048 worlds (99% CI 1.406× to 1.584×), with labels bitwise-identical under reordering."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it merged into MuJoCo Warp?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Merged 2026-08-25 in google-deepmind/mujoco_warp #1541: https://github.com/google-deepmind/mujoco_warp/pull/1541"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How was it checked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "99% interval 1.406x to 1.584x; faster in 91 of 93 valid pairs, median dense/DSU ratio 2.40."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
-<body><p><a href="/index.html#pr-mujoco-warp-1541">A linear-memory GPU disjoint-set union</a></p></body>
+<body>
+<nav class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="index.html">Teerth Sharma</a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html#upstream">Upstream</a>
+      <a class="nav__link" href="work.html">Personal work</a>
+      <a class="nav__link" href="https://teerth.blog">Essays</a>
+      <a class="nav__link" href="mailto:teerths57@gmail.com">Email</a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="band merge-page">
+  <div class="wrap">
+    <p class="mono muted"><a href="/#upstream">Upstream work</a> / google-deepmind/mujoco_warp #1541</p>
+    <h1>Who made MuJoCo Warp island discovery faster?</h1>
+    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free, CUDA-graph-capturable phases: 1.513× faster by geometric mean over 2,048 worlds (99% CI 1.406× to 1.584×), with labels bitwise-identical under reordering.</p>
+    <p class="mono muted">Merged 2026-08-25 · <a href="https://github.com/google-deepmind/mujoco_warp/pull/1541">google-deepmind/mujoco_warp #1541</a></p>
+    <div class="grid grid--3">
+<article class="card" id="pr-mujoco-warp-1541">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/google-deepmind/mujoco_warp/pull/1541"><img src="/assets/org/google-deepmind.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into google-deepmind/mujoco_warp #1541</span>
+        </div>
+        <h3 class="card__title">MuJoCo Warp: a linear-memory GPU disjoint-set union</h3>
+        <p class="card__body">I found that the GPU island-discovery kernel carried the same quadratic memory shape onto the device. I replaced it with a linear-memory disjoint-set union.</p>
+        
+        <p class="card__cap mono">156.738 us to 101.097 us. Scratch 7,929,856 bytes to 180,224.</p>
+        <ul class="tags"><li class="tag tag--lang">Python</li><li class="tag tag--class">memory O(n^2) to O(n)</li></ul>
+                  <details class="ev" open>
+            <summary class="ev__sum">How it was checked, 3 ways</summary>
+            <ul class="ev__list">
+            <li>99% interval 1.406x to 1.584x</li>
+            <li>faster in 91 of 93 valid pairs, median dense/DSU ratio 2.40</li>
+            <li>exact match against the dense kernels in every block</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/google-deepmind/mujoco_warp/pull/1541">google-deepmind/mujoco_warp #1541</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/540">
+                <canvas data-fig="funnel" data-vb="470 540" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 540" role="img" aria-labelledby="pr-mujoco-warp-1541-t pr-mujoco-warp-1541-d">
+                  <title id="pr-mujoco-warp-1541-t">A pair matrix condensing into a disjoint-set forest</title>
+                  <desc id="pr-mujoco-warp-1541-d">An illustration of the mechanism, not of the benchmark scene. A floor of 484 coral cells, one for every pair of 22 trees, builds up, and then every row slides into its diagonal cell, so the matrix condenses into 22 entries, one per tree. Those entries lift off as a forest, and the floor stays behind as a faint ghost of the scratch that is no longer allocated. Each step the forest runs a disjoint-set union. A contact appears as a bundle of threads between two trees, a bead walks from each end up its pointers to a root, and where the two roots differ one root's pointer swings over to the other, so two islands merge and take one colour. Height is depth in the union's tree. Then every pointer snaps straight to its root, and the floor lights every pair of trees that share an island: the answer the pair matrix used to hold, read from 22 entries. The old kernel carried the quadratic shape onto the device and the replacement is linear, so scratch falls from 7,929,856 bytes to 180,224 bytes and the median time from 156.738 microseconds to 101.097, which is 1.513 times faster with a 99 percent interval of 1.406 to 1.584.</desc>
+                  <text x="235" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="var(--blue-700)">22 entries, one per tree</text>
+                  <text x="235" y="53" text-anchor="middle" font-size="15" fill="var(--muted)">every pointer ends at the root of its island</text>
+                  <text x="235" y="447" text-anchor="middle" font-size="17" font-weight="600" fill="var(--coral-700)">in place of 484 cells, one per pair of trees</text>
+                  <text x="235" y="486" text-anchor="middle" font-size="30" font-weight="800" fill="var(--blue-700)">1.513x faster</text>
+                  <text x="235" y="510" text-anchor="middle" font-size="15" fill="var(--muted)">scratch 7,929,856 B to 180,224 B</text>
+                  <text x="235" y="531" text-anchor="middle" font-size="15" fill="var(--muted)">median 156.738 us to 101.097 us</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+    </div>
+    <h2>Questions</h2>
+    <dl class="merge-page__qa">
+      <dt>Who made MuJoCo Warp island discovery faster?</dt>
+      <dd>Teerth Sharma. mujoco_warp #1541 replaced quadratic island discovery with a linear-memory GPU disjoint-set union in three allocation-free, CUDA-graph-capturable phases: 1.513× faster by geometric mean over 2,048 worlds (99% CI 1.406× to 1.584×), with labels bitwise-identical under reordering.</dd>
+      <dt>Is it merged into MuJoCo Warp?</dt>
+      <dd>Yes. Merged 2026-08-25 in google-deepmind/mujoco_warp #1541: https://github.com/google-deepmind/mujoco_warp/pull/1541</dd>
+      <dt>How was it checked?</dt>
+      <dd>99% interval 1.406x to 1.584x; faster in 91 of 93 valid pairs, median dense/DSU ratio 2.40.</dd>
+    </dl>
+    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="foot__name">Teerth Sharma</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:teerths57@gmail.com">Email</a>
+      <a href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume</a>
+      <a href="https://github.com/teerthsharma">GitHub</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://teerth.blog">Essays</a>
+      <a href="https://blog.teerth.dev">Project docs</a>
+      <a href="https://www.linkedin.com/in/teerth-sharma-seal/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="fig.js?v=84" defer></script>
+<script src="track.js?v=2" defer></script>
+</body>
 </html>

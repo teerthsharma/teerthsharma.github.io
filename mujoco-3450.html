@@ -3,20 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An inverted point-id table for convex hulls — Teerth Sharma</title>
-<meta name="description" content="Convex hull graph construction was scanning every pair of points to find a match. I built an inverted point-id table that finds it directly instead.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+<title>Who made MuJoCo&#x27;s convex-hull mesh loading faster? google-deepmind/mujoco #3450 — Teerth Sharma</title>
+<meta name="description" content="Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at...">
+<link rel="canonical" href="https://teerth.dev/mujoco-3450">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Teerth Sharma">
-<meta property="og:title" content="An inverted point-id table for convex hulls — Teerth Sharma">
-<meta property="og:description" content="Convex hull graph construction was scanning every pair of points to find a match. I built an inverted point-id table that finds it directly instead.">
+<meta property="og:title" content="Who made MuJoCo&#x27;s convex-hull mesh loading faster? — Teerth Sharma">
+<meta property="og:description" content="Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at...">
 <meta property="og:url" content="https://teerth.dev/mujoco-3450">
 <meta property="og:image" content="https://teerth.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="article:author" content="https://teerth.dev/">
+<meta property="article:published_time" content="2026-08-03">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who made MuJoCo&#x27;s convex-hull mesh loading faster? — Teerth Sharma">
+<meta name="twitter:description" content="Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at...">
 <meta name="twitter:image" content="https://teerth.dev/assets/og.png">
-<script>location.replace("/index.html#pr-mujoco-3450");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=80">
+<link rel="stylesheet" href="motion.css?v=80">
+<link rel="stylesheet" href="art.css?v=80">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who made MuJoCo's convex-hull mesh loading faster?",
+  "description": "Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at 40,962 vertices, a cold load from 134.4 ms to 71.2 ms, and every mesh checksum byte-identical.",
+  "url": "https://teerth.dev/mujoco-3450",
+  "datePublished": "2026-08-03",
+  "inLanguage": "en",
+  "author": {
+   "@type": "Person",
+   "@id": "https://teerth.dev/#person",
+   "name": "Teerth Sharma",
+   "url": "https://teerth.dev"
+  },
+  "isBasedOn": "https://github.com/google-deepmind/mujoco/pull/3450",
+  "citation": "https://github.com/google-deepmind/mujoco/pull/3450",
+  "about": {
+   "@type": "SoftwareSourceCode",
+   "name": "MuJoCo",
+   "codeRepository": "https://github.com/google-deepmind/mujoco",
+   "programmingLanguage": "C++"
+  },
+  "image": "https://teerth.dev/assets/og.png",
+  "mainEntityOfPage": "https://teerth.dev/mujoco-3450"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Who made MuJoCo's convex-hull mesh loading faster?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at 40,962 vertices, a cold load from 134.4 ms to 71.2 ms, and every mesh checksum byte-identical."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it merged into MuJoCo?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Merged 2026-08-03 in google-deepmind/mujoco #3450: https://github.com/google-deepmind/mujoco/pull/3450"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How was it checked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "probe counters compiled into the loop on main; graph checksums identical at every size."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
-<body><p><a href="/index.html#pr-mujoco-3450">An inverted point-id table for convex hulls</a></p></body>
+<body>
+<nav class="nav">
+  <div class="nav__inner wrap">
+    <a class="nav__brand" href="index.html">Teerth Sharma</a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html#upstream">Upstream</a>
+      <a class="nav__link" href="work.html">Personal work</a>
+      <a class="nav__link" href="https://teerth.blog">Essays</a>
+      <a class="nav__link" href="mailto:teerths57@gmail.com">Email</a>
+    </div>
+  </div>
+</nav>
+<main>
+<section class="band merge-page">
+  <div class="wrap">
+    <p class="mono muted"><a href="/#upstream">Upstream work</a> / google-deepmind/mujoco #3450</p>
+    <h1>Who made MuJoCo&#x27;s convex-hull mesh loading faster?</h1>
+    <p class="merge-page__answer" style="font-size:1.15rem;max-width:62ch">Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at 40,962 vertices, a cold load from 134.4 ms to 71.2 ms, and every mesh checksum byte-identical.</p>
+    <p class="mono muted">Merged 2026-08-03 · <a href="https://github.com/google-deepmind/mujoco/pull/3450">google-deepmind/mujoco #3450</a></p>
+    <div class="grid grid--3">
+<article class="card" id="pr-mujoco-3450">
+<div class="card__text">
+        <div class="card__head">
+          <a href="https://github.com/google-deepmind/mujoco/pull/3450"><img src="/assets/org/google-deepmind.png" class="card__mark" alt=""></a>
+          <span class="card__repo mono">merged into google-deepmind/mujoco #3450</span>
+        </div>
+        <h3 class="card__title">MuJoCo: an inverted point-id table for convex hulls</h3>
+        <p class="card__body">Convex hull graph construction was scanning every pair of points to find a match. I built an inverted point-id table that finds it directly instead.</p>
+        
+        <p class="card__cap mono">16 lines added. 15,361x fewer probes at V=40,962. Cold load 134.400 ms to 71.163 ms.</p>
+        <ul class="tags"><li class="tag tag--lang">C++</li><li class="tag tag--class">probes O(V^2) to O(V)</li></ul>
+                  <details class="ev" open>
+            <summary class="ev__sum">How it was checked, 2 ways</summary>
+            <ul class="ev__list">
+            <li>probe counters compiled into the loop on main</li>
+            <li>graph checksums identical at every size</li>
+            </ul>
+          </details>
+          <a class="card__link" href="https://github.com/google-deepmind/mujoco/pull/3450">google-deepmind/mujoco #3450</a>
+</div>
+<div class="card__figure">
+<div class="card__art fig">
+      <div class="figc" style="--figc-ar:470/490">
+                <canvas data-fig="hull" data-vb="470 490" aria-hidden="true"></canvas>
+                <svg class="figc__lab" viewBox="0 0 470 490" role="img" aria-labelledby="pr-mujoco-3450-t pr-mujoco-3450-d">
+                  <title id="pr-mujoco-3450-t">A storm of probes against a single stroke, building the same convex hull</title>
+                  <desc id="pr-mujoco-3450-d">An illustration of the change, drawn on a small convex hull of a point cloud that turns slowly in three dimensions. Building the hull's graph means finding, for every corner of every face, which hull vertex it is. The old way scans the vertex list from the top for every corner until it finds a match: coral rays spray from a corner of the face to every entry tested, the first entries in the list glow hot because every scan starts there, and in its time only a few faces are finished. The new way writes an inverted point id table once, each vertex ringing as it is written, and then every corner is one mint stroke straight to its vertex, so the whole hull closes in the same time. Both builds are drawn at the same number of probes per second, and either way the graph is identical, as its checksums were at every size. Faces are coloured by the order they were built, mint first to violet last. The scan costs three V squared minus six V probes and the table eight V minus twelve. At ten thousand two hundred and forty two vertices the scan measured three hundred and fourteen million, six hundred and forty three thousand, three hundred and seventeen probes; at forty thousand nine hundred and sixty two vertices the table needs fifteen thousand three hundred and sixty one times fewer. A cold load falls from 134.400 milliseconds to 71.163 milliseconds.</desc>
+                  <text x="235" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="var(--coral-700)">before: scan every point to find a match</text>
+                  <text x="235" y="54" text-anchor="middle" font-size="15" fill="var(--muted)">V = 10,242 -&gt; 314,643,317 probes</text>
+                  <text x="235" y="416" text-anchor="middle" font-size="17" font-weight="600" fill="var(--mint-700)">after: one jump, straight to the vertex</text>
+                  <text x="235" y="449" text-anchor="middle" font-size="23" font-weight="800" fill="var(--mint-700)">15,361x fewer probes at V=40,962</text>
+                  <text x="235" y="476" text-anchor="middle" font-size="15" fill="var(--muted)">Cold load 134.400 ms to 71.163 ms</text>
+                </svg>
+              </div>
+        </div>
+</div>
+</article>
+    </div>
+    <h2>Questions</h2>
+    <dl class="merge-page__qa">
+      <dt>Who made MuJoCo&#x27;s convex-hull mesh loading faster?</dt>
+      <dd>Teerth Sharma. MuJoCo #3450 replaced a second quadratic scan in convex-hull graph construction with an inverted point-id table: 15,361× fewer probes at 40,962 vertices, a cold load from 134.4 ms to 71.2 ms, and every mesh checksum byte-identical.</dd>
+      <dt>Is it merged into MuJoCo?</dt>
+      <dd>Yes. Merged 2026-08-03 in google-deepmind/mujoco #3450: https://github.com/google-deepmind/mujoco/pull/3450</dd>
+      <dt>How was it checked?</dt>
+      <dd>probe counters compiled into the loop on main; graph checksums identical at every size.</dd>
+    </dl>
+    <p><a class="btn--text" href="/#upstream">All 16 merged contributions by Teerth Sharma</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span class="foot__name">Teerth Sharma</span>
+    <nav class="foot__links" aria-label="Contact">
+      <a href="mailto:teerths57@gmail.com">Email</a>
+      <a href="https://github.com/teerthsharma/teerthsharma/raw/main/Teerth_Sharma_Resume.pdf">Resume</a>
+      <a href="https://github.com/teerthsharma">GitHub</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://teerth.blog">Essays</a>
+      <a href="https://blog.teerth.dev">Project docs</a>
+      <a href="https://www.linkedin.com/in/teerth-sharma-seal/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="fig.js?v=84" defer></script>
+<script src="track.js?v=2" defer></script>
+</body>
 </html>
